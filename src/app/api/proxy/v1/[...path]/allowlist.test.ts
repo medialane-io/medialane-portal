@@ -15,9 +15,11 @@ test("signing in is by email only; wallet sign-in is not reachable", () => {
   for (const path of ["auth/email/request-code", "auth/email/verify-code"]) {
     expect(isPathAllowed("POST", path)).toBe(true);
   }
-  for (const path of ["auth/siws/nonce", "auth/siws/verify"]) {
-    expect(isPathAllowed("POST", path)).toBe(false);
-  }
+  expect(isPathAllowed("POST", "auth/siws/verify")).toBe(false);
+});
+
+test("a wallet deploy can ask for the nonce it signs", () => {
+  expect(isPathAllowed("POST", "auth/siws/nonce")).toBe(true);
 });
 
 test("a ticketing run executes through the run routes", () => {

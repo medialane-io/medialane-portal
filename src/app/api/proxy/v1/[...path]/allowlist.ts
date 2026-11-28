@@ -23,6 +23,7 @@ export const ALLOW: Record<string, RegExp[]> = {
     /^paymaster\/(invoke|deploy)\/(build|execute)$/,
     /^intents\/(transfer-token|funding-transfer|wallet-manage)$/,
     /^auth\/email\/(request-code|verify-code)$/,
+    /^auth\/siws\/nonce$/,
     /^users\/me$/,
     /^users\/me\/(email|wallet)$/,
     /^portal\/keys$/,
