@@ -19,7 +19,7 @@
     "audit:dead-code": "npx knip"
   },
   "dependencies": {
-    "@medialane/sdk": "0.221.0",
+    "@medialane/sdk": "0.241.0",
     "@medialane/ui": "0.312.0",
     "@next/third-parties": "^16.2.6",
     "@radix-ui/react-dialog": "^1.1.15",
