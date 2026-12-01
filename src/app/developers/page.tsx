@@ -29,7 +29,7 @@ const ENDPOINTS = [
   { title: "Marketplace orders", description: "Query listings, bids and completed sales, and sign trade intents with your own wallet." },
   { title: "Tickets and clubs", description: "Issue and query tickets and membership cards, with full holder history." },
   { title: "Sponsorship", description: "Bids and licenses settled directly when a deal is accepted." },
-  { title: "Creator coins", description: "Deploy and track fixed-supply creator coins." },
+  { title: "Coins", description: "Deploy and track fixed-supply coins." },
 ];
 
 const CALLERS = [

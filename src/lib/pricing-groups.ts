@@ -27,8 +27,8 @@ const RUN_ACTIONS: Record<string, string> = {
 
 const API_ACTIONS: Record<string, string> = {
   read: "Read or query",
-  "intent:create-coin": "Deploy a Creator Coin",
-  "intent:launch-coin": "Launch a Creator Coin on Ekubo",
+  "intent:create-coin": "Deploy a coin",
+  "intent:launch-coin": "Launch a coin on Ekubo",
   "intent:listing": "List an asset for sale",
   "intent:offer": "Make an offer",
   "intent:cancel": "Cancel an order",
