@@ -21,7 +21,7 @@ const BUILDING_BLOCKS = [
   { title: "Memberships", description: "Tiered membership cards that renew, expire and resell on the terms the organizer sets." },
   { title: "Certificates and badges", description: "Non-transferable certificates and proof-of-participation badges for people who attended, contributed or reached a milestone." },
   { title: "Sponsorship", description: "Brands bid on an asset and receive a license, with payment settled directly with the owner." },
-  { title: "Creator coins", description: "Fixed-supply coins with permanently locked liquidity, launched for a creator or a community." },
+  { title: "Coins", description: "Fixed-supply coins with permanently locked liquidity, launched for a community, a game or a project." },
   { title: "Marketplace", description: "Listings, offers, counter-offers and remix, with creators paid their royalties at every sale." },
 ];
 

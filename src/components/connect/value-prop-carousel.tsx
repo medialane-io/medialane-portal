@@ -10,7 +10,7 @@ const VALUE_PROPS: { label: string; icon: LucideIcon }[] = [
   { label: "Tickets", icon: Ticket },
   { label: "Memberships", icon: Users },
   { label: "Editions", icon: Layers },
-  { label: "Creator Coins", icon: Coins },
+  { label: "Coins", icon: Coins },
   { label: "Programmable IP", icon: Fingerprint },
   { label: "Licensing", icon: Scale },
   { label: "Worldwide protection", icon: ShieldCheck },
