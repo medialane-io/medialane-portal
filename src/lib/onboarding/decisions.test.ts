@@ -22,17 +22,11 @@ describe("after the login code is verified", () => {
     expect(afterCodeVerified({ walletAddress: WALLET, needsKeySetup: false }, padded)).toEqual({ type: "finish" });
   });
 
-  test("a returning user on a device with no key must pair or recover", () => {
-    expect(afterCodeVerified({ walletAddress: WALLET, needsKeySetup: false }, null)).toEqual({
-      type: "pair-or-recover",
-      walletAddress: WALLET,
-    });
+  test("a returning user on a device with no key is shown the ways back in", () => {
+    expect(afterCodeVerified({ walletAddress: WALLET, needsKeySetup: false }, null)).toEqual({ type: "restore-key" });
   });
 
-  test("a device holding the key to a different wallet must pair or recover too", () => {
-    expect(afterCodeVerified({ walletAddress: WALLET, needsKeySetup: false }, OTHER)).toEqual({
-      type: "pair-or-recover",
-      walletAddress: WALLET,
-    });
+  test("a device holding the key to a different wallet is shown the ways back in too", () => {
+    expect(afterCodeVerified({ walletAddress: WALLET, needsKeySetup: false }, OTHER)).toEqual({ type: "restore-key" });
   });
 });

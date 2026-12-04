@@ -4,8 +4,10 @@ import { MedialaneApiError } from "@medialane/sdk";
 
 const WALLET = "0x01575d29b83d7828cd1d833ef785083b809adeb187b6ac14aab21db568f2bf02";
 
-const api = { account: { emailExists: mock<(email: string) => Promise<boolean>>(async () => false), requestEmailCode: mock<(email: string) => Promise<object>>(async () => ({})), verifyEmailCode: mock<(email: string, code: string) => Promise<object>>(async () => ({})), upsertMyWallet: mock<(token: string, body: object) => Promise<object>>(async () => ({})), sessionWallet: () => getSessionWallet() } };
-const completeDeployment = mock<(onStep: (s: string) => void) => Promise<{ sealed: object }>>(async () => ({ sealed: {} }));
+const api = { account: { emailExists: mock<(email: string) => Promise<boolean>>(async () => false), requestEmailCode: mock<(email: string) => Promise<object>>(async () => ({})), verifyEmailCode: mock<(email: string, code: string) => Promise<object>>(async () => ({})), upsertMyWallet: mock<(token: string, body: object) => Promise<object>>(async () => ({})), sessionWallet: () => getSessionWallet(), walletRecovery: mock(async () => recoveryStatus), contactSupport: mock(async () => ({})) } };
+const NO_RECOVERY = { enabled: false, state: "none", readyAt: null, securityPeriod: null, newOwnerGuid: null, guardianPubkey: null };
+let recoveryStatus: typeof NO_RECOVERY & { enabled: boolean; securityPeriod: number | null } = NO_RECOVERY;
+const completeDeployment = mock<(onStep: (s: string) => void, opts?: { replace?: boolean }) => Promise<{ sealed: object }>>(async () => ({ sealed: {} }));
 const getSessionWallet = mock<() => Promise<{ walletAddress: string; needsKeySetup: boolean } | null>>(async () => null);
 let localAddress: string | null = null;
 
@@ -38,6 +40,7 @@ beforeEach(() => {
   completeDeployment.mockClear();
   getSessionWallet.mockClear();
   localStorage.clear();
+  recoveryStatus = NO_RECOVERY;
   api.account.emailExists.mockImplementation(async () => false);
   api.account.verifyEmailCode.mockImplementation(async () => ({}));
   completeDeployment.mockImplementation(async () => ({ sealed: {} }));
@@ -45,8 +48,8 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-async function enterEmail(email: string, redirectTo?: string) {
-  render(<OnboardingFlow onDone={onDone} redirectTo={redirectTo} />);
+async function enterEmail(email: string) {
+  render(<OnboardingFlow onDone={onDone} />);
   fireEvent.change(screen.getByPlaceholderText("you@example.com"), { target: { value: email } });
   fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 }
@@ -104,15 +107,58 @@ describe("an address that already has an account", () => {
     expect(completeDeployment).not.toHaveBeenCalled();
   });
 
-  test("on a device with no key, offers pairing and recovery and keeps the return path", async () => {
-    getSessionWallet.mockImplementation(async () => ({ walletAddress: WALLET, needsKeySetup: false }));
-    await enterEmail("newdevice@example.com", "/launchpad");
-    await enterCode();
-    const pair = await screen.findByRole("link", { name: "Approve this device from another one" });
-    expect(pair.getAttribute("href")).toBe("/link-device?redirect_url=%2Flaunchpad");
-    expect(screen.getByRole("link", { name: "Restore with a recovery key" }).getAttribute("href")).toBe("/recover");
-    expect(done).toEqual([]);
-    expect(completeDeployment).not.toHaveBeenCalled();
+  describe("on a browser with no key", () => {
+    beforeEach(() => {
+      getSessionWallet.mockImplementation(async () => ({ walletAddress: WALLET, needsKeySetup: false }));
+    });
+
+    test("offers every way back in, with no dead end", async () => {
+      await enterEmail("newdevice@example.com");
+      await enterCode();
+      await screen.findByRole("button", { name: /Use recovery key/ });
+      for (const name of [/Start a new wallet/, /Use a different email/, /Contact support/]) {
+        expect(screen.getByRole("button", { name })).toBeTruthy();
+      }
+      expect(screen.queryByText(/Approve this device/)).toBeNull();
+      expect(done).toEqual([]);
+      expect(completeDeployment).not.toHaveBeenCalled();
+    });
+
+    test("can start a new wallet after confirming, and it replaces the old one", async () => {
+      await enterEmail("fresh-start@example.com");
+      await enterCode();
+      fireEvent.click(await screen.findByRole("button", { name: /Start a new wallet/ }));
+      await screen.findByText("Items in the current wallet stay there.");
+      expect(completeDeployment).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole("button", { name: "Start a new wallet" }));
+      await waitFor(() => expect(done).toEqual([{ celebrated: true }]));
+      expect(completeDeployment.mock.calls[0][1]).toEqual({ replace: true });
+    });
+
+    test("can sign out and use a different email", async () => {
+      const fetchMock = mock(async () => new Response(null, { status: 204 }));
+      const realFetch = globalThis.fetch;
+      globalThis.fetch = fetchMock as unknown as typeof fetch;
+      try {
+        await enterEmail("wrong@example.com");
+        await enterCode();
+        fireEvent.click(await screen.findByRole("button", { name: /Use a different email/ }));
+        const input = (await screen.findByPlaceholderText("you@example.com")) as HTMLInputElement;
+        expect(input.value).toBe("");
+        expect(fetchMock).toHaveBeenCalledWith("/api/session", { method: "DELETE" });
+      } finally {
+        globalThis.fetch = realFetch;
+      }
+    });
+
+    test("offers linking by email when the account has it on", async () => {
+      recoveryStatus = { ...NO_RECOVERY, enabled: true, securityPeriod: 3 * 86_400 };
+      await enterEmail("linked@example.com");
+      await enterCode();
+      expect(await screen.findByRole("button", { name: /Link by email/ })).toBeTruthy();
+      expect(screen.getByText("Takes 3 days")).toBeTruthy();
+      expect(screen.queryByRole("button", { name: /Start a new wallet/ })).toBeNull();
+    });
   });
 
   test("an account that never got a wallet is given one", async () => {

@@ -10,8 +10,8 @@ describe("where the flow starts", () => {
     expect(initialFlow("wallet").step).toBe("creating-passkey");
   });
 
-  test("with no error, a retry available, no account known and no wallet to pair", () => {
-    expect(fresh).toEqual({ step: "email", error: null, canRetry: true, accountExisted: false, walletAddress: null });
+  test("with no error, a retry available, no account known and no wallet being replaced", () => {
+    expect(fresh).toEqual({ step: "email", error: null, canRetry: true, accountExisted: false, replacing: false });
   });
 });
 
@@ -53,9 +53,19 @@ describe("an address that already has an account", () => {
 });
 
 describe("a returning user on a device with no key", () => {
-  test("is asked to pair or recover, and the wallet being paired is remembered", () => {
-    const s = run(fresh, { type: "code-submitted" }, { type: "needs-pairing", walletAddress: "0xabc" });
-    expect(s).toMatchObject({ step: "pair-or-recover", walletAddress: "0xabc", error: null });
+  test("is shown the ways back in", () => {
+    const s = run(fresh, { type: "code-submitted" }, { type: "key-needed" });
+    expect(s).toMatchObject({ step: "restore-key", error: null });
+  });
+
+  test("starting a new wallet is remembered so a retry replaces again", () => {
+    const s = run(fresh, { type: "wallet-setup-started", replace: true }, { type: "wallet-failed", message: "Closed", canRetry: true });
+    expect(s).toMatchObject({ step: "creating-passkey", replacing: true });
+  });
+
+  test("using a different email starts over from the email step", () => {
+    const s = run(fresh, { type: "code-submitted" }, { type: "key-needed" }, { type: "start-over" });
+    expect(s).toEqual(fresh);
   });
 });
 

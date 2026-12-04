@@ -35,7 +35,6 @@ function WalletOnboardingContent() {
         <CardContent>
           <OnboardingFlow
             start="wallet"
-            redirectTo={redirectTo}
             onDone={() => setTimeout(() => router.push(redirectTo), 1600)}
           />
         </CardContent>

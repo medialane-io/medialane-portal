@@ -14,7 +14,7 @@ describe("which steps are wallet setup", () => {
       "checking-email",
       "code",
       "verifying-code",
-      "pair-or-recover",
+      "restore-key",
       "done",
     ] as OnboardingStep[]) {
       expect(isWalletStep(step)).toBe(false);
