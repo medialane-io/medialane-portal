@@ -5,7 +5,7 @@ export type OnboardingStep =
   | "verifying-code"
   | "creating-passkey"
   | "deploying"
-  | "pair-or-recover"
+  | "restore-key"
   | "done";
 
 export interface FlowState {
@@ -13,7 +13,7 @@ export interface FlowState {
   error: string | null;
   canRetry: boolean;
   accountExisted: boolean;
-  walletAddress: string | null;
+  replacing: boolean;
 }
 
 export type FlowEvent =
@@ -23,18 +23,19 @@ export type FlowEvent =
   | { type: "email-step-failed"; message: string }
   | { type: "code-submitted" }
   | { type: "code-failed"; message: string | null }
-  | { type: "wallet-setup-started" }
+  | { type: "wallet-setup-started"; replace?: boolean }
   | { type: "wallet-progress"; step: "creating-passkey" | "deploying" }
   | { type: "wallet-failed"; message: string; canRetry: boolean }
-  | { type: "needs-pairing"; walletAddress: string }
-  | { type: "finished" };
+  | { type: "key-needed" }
+  | { type: "finished" }
+  | { type: "start-over" };
 
 export const initialFlow = (start: "email" | "wallet"): FlowState => ({
   step: start === "wallet" ? "creating-passkey" : "email",
   error: null,
   canRetry: true,
   accountExisted: false,
-  walletAddress: null,
+  replacing: false,
 });
 
 export function flowReducer(state: FlowState, event: FlowEvent): FlowState {
@@ -52,14 +53,16 @@ export function flowReducer(state: FlowState, event: FlowEvent): FlowState {
     case "code-failed":
       return { ...state, step: "code", error: event.message };
     case "wallet-setup-started":
-      return { ...state, step: "creating-passkey", error: null, canRetry: true };
+      return { ...state, step: "creating-passkey", error: null, canRetry: true, replacing: event.replace === true };
     case "wallet-progress":
       return { ...state, step: event.step };
     case "wallet-failed":
       return { ...state, step: "creating-passkey", error: event.message, canRetry: event.canRetry };
-    case "needs-pairing":
-      return { ...state, step: "pair-or-recover", error: null, walletAddress: event.walletAddress };
+    case "key-needed":
+      return { ...state, step: "restore-key", error: null };
     case "finished":
       return { ...state, step: "done" };
+    case "start-over":
+      return initialFlow("email");
   }
 }

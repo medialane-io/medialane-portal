@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { EmailCodeEntry, describeError, describeWalletFailure, detectPasskeySupport, isPasskeyCancelled } from "@medialane/ui";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Button } from "@medialane/ui/button";
@@ -16,6 +15,7 @@ import { fireConfetti } from "@medialane/ui/utils/media-wallet/confetti";
 import { mediaWallet } from "@/lib/wallet/client";
 import { afterCodeVerified, isEmailAddress } from "@/lib/onboarding/decisions";
 import { flowReducer, initialFlow, type OnboardingStep } from "@/lib/onboarding/flow";
+import { NewBrowserWallet } from "./new-browser-wallet";
 
 export type { OnboardingStep };
 
@@ -32,14 +32,11 @@ export function walletStepLabel(step: OnboardingStep): string {
 
 export interface OnboardingFlowProps {
   start?: "email" | "wallet";
-  redirectTo?: string | null;
   onDone?: (result: { celebrated: boolean }) => void;
+  onStepChange?: (step: OnboardingStep) => void;
 }
 
-const withRedirect = (path: string, redirectTo: string | null | undefined): string =>
-  redirectTo ? `${path}?redirect_url=${encodeURIComponent(redirectTo)}` : path;
-
-export function OnboardingFlow({ start = "email", redirectTo = null, onDone }: OnboardingFlowProps) {
+export function OnboardingFlow({ start = "email", onDone, onStepChange }: OnboardingFlowProps) {
   const [flow, dispatch] = useReducer(flowReducer, start, initialFlow);
   const [email, setEmail] = useState("");
   const emailCode = useEmailCode(email);
@@ -50,6 +47,18 @@ export function OnboardingFlow({ start = "email", redirectTo = null, onDone }: O
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    onStepChange?.(flow.step);
+  }, [flow.step, onStepChange]);
+
+  const switchEmail = async () => {
+    await fetch("/api/session", { method: "DELETE" });
+    await refreshSession();
+    setEmail("");
+    walletStartedRef.current = false;
+    dispatch({ type: "start-over" });
+  };
 
   const finish = useCallback(
     (celebrated = false) => {
@@ -65,10 +74,10 @@ export function OnboardingFlow({ start = "email", redirectTo = null, onDone }: O
     dispatch({ type: "wallet-failed", message: notice.message, canRetry: notice.canRetry });
   }, []);
 
-  const runWalletSetup = useCallback(async () => {
-    dispatch({ type: "wallet-setup-started" });
+  const runWalletSetup = useCallback(async (replace = false) => {
+    dispatch({ type: "wallet-setup-started", replace });
     try {
-      await mediaWallet.completeDeployment((step) => dispatch({ type: "wallet-progress", step }));
+      await mediaWallet.completeDeployment((step) => dispatch({ type: "wallet-progress", step }), { replace });
       await refreshSession();
       finish(true);
     } catch (err) {
@@ -126,7 +135,7 @@ export function OnboardingFlow({ start = "email", redirectTo = null, onDone }: O
       const wallet = flow.accountExisted ? await getMedialaneClient().api.account.sessionWallet() : null;
       const next = afterCodeVerified(wallet, loadWalletAddress());
       if (next.type === "finish") finish();
-      else if (next.type === "pair-or-recover") dispatch({ type: "needs-pairing", walletAddress: next.walletAddress });
+      else if (next.type === "restore-key") dispatch({ type: "key-needed" });
       else await runWalletSetup();
     } catch (err) {
       emailCode.fail(describeError(err).message);
@@ -135,7 +144,7 @@ export function OnboardingFlow({ start = "email", redirectTo = null, onDone }: O
   };
 
 
-  const { step, error, canRetry } = flow;
+  const { step, error, canRetry, replacing } = flow;
 
   const errorBanner = error ? (
     <Alert variant="destructive" className="w-full">
@@ -165,7 +174,7 @@ export function OnboardingFlow({ start = "email", redirectTo = null, onDone }: O
         ) : null}
         {error ? (
           canRetry ? (
-            <Button onClick={() => void runWalletSetup()} size="lg" className="w-full">
+            <Button onClick={() => void runWalletSetup(replacing)} size="lg" className="w-full">
               Try again
             </Button>
           ) : null
@@ -184,23 +193,15 @@ export function OnboardingFlow({ start = "email", redirectTo = null, onDone }: O
     );
   }
 
-  if (step === "pair-or-recover") {
+  if (step === "restore-key") {
     return (
-      <div className="w-full space-y-3">
-        <p className="text-sm text-muted-foreground">
-          This account already has a wallet, and this device doesn&apos;t hold its key yet. Choose how to get in.
-        </p>
-        <Button asChild size="lg" className="w-full">
-          <Link href={withRedirect("/link-device", redirectTo)}>Approve this device from another one</Link>
-        </Button>
-        <Button asChild size="lg" variant="outline" className="w-full">
-          <Link href="/recover">Restore with a recovery key</Link>
-        </Button>
-      </div>
+      <NewBrowserWallet
+        onRecovered={() => finish()}
+        onStartNew={() => void runWalletSetup(true)}
+        onUseAnotherEmail={() => void switchEmail()}
+      />
     );
   }
-
-
 
   if (step === "code" || step === "verifying-code") {
     return (

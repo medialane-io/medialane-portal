@@ -4,7 +4,7 @@ import { z } from "zod";
 export type AfterCode =
   | { type: "wallet-setup" }
   | { type: "finish" }
-  | { type: "pair-or-recover"; walletAddress: string };
+  | { type: "restore-key" };
 
 export interface SessionWallet {
   walletAddress: string;
@@ -17,5 +17,5 @@ const sameAddress = (a: string, b: string): boolean => normalizeWalletAddress(a)
 export function afterCodeVerified(wallet: SessionWallet | null, localAddress: string | null): AfterCode {
   if (!wallet) return { type: "wallet-setup" };
   if (localAddress && sameAddress(localAddress, wallet.walletAddress)) return { type: "finish" };
-  return { type: "pair-or-recover", walletAddress: wallet.walletAddress };
+  return { type: "restore-key" };
 }
