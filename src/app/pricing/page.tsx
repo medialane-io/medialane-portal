@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
-import { getMedialaneClient } from "@/lib/medialane-client";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
-import { tierRows, type MdlnTier } from "@/lib/mdln-tiers";
-import { groupPricing, type PricingRule } from "@/lib/pricing-groups";
-import { ContentPage, Facts, PageIntro, Questions, Rows, Split, Stacked } from "@/components/site/content";
+import { tierRows } from "@/lib/mdln-tiers";
+import { livePricing } from "@/lib/live-data";
+import { creditsLabel, groupPricing, type PriceRow } from "@/lib/pricing-groups";
+import { CostCalculator } from "@/components/site/cost-calculator";
+import { ContentPage, Facts, PageIntro, Questions, Split, Stacked } from "@/components/site/content";
 
 const title = "Pricing";
 const description =
@@ -17,39 +17,15 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane pricing" }),
 };
 
-const SERVICE_COSTS = [
-  { title: "Data Tokenization", href: "/services/data-tokenization", description: "An upload for each file, an upload for each item's metadata and a mint for each item. A new collection is added if you create one." },
-  { title: "IP Ticketing", href: "/services/tickets", description: "Uploads for the artwork and metadata, a ticket type, and a wallet for each recipient who needs one. A new group is added if you create one." },
-  { title: "Certificate Emission", href: "/services/certificates", description: "Uploads for the artwork and metadata, and a wallet for each recipient who needs one. A new collection is added if you create one." },
-];
-
 const QUESTIONS = [
   { question: "When do I see the total?", answer: "The Launchpad shows the total for a run before you pay." },
+  { question: "Who needs a wallet?", answer: "Recipients who are new to Medialane. People who already have an account receive the asset in the wallet they have." },
   { question: "What happens to credits a run does not use?", answer: "They are refunded to your balance when the run ends or is cancelled." },
   { question: "Do AI agents pay the same prices?", answer: "Yes. The same price list applies to people and agents." },
   { question: "What does medialane.io cost?", answer: "Creating and listing on medialane.io is free. A 1% fee applies to completed sales and goes to the creators fund." },
 ];
 
-interface PricingResponse {
-  creditsPerUsdc: number;
-  mdln?: { tiers: MdlnTier[] };
-  pricing: { default: number; rules: PricingRule[] };
-}
-
-const livePricing = unstable_cache(
-  async (): Promise<PricingResponse | null> => {
-    try {
-      return await getMedialaneClient().api.portal.pricing();
-    } catch {
-      return null;
-    }
-  },
-  ["pricing"],
-  { revalidate: 300 },
-);
-
-const priceRows = (rows: { label: string; credits: number }[]) =>
-  rows.map((row) => ({ label: row.label, value: `${row.credits} ${row.credits === 1 ? "credit" : "credits"}` }));
+const priceRows = (rows: PriceRow[]) => rows.map((row) => ({ label: row.label, value: creditsLabel(row.credits) }));
 
 export default async function PricingPage() {
   const pricing = await livePricing();
@@ -60,16 +36,15 @@ export default async function PricingPage() {
     <ContentPage>
       <PageIntro title={title} description={description} image="/img/payments.jpg" primary={{ label: "Open the Launchpad", href: "/launchpad" }} secondary={{ label: "Your account", href: "/account" }} />
 
-      {runs.length > 0 ? (
-        <Split title="Launchpad" description="The price of each action in a run.">
-          <Facts rows={priceRows(runs)} />
-        </Split>
-      ) : null}
-
-      {runs.length > 0 ? (
-        <Stacked title="What a run includes">
-          <Rows items={SERVICE_COSTS} />
-        </Stacked>
+      {pricing && runs.length > 0 ? (
+        <>
+          <Stacked title="Estimate a run" description="Choose a Launchpad service and its size to see what it costs.">
+            <CostCalculator rules={pricing.pricing.rules} />
+          </Stacked>
+          <Split title="Launchpad" description="The price of each action in a run, with network costs included.">
+            <Facts rows={priceRows(runs)} />
+          </Split>
+        </>
       ) : null}
 
       {api.length > 0 ? (
