@@ -32,7 +32,7 @@ export function LaunchpadIntro({ about: key, rules, returnTo }: { about: keyof t
         {missingKey ? <MissingKeyNotice returnTo={back} /> : null}
       </div>
       <Stacked title="How it works">
-        <Steps steps={[...about.steps]} />
+        <Steps steps={about.steps} />
       </Stacked>
       {about.estimate === "data-tokenization" ? (
         <Split title="Prepare your catalog" description="The catalog is a CSV file with one row per item. Other columns, such as Author, are recorded as details of the item.">

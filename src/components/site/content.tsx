@@ -37,6 +37,14 @@ export interface Action {
   href: string;
 }
 
+export function MoreLink({ label, href }: Action) {
+  return (
+    <TextLink href={href} className="inline-block text-[0.9375rem] font-medium underline decoration-foreground/25 underline-offset-4">
+      {label}
+    </TextLink>
+  );
+}
+
 export function PageIntro({
   title,
   description,
@@ -160,11 +168,7 @@ export function Feature({
       <div className="space-y-7">
         <Heading title={title}>{description}</Heading>
         {children}
-        {action ? (
-          <TextLink href={action.href} className="inline-block text-[0.9375rem] font-medium underline decoration-foreground/25 underline-offset-4">
-            {action.label}
-          </TextLink>
-        ) : null}
+        {action ? <MoreLink {...action} /> : null}
       </div>
     </section>
   );
@@ -183,7 +187,7 @@ export function Figures({ items }: { items: { value: string; label: string }[] }
   );
 }
 
-export function Steps({ steps }: { steps: TextItem[] }) {
+export function Steps({ steps }: { steps: readonly TextItem[] }) {
   return (
     <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
       {steps.map((step, index) => (

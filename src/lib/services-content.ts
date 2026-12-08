@@ -46,7 +46,7 @@ export const SERVICES: Record<ServiceSlug, ServiceSummary> = {
   nfteditions: {
     title: "Limited editions and drops",
     summary: "Release a work in a set number of copies, or open a new collection for a set period.",
-    image: "/img/editions.webp",
+    image: "/img/creator-studio.webp",
     href: "/services/nfteditions",
   },
   club: {

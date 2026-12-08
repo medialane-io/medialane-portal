@@ -66,3 +66,5 @@ export function groupPricing(rules: PricingRule[] | undefined): PriceGroups {
 }
 
 export const creditsLabel = (credits: number): string => `${credits.toLocaleString("en-US")} ${credits === 1 ? "credit" : "credits"}`;
+
+export const costLabel = (credits: number): string => `${creditsLabel(credits)} ($${(credits / 100).toFixed(2)})`;
