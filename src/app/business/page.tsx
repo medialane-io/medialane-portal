@@ -7,7 +7,7 @@ import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { SERVICES, type ServiceSlug } from "@/lib/services-content";
 
 const title = "Business";
-const description = "Issue credentials and tickets, or register the work your organization creates. Each example below shows what a run includes and what it costs.";
+const description = "Issue credentials and tickets, or register the work your organization creates. The estimates below include a new collection, and a wallet for every recipient.";
 
 export const metadata: Metadata = {
   title,
@@ -69,7 +69,7 @@ const SECTORS: (TextItem & ExampleRun & { image: string; service: ServiceSlug })
 
 const START = [
   { title: "Create an account", description: "Sign in with an email address and set up a passkey." },
-  { title: "Add credits", description: "Credits are bought with USDC and stay in your balance." },
+  { title: "Add credits", description: "Pay in USDC or another supported token. Credits stay in your balance until you use them." },
   { title: "Prepare the run", description: "Add the files or the recipient list in the Launchpad. The total is shown before you pay." },
   { title: "Approve it", description: "You approve the run with your passkey, and the assets go to your wallet or to your recipients." },
 ];
@@ -92,7 +92,7 @@ export default async function BusinessPage() {
           <Facts rows={exampleRows(sector, rules)} />
         </Feature>
       ))}
-      <Stacked title="How to start" description="The estimates above include a new collection, and a wallet for every recipient.">
+      <Stacked title="How to start">
         <Steps steps={START} />
       </Stacked>
       <Questions items={questions("recipientWallets", "receiving", "publicFiles", "cost")} />
