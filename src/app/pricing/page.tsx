@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { questions } from "@/lib/questions";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { tierRows } from "@/lib/mdln-tiers";
 import { livePricing } from "@/lib/live-data";
@@ -16,14 +17,6 @@ export const metadata: Metadata = {
   alternates: canonical("/pricing"),
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane pricing" }),
 };
-
-const QUESTIONS = [
-  { question: "When do I see the total?", answer: "The Launchpad shows the total for a run before you pay." },
-  { question: "Who needs a wallet?", answer: "Recipients who are new to Medialane. People who already have an account receive the asset in the wallet they have." },
-  { question: "What happens to credits a run does not use?", answer: "They are refunded to your balance when the run ends or is cancelled." },
-  { question: "Do AI agents pay the same prices?", answer: "Yes. The same price list applies to people and agents." },
-  { question: "What does medialane.io cost?", answer: "Creating and listing on medialane.io is free. A 1% fee applies to completed sales and goes to the creators fund." },
-];
 
 const priceRows = (rows: PriceRow[]) => rows.map((row) => ({ label: row.label, value: creditsLabel(row.credits) }));
 
@@ -63,7 +56,7 @@ export default async function PricingPage() {
         </Split>
       ) : null}
 
-      <Questions items={QUESTIONS} />
+      <Questions items={questions("cost", "recipientWallets", "unusedCredits", "agentPrices", "consumerCost")} />
     </ContentPage>
   );
 }

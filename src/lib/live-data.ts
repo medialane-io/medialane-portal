@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { collectionHref, type Chain } from "@medialane/sdk";
+import { MedialaneApiError, assetHref, collectionHref, type Chain } from "@medialane/sdk";
 import { ipfsToHttp } from "@medialane/ui/utils/ipfs";
 import { IPFS_GATEWAY, MEDIALANE_BACKEND_URL } from "@/lib/constants";
 import { getMedialaneClient } from "@/lib/medialane-client";
@@ -30,7 +30,24 @@ export interface LiveCollection {
   href: string;
 }
 
-function cachedImage(uri: string | null): string | null {
+export interface AssetRecord {
+  name: string;
+  description: string | null;
+  image: string | null;
+  terms: { label: string; value: string }[];
+  href: string;
+}
+
+const TERMS = [
+  { trait: "License", label: "License" },
+  { trait: "Commercial Use", label: "Commercial use" },
+  { trait: "Derivatives", label: "Derivatives" },
+  { trait: "Attribution", label: "Attribution" },
+  { trait: "Territory", label: "Territory" },
+  { trait: "AI Policy", label: "AI policy" },
+];
+
+function cachedImage(uri: string | null | undefined): string | null {
   const url = ipfsToHttp(uri, { gateway: IPFS_GATEWAY ?? undefined, width: IMAGE_WIDTH });
   return url.startsWith("https://") ? `/api/img?url=${encodeURIComponent(url)}` : null;
 }
@@ -80,6 +97,35 @@ const featuredCollections = live(
 );
 
 export const liveCollections = async (limit: number): Promise<LiveCollection[]> => (await featuredCollections()).slice(0, limit);
+
+const shortAddress = (value: string) => (/^0x[0-9a-f]{12,}$/i.test(value) ? `${value.slice(0, 6)}...${value.slice(-4)}` : value);
+
+const cachedAsset = unstable_cache(
+  async (contract: string, tokenId: string): Promise<AssetRecord> => {
+    const token = await inTime(getMedialaneClient().api.tokens.get(contract, tokenId));
+    const traits = new Map((token.metadata?.attributes ?? []).map((attribute) => [attribute.trait_type, String(attribute.value)]));
+    const creator = traits.get("Creator");
+    return {
+      name: token.metadata?.name || `Asset ${tokenId}`,
+      description: token.metadata?.description || null,
+      image: cachedImage(token.metadata?.image),
+      terms: [
+        { label: "Created with", value: token.service?.startsWith("external-") ? "Another platform" : "Medialane" },
+        ...(creator ? [{ label: "Creator", value: shortAddress(creator) }] : []),
+        ...TERMS.flatMap(({ trait, label }) => {
+          const value = traits.get(trait);
+          return value ? [{ label, value }] : [];
+        }),
+      ],
+      href: `${CONSUMER_APP_URL}${assetHref("STARKNET", contract, tokenId)}`,
+    };
+  },
+  ["live-asset"],
+  { revalidate: REVALIDATE_SECONDS },
+);
+
+export const assetRecord = (contract: string, tokenId: string): Promise<AssetRecord | "missing" | "unavailable"> =>
+  cachedAsset(contract, tokenId).catch((error) => (error instanceof MedialaneApiError && error.status === 404 ? "missing" : "unavailable"));
 
 export const apiStatus = live(
   "status",

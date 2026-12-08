@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { questions } from "@/lib/questions";
 import { SERVICES } from "@/lib/services-content";
 import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
 
@@ -42,11 +43,7 @@ const content: ServiceDetailContent = {
     { title: "Payment", description: "It goes from the sponsor's wallet to the owner's wallet when the deal is accepted." },
     { title: "License", description: "The sponsor's license is an asset in their wallet, with its terms on record." },
   ],
-  questions: [
-    { question: "Can a sponsor withdraw a bid?", answer: "Yes, at any time before it is accepted." },
-    { question: "What is the fee?", answer: "A 1% platform fee applies when a bid or proposal is accepted. It goes to the creators fund." },
-    { question: "What if the work is sold before a proposal is answered?", answer: "The new owner decides." },
-  ],
+  questions: questions("withdrawBid", "sponsorshipFee", "soldBeforeAnswer"),
   related: ["ip", "nfteditions", "club"],
   guide: { label: "Sponsorship guide", href: `${DOCS_URL}/learn/ip-sponsorship` },
 };

@@ -4,6 +4,7 @@ import {
   KeyRound, Wallet, Settings, Smartphone, ShieldCheck,
   BookOpen, FileText, ScrollText, Tag, Mail,
   Globe, LayoutGrid, Code2, Bot, Server,
+  Building2, Handshake, Images, Search, CircleHelp,
 } from "lucide-react";
 
 export const NAV_COMMANDS: NavCommandGroup[] = [
@@ -28,9 +29,14 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
     items: [
       { id: "platform-nav",       label: "How it works",   icon: Globe,      href: "/platform",       keywords: ["architecture", "layers", "protocol"], description: "How Medialane works" },
       { id: "services-nav",       label: "Services",       icon: LayoutGrid, href: "/services",       keywords: ["tickets", "certificates", "ip", "ai", "licensing"], description: "Everything you can issue" },
+      { id: "business-nav",       label: "Business",       icon: Building2,  href: "/business",       keywords: ["company", "school", "events", "organization", "sector"], description: "Examples and costs by sector" },
+      { id: "partners-nav",       label: "Partners",       icon: Handshake,  href: "/partners",       keywords: ["agency", "integration", "reseller", "clients"], description: "Ways to work together" },
+      { id: "examples-nav",       label: "Examples",       icon: Images,     href: "/examples",       keywords: ["collections", "gallery", "showcase"], description: "Collections on Medialane" },
+      { id: "lookup-nav",         label: "Look up an asset", icon: Search,   href: "/lookup",         keywords: ["verify", "check", "license", "record"], description: "See an asset's license and AI policy" },
       { id: "developers-nav",     label: "Developers",     icon: Code2,      href: "/developers",     keywords: ["api", "sdk", "integration", "build"], description: "One API for the protocol" },
       { id: "agents-nav",         label: "AI agents",      icon: Bot,        href: "/agents",         keywords: ["x402", "headless", "pay-per-call"], description: "Headless auth for AI agents" },
       { id: "infrastructure-nav", label: "Infrastructure", icon: Server,     href: "/infrastructure", keywords: ["white-label", "build", "platform"], description: "Tokenization for your product" },
+      { id: "questions-nav",      label: "Questions",      icon: CircleHelp, href: "/questions",      keywords: ["faq", "help", "answers"], description: "Answers by topic" },
       { id: "contact-nav",        label: "Contact",        icon: Mail,       href: "/contact",        keywords: ["talk", "sales", "enterprise", "email"], description: "Talk to us" },
     ],
   },

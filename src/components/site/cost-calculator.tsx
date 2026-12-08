@@ -4,15 +4,13 @@ import { useId, useState } from "react";
 import { MAX_RUN_SIZE, estimateRun, type EstimateService } from "@/lib/launchpad/estimate";
 import { runSizeProblem } from "@/lib/launchpad/run-size";
 import { costLabel, type PricingRule } from "@/lib/pricing-groups";
-import { Facts } from "./content";
+import { CONTROL, Facts } from "./content";
 
 const SERVICES: { value: EstimateService; label: string; unit: string }[] = [
   { value: "tickets", label: "IP Ticketing", unit: "Recipients" },
   { value: "certificates", label: "Certificate Emission", unit: "Recipients" },
   { value: "data-tokenization", label: "Data Tokenization", unit: "Items" },
 ];
-
-const CONTROL = "h-12 w-full rounded-xl border border-foreground/15 bg-transparent px-4 text-base text-foreground";
 
 function NumberField({ label, value, max, onChange }: { label: string; value: string; max: number; onChange: (value: string) => void }) {
   const id = useId();

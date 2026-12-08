@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { ContentPage, Facts, Feature, PageIntro, Points, Questions, ReadMore, Rows, Split, Stacked, Steps, VideoFrame } from "@/components/site/content";
+import { CollectionGallery } from "@/components/site/collection-gallery";
+import { ContentPage, Facts, Feature, MoreLink, PageIntro, Points, Questions, ReadMore, Rows, Split, Stacked, Steps, VideoFrame } from "@/components/site/content";
+import { liveCollections } from "@/lib/live-data";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
+import { questions } from "@/lib/questions";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
 
@@ -99,27 +102,6 @@ const EXAMPLE_SALES = [
   },
 ];
 
-const QUESTIONS = [
-  {
-    question: "What can a buyer do with the work?",
-    answer: "The license recorded with the asset describes it. The terms can be read on the asset's page before buying.",
-  },
-  { question: "Which currencies can buyers use?", answer: "STRK, ETH, USDC, USDT and WBTC. Prices are also shown in US dollars." },
-  {
-    question: "What does it cost to create an asset?",
-    answer:
-      "Creating and listing on medialane.io is free, with network costs sponsored for supported actions. The Launchpad on this portal uses credits, and each action is listed on the pricing page.",
-  },
-  {
-    question: "Can a whole catalog be tokenized?",
-    answer: "Yes. Data Tokenization creates many assets in one run, with license terms recorded for each item.",
-  },
-  {
-    question: "Can the terms be changed later?",
-    answer: "The record is permanent, so it helps to review the terms before creating the asset.",
-  },
-];
-
 const GUIDES = [
   { label: "Tokenization", href: `${DOCS_URL}/learn/tokenization` },
   { label: "Programmable licensing", href: `${DOCS_URL}/learn/programmable-licensing` },
@@ -127,7 +109,9 @@ const GUIDES = [
   { label: "Sponsorship", href: `${DOCS_URL}/learn/ip-sponsorship` },
 ];
 
-export default function PlatformPage() {
+export default async function PlatformPage() {
+  const collections = await liveCollections(4);
+
   return (
     <ContentPage>
       <PageIntro
@@ -166,6 +150,13 @@ export default function PlatformPage() {
         />
       </Stacked>
 
+      {collections.length > 0 ? (
+        <Stacked title="Collections on Medialane">
+          <CollectionGallery collections={collections} columns={4} />
+          <MoreLink label="See more examples" href="/examples" />
+        </Stacked>
+      ) : null}
+
       <Split
         title="Creator capital markets"
         description="Capital markets are where projects find funding. In creator capital markets the asset is a creative work, and its audience can take part."
@@ -187,7 +178,7 @@ export default function PlatformPage() {
         </div>
       </Stacked>
 
-      <Questions items={QUESTIONS} />
+      <Questions items={questions("buyerRights", "currencies", "consumerCost", "catalog", "changeTerms")} />
 
       <VideoFrame id="uH3jem2_Ix8" title="Trailer: the story of media" />
 

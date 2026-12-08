@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { questions } from "@/lib/questions";
 import { SERVICES } from "@/lib/services-content";
 import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
 
@@ -42,11 +43,7 @@ const content: ServiceDetailContent = {
     { title: "Limits", description: "A drop can limit how many items each wallet mints." },
     { title: "Allowlists", description: "A drop can be open to everyone or to a list of wallets, which receive personal claim links." },
   ],
-  questions: [
-    { question: "Can a drop's price change after launch?", answer: "The sale terms are fixed at launch. The creator can still update the list of who can mint." },
-    { question: "Who pays the platform fee on a drop?", answer: "The collector. It is added to the price and shown before they confirm." },
-    { question: "Can editions earn royalties?", answer: "Yes. The creator can set a royalty that applies when a copy is resold on the marketplace." },
-  ],
+  questions: questions("dropPrice", "dropFee", "editionRoyalties"),
   related: ["club", "sponsorship", "ip"],
   guide: { label: "Limited editions guide", href: `${DOCS_URL}/learn/ip-collection-1155` },
 };

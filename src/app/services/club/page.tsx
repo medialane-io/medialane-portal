@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { questions } from "@/lib/questions";
 import { SERVICES } from "@/lib/services-content";
 import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
 
@@ -44,11 +45,7 @@ const content: ServiceDetailContent = {
     { title: "Resale", description: "Members can sell their card on the marketplace, and the creator's royalty applies." },
     { title: "Access", description: "Apps can check membership onchain before opening content or perks." },
   ],
-  questions: [
-    { question: "How are cards sold?", answer: "They are listed on the marketplace like other assets, at a price the creator chooses." },
-    { question: "What happens when a card is sold?", answer: "Membership moves to the new holder." },
-    { question: "How does a membership renew?", answer: "A card keeps the dates it was created with. A new season can be added as a new tier." },
-  ],
+  questions: questions("cardSales", "cardResale", "renewal"),
   related: ["tickets", "nfteditions", "sponsorship"],
   guide: { label: "IP Club guide", href: `${DOCS_URL}/learn/ip-club` },
 };

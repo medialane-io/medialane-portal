@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { questions } from "@/lib/questions";
 import { SERVICES } from "@/lib/services-content";
 import { BERNE_COUNTRIES, DOCS_URL } from "@/lib/site";
 
@@ -44,11 +45,7 @@ const content: ServiceDetailContent = {
     { title: "Production and software", description: "Soundtracks, edits, scripts and source code can be given a creation record." },
     { title: "Freelancers", description: "Client work and signed approvals can be kept together in one collection." },
   ],
-  questions: [
-    { question: "Is registration needed to have copyright?", answer: "Copyright starts when a work is created. Registration here gives you evidence of authorship and date, which can help in a dispute." },
-    { question: "Is the work public once registered?", answer: "Yes. Files and metadata on IPFS can be opened by anyone with the address, so confidential material is best kept out." },
-    { question: "Can I register a single work?", answer: "Yes. A run can have one item, and single works can also be created on medialane.io." },
-  ],
+  questions: questions("copyright", "publicFiles", "single"),
   related: ["data-tokenization", "ai-data", "sponsorship"],
   guide: { label: "Guide to protecting your IP", href: `${DOCS_URL}/learn/protect-your-ip` },
 };

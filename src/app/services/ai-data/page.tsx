@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { questions } from "@/lib/questions";
 import { SERVICES } from "@/lib/services-content";
 import { DOCS_URL } from "@/lib/site";
 
@@ -43,11 +44,7 @@ const content: ServiceDetailContent = {
     { title: "Not Allowed", description: "The owner does not permit AI use of the work." },
     { title: "Reading the terms", description: "Developers and AI agents can look up a work's policy through the API. It is also shown on the work's page." },
   ],
-  questions: [
-    { question: "Does the policy block AI systems?", answer: "The policy is a public statement of the owner's terms. Following it is up to the people who run the AI system, and the record shows what the terms were." },
-    { question: "Can works have different policies?", answer: "Yes. Each run has one policy, so works that need another can go in a separate run." },
-    { question: "Can a buyer ask for other terms?", answer: "On medialane.io, anyone can propose a license and a fee to the creator of a work." },
-  ],
+  questions: questions("aiBlock", "aiPolicies", "otherTerms"),
   related: ["data-tokenization", "ip", "sponsorship"],
   guide: { label: "Programmable licensing guide", href: `${DOCS_URL}/learn/programmable-licensing` },
 };
