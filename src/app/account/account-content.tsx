@@ -7,6 +7,7 @@ import { ApiKeys } from "./api-keys";
 import { HowItWorks } from "./how-it-works";
 import { AddCredits } from "@/components/funding/add-credits";
 import { Button } from "@medialane/ui/button";
+import { RunsList } from "@/components/launchpad/runs-list";
 import { SecuritySummary } from "@/components/settings/security-summary";
 import { MissingKeyNotice, useMissingKey } from "@/components/wallet/missing-key-notice";
 
@@ -45,16 +46,17 @@ export function AccountContent() {
 
   if (!signedIn) {
     return (
-      <main className="container mx-auto max-w-2xl px-4 py-24 text-center">
-        <h1 className="text-2xl font-bold tracking-tight">Account</h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Sign in to see your credits, your key and what you have spent.
-        </p>
+      <main className="container mx-auto max-w-2xl space-y-8 px-4 py-24">
+        <header className="space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight">Account</h1>
+          <p className="text-muted-foreground">Sign in to see your credits, your API keys and your Launchpad runs.</p>
+        </header>
+        <HowItWorks />
         {missingKey ? (
           <MissingKeyNotice returnTo="/account" />
         ) : (
-          <Button asChild className="mt-5">
-            <Link href="/connect">Sign in</Link>
+          <Button asChild size="lg">
+            <Link href="/connect?redirect_url=%2Faccount">Sign in</Link>
           </Button>
         )}
       </main>
@@ -65,8 +67,18 @@ export function AccountContent() {
     <main className="container mx-auto max-w-3xl space-y-10 px-4 py-16">
       <header className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Account</h1>
-        <p className="text-muted-foreground">Your key, and the credits it spends.</p>
+        <p className="text-muted-foreground">Your credits, API keys and Launchpad runs.</p>
+        <nav aria-label="Next steps" className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm font-medium">
+          <Link href="/launchpad" className="underline underline-offset-4">
+            Start a run
+          </Link>
+          <Link href="/developers" className="underline underline-offset-4">
+            Make your first API call
+          </Link>
+        </nav>
       </header>
+
+      <RunsList />
 
       <HowItWorks />
 
@@ -81,7 +93,7 @@ export function AccountContent() {
           {account ? usd(account.creditBalance) : "Loading"}
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Credits pay for every request your key makes.
+          Credits pay for Launchpad runs and for the requests your key makes.
         </p>
       </section>
 

@@ -41,7 +41,7 @@ export function RunsList() {
               >
                 <span className="font-medium">{service.label}</span>
                 <span className="text-sm text-muted-foreground">
-                  {STATUS_LABEL[run.status]} · {new Date(run.updatedAt).toLocaleDateString()}
+                  {STATUS_LABEL[run.status]}, {new Date(run.updatedAt).toLocaleDateString()}
                 </span>
               </Link>
             </li>

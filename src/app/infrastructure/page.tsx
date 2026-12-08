@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
-import { ContentPage, PageIntro, Points, ReadMore, Rows, Split, Stacked } from "@/components/site/content";
+import { ContentPage, Feature, PageIntro, Points, ReadMore, Split, Stacked, Steps } from "@/components/site/content";
 import { DOCS_URL } from "@/lib/site";
 
 const title = "Infrastructure";
@@ -14,19 +14,34 @@ export const metadata: Metadata = {
 };
 
 const FEATURES = [
-  { title: "Collections and editions", description: "Single works, limited editions and catalogs, with license terms and an AI policy." },
-  { title: "Drops", description: "Releases with a price, a supply and dates. An allowlist is optional." },
-  { title: "Tickets", description: "Event tickets with their own supply and validity dates." },
-  { title: "Memberships", description: "Membership cards with tiers, which members can resell." },
-  { title: "Certificates and badges", description: "Non-transferable records of a course, an event or a contribution." },
-  { title: "Sponsorship", description: "Sponsors pay the owner of a work and receive a license." },
-  { title: "Coins", description: "Fixed-supply coins with permanently locked liquidity." },
-  { title: "Marketplace", description: "Listings, offers and counter-offers, with creator royalties on resales." },
+  {
+    title: "Register and license work",
+    description: "Customers can create single works, limited editions and catalogs. Each asset keeps its author, license terms and AI policy.",
+    image: "/img/creator-studio.webp",
+    action: { label: "IP protection", href: "/services/ip" },
+  },
+  {
+    title: "Issue tickets and credentials",
+    description: "Tickets have their own supply and validity dates, and membership cards can have tiers. Certificates and badges stay with the person who received them.",
+    image: "/img/tickets.webp",
+    action: { label: "Credentials for organizations", href: "/services/tokenize" },
+  },
+  {
+    title: "Sell and earn",
+    description: "Listings, offers and drops let customers sell to an audience, with creator royalties on resales. Sponsors can also pay the owner of a work for a license.",
+    image: "/img/payments.webp",
+    action: { label: "Limited editions and drops", href: "/services/nfteditions" },
+  },
+];
+
+const CUSTOMER_STEPS = [
+  { title: "Sign in", description: "Your customer uses an email address or a wallet." },
+  { title: "Create", description: "They upload a file and choose its terms on a screen you design." },
+  { title: "Approve", description: "They confirm with a passkey, such as Face ID or Touch ID." },
+  { title: "Own", description: "The asset arrives in their wallet and can be shown in your product." },
 ];
 
 const IN_YOUR_PRODUCT = [
-  { title: "Accounts", description: "Customers can sign in with an email address or a wallet." },
-  { title: "Approvals", description: "Customers approve actions from their own wallet, using a passkey such as Face ID or Touch ID." },
   { title: "Files", description: "Media and metadata are uploaded to IPFS through the API." },
   { title: "Data", description: "Ownership, sales and offers can be read for portfolios and galleries." },
   { title: "Standards", description: "Assets follow open token standards, which other marketplaces and wallets can read." },
@@ -37,14 +52,18 @@ export default function InfrastructurePage() {
   return (
     <ContentPage>
       <PageIntro title={title} description={description} image="/img/business.webp" primary={{ label: "Talk to us", href: "/contact" }} secondary={{ label: "Developers", href: "/developers" }} />
-      <Stacked title="Features you can add">
-        <Rows items={FEATURES} />
+      {FEATURES.map((feature, index) => (
+        <Feature key={feature.title} {...feature} imageSide={index % 2 === 0 ? "left" : "right"} />
+      ))}
+      <Stacked title="What your customer sees">
+        <Steps steps={CUSTOMER_STEPS} />
       </Stacked>
       <Split title="In your product" description="How the pieces fit into an app your customers already use.">
         <Points items={IN_YOUR_PRODUCT} />
       </Split>
       <ReadMore
         links={[
+          { label: "Partners", href: "/partners" },
           { label: "Developer docs", href: `${DOCS_URL}/dev` },
           { label: "Architecture", href: `${DOCS_URL}/dev/architecture` },
           { label: "SDK on GitHub", href: "https://github.com/medialane-io/medialane-sdk" },
