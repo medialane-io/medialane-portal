@@ -9,7 +9,7 @@ export interface TextItem {
 
 const SOFT = "text-foreground/70";
 const RULE = "border-t border-foreground/10";
-const SPLIT = "grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-20";
+const SPLIT = "grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-20";
 
 export function ContentPage({ children }: { children: ReactNode }) {
   return <div className="mx-auto w-full max-w-screen-xl space-y-24 px-4 pb-24 pt-28 sm:px-6 lg:space-y-32 lg:pb-32 lg:pt-40">{children}</div>;

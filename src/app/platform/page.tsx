@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ContentPage, Facts, Heading, PageIntro, Points, Questions, ReadMore, Rows, Split, Stacked, Steps, TextLink } from "@/components/site/content";
-import { VideoFrame } from "@/components/site/page-shell";
+import { ContentPage, Facts, Feature, PageIntro, Points, Questions, ReadMore, Rows, Split, Stacked, Steps, VideoFrame } from "@/components/site/content";
+import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
 
@@ -20,17 +19,6 @@ const STEPS = [
   { title: "Choose the terms", description: "The creator picks a license and an AI policy. A royalty for resales can be set here too." },
   { title: "Create the asset", description: "The asset is recorded on Starknet with its author and date." },
   { title: "Receive it", description: "The asset arrives in the creator's wallet, where it can be listed for sale." },
-];
-
-const EXAMPLE_ASSET_URL = `${CONSUMER_APP_URL}/asset/starknet/0x0024b147ebea6d7b195c133edb6967b1d5708e53149db1bc027d05bb837205cf/5`;
-
-const EXAMPLE_TERMS = [
-  { label: "License", value: "Attribution ShareAlike" },
-  { label: "Commercial use", value: "Yes" },
-  { label: "Derivatives", value: "Share-Alike" },
-  { label: "Attribution", value: "Required" },
-  { label: "Territory", value: "Worldwide" },
-  { label: "AI and data mining", value: "Allowed" },
 ];
 
 const WAYS_TO_EARN = [
@@ -154,25 +142,16 @@ export default function PlatformPage() {
         <Steps steps={STEPS} />
       </Stacked>
 
-      <section className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <Image
-          src="/img/asset-ny-5.webp"
-          alt="NY #5, a photograph of the Manhattan skyline"
-          width={1400}
-          height={1400}
-          sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw"
-          className="aspect-square w-full rounded-3xl object-cover"
-        />
-        <div className="space-y-7">
-          <Heading title="What an asset records">
-            NY #5 is a photograph and an asset on Medialane. Its terms are part of the record, and anyone can read them.
-          </Heading>
-          <Facts rows={EXAMPLE_TERMS} />
-          <TextLink href={EXAMPLE_ASSET_URL} className="inline-block text-[0.9375rem] font-medium underline decoration-foreground/25 underline-offset-4">
-            View this asset
-          </TextLink>
-        </div>
-      </section>
+      <Feature
+        title="What an asset records"
+        description="NY #5 is a photograph and an asset on Medialane. Its terms are part of the record, and anyone can read them."
+        image={EXAMPLE_ASSET.image}
+        alt={EXAMPLE_ASSET.alt}
+        imageSide="left"
+        action={{ label: "View this asset", href: EXAMPLE_ASSET.href }}
+      >
+        <Facts rows={EXAMPLE_ASSET.terms} />
+      </Feature>
 
       <Stacked id="earn" title="Ways to earn" description="Each service brings in income differently, and one work can use several.">
         <Rows

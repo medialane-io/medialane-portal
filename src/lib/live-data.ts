@@ -1,15 +1,16 @@
 import { unstable_cache } from "next/cache";
 import { collectionHref, type Chain } from "@medialane/sdk";
-import { MEDIALANE_BACKEND_URL } from "@/lib/constants";
+import { ipfsToHttp } from "@medialane/ui/utils/ipfs";
+import { IPFS_GATEWAY, MEDIALANE_BACKEND_URL } from "@/lib/constants";
 import { getMedialaneClient } from "@/lib/medialane-client";
 import type { MdlnTier } from "@/lib/mdln-tiers";
 import type { PricingRule } from "@/lib/pricing-groups";
 import { CONSUMER_APP_URL } from "@/lib/site";
-import { resolveTokenImage } from "@/lib/utils";
 
 const REVALIDATE_SECONDS = 300;
 const TIMEOUT_MS = 5_000;
 const FEATURED_LIMIT = 50;
+const IMAGE_WIDTH = 800;
 
 export interface PricingResponse {
   creditsPerUsdc: number;
@@ -27,6 +28,11 @@ export interface LiveCollection {
   image: string;
   items: number;
   href: string;
+}
+
+function cachedImage(uri: string | null): string | null {
+  const url = ipfsToHttp(uri, { gateway: IPFS_GATEWAY ?? undefined, width: IMAGE_WIDTH });
+  return url.startsWith("https://") ? `/api/img?url=${encodeURIComponent(url)}` : null;
 }
 
 function inTime<T>(request: Promise<T>): Promise<T> {
@@ -58,7 +64,7 @@ const featuredCollections = live(
   async (): Promise<LiveCollection[]> => {
     const { data } = await getMedialaneClient().api.collections.list({ isFeatured: true, page: 1, limit: FEATURED_LIMIT });
     return data.flatMap((collection) => {
-      const image = resolveTokenImage(collection.image);
+      const image = cachedImage(collection.image);
       if (!image || !collection.name) return [];
       return [
         {

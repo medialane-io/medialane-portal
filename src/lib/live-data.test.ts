@@ -51,9 +51,17 @@ describe("live collections", () => {
     expect(first!.href).toStartWith("https://medialane.io/collections/starknet/0x");
   });
 
+  test("load IPFS images through the portal, where they are cached", async () => {
+    list.mockImplementationOnce(async () => ({ data: [collection({ image: "ipfs://bafy123" })] }));
+    const [first] = await liveCollections(6);
+    const [path, url] = first!.image.split("?url=");
+    expect(path).toBe("/api/img");
+    expect(decodeURIComponent(url!)).toContain("/ipfs/bafy123?img-width=800");
+  });
+
   test("need a name and an image, and stop at the limit", async () => {
     list.mockImplementationOnce(async () => ({
-      data: [collection({ image: null }), collection({ name: null }), collection({ name: "A" }), collection({ name: "B" }), collection({ name: "C" })],
+      data: [collection({ image: null }), collection({ image: "javascript:alert(1)" }), collection({ name: null }), collection({ name: "A" }), collection({ name: "B" }), collection({ name: "C" })],
     }));
     expect((await liveCollections(2)).map((c) => c.name)).toEqual(["A", "B"]);
   });
