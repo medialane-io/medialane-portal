@@ -39,6 +39,7 @@ export const ALLOW: Record<string, RegExp[]> = {
     /^portal\/runs\/[^/]+\/batches\/[^/]+\/(build|execute|confirm)$/,
     /^portal\/runs\/[^/]+\/collection\/(build|execute|confirm)$/,
     /^portal\/runs\/[^/]+\/(metadata|wallets|wallets\/(resolve|build))$/,
+    /^portal\/runs\/[^/]+\/(certificate-metadata|(recipients|guests)(\/resolve)?)$/,
     /^portal\/runs\/[^/]+\/tier\/(build|execute|confirm)$/,
   ],
 
