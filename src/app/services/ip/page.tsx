@@ -22,7 +22,6 @@ const content: ServiceDetailContent = {
   blocks: [
     { eyebrow: "Built for Berne", title: "Immutable by design", description: "Authorship and ownership claims live in content-addressed, immutable metadata, permanently verifiable." },
     { eyebrow: "Terms", title: "License and AI policy", description: "Choose the license, commercial use, derivatives, territory and royalty, and whether AI may use the work." },
-    { eyebrow: "Speed", title: "Under five minutes", description: "Register an asset through a fully digital flow." },
     { eyebrow: "Agencies and studios", title: "Before you share it", description: "Record campaign concepts, pitch decks and final deliverables before they leave your hands." },
     { eyebrow: "Production and software", title: "Proof of creation date", description: "Timestamp soundtracks, edits, scripts and source code." },
     { eyebrow: "Media teams and freelancers", title: "Keep the evidence", description: "Organize client work and archive digital evidence such as approvals and agreements." },

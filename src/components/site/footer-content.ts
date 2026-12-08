@@ -68,9 +68,9 @@ export const LINK_GROUPS: { title: string; links: { label: string; href: string 
   {
     title: "Launchpad",
     links: [
-      { label: "Data Tokenization", href: "/launchpad/data-tokenization" },
-      { label: "IP Ticketing", href: "/launchpad/ip-ticketing" },
-      { label: "Certificate Emission", href: "/launchpad/certificate-emission" },
+      { label: "Data Tokenization", href: "/services/data-tokenization" },
+      { label: "IP Ticketing", href: "/services/tickets" },
+      { label: "Certificate Emission", href: "/services/certificates" },
       { label: "Open the Launchpad", href: "/launchpad" },
     ],
   },

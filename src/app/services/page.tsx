@@ -5,7 +5,7 @@ import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Services";
 const description =
-  "Protect a catalog, issue tickets and certificates, and license work for AI use. Available from the Launchpad, with the wider protocol behind them.";
+  "Protect a catalog, issue tickets and certificates, and set license terms for AI use. Available from the Launchpad, with the wider protocol behind them.";
 
 export const metadata: Metadata = {
   title,
@@ -22,7 +22,7 @@ const LAUNCHPAD = [
 
 const SOLUTIONS = [
   { href: "/services/ip", title: "IP protection", description: "A permanent, verifiable record of authorship and date for creative work, built for the Berne Convention." },
-  { href: "/services/ai-data", title: "AI data licensing", description: "Set what AI systems may do with your catalog, and be paid when they use it." },
+  { href: "/services/ai-data", title: "AI data licensing", description: "Set an AI policy and license terms for each work in your catalog." },
   { href: "/services/tokenize", title: "Credentials for organizations", description: "Passes, certificates and tickets for members, students and attendees." },
 ];
 
