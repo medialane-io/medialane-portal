@@ -1,18 +1,21 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { canonical } from "@/lib/seo";
 import { IpTicketingTask } from "@/components/launchpad/ip-ticketing-task";
+import { LaunchpadServicePage } from "@/components/launchpad/launchpad-service-page";
+import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
+import { canonical } from "@/lib/seo";
+
+const { service, description } = LAUNCHPAD_ABOUT.ticketing;
 
 export const metadata: Metadata = {
-  title: "IP Ticketing",
-  description: "Create verifiable on-chain tickets and distribute them to a list of recipients at once.",
-  alternates: canonical("/launchpad/ip-ticketing"),
+  title: service.label,
+  description,
+  alternates: canonical(service.href),
 };
 
 export default function IpTicketingPage() {
   return (
-    <Suspense fallback={null}>
+    <LaunchpadServicePage about="ticketing">
       <IpTicketingTask />
-    </Suspense>
+    </LaunchpadServicePage>
   );
 }

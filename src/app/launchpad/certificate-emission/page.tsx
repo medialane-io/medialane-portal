@@ -1,18 +1,21 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { canonical } from "@/lib/seo";
 import { CertificateEmissionTask } from "@/components/launchpad/certificate-emission-task";
+import { LaunchpadServicePage } from "@/components/launchpad/launchpad-service-page";
+import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
+import { canonical } from "@/lib/seo";
+
+const { service, description } = LAUNCHPAD_ABOUT.certificates;
 
 export const metadata: Metadata = {
-  title: "Certificate Emission",
-  description: "Create verifiable on-chain certificates and distribute them to a list of recipients at once.",
-  alternates: canonical("/launchpad/certificate-emission"),
+  title: service.label,
+  description,
+  alternates: canonical(service.href),
 };
 
 export default function CertificateEmissionPage() {
   return (
-    <Suspense fallback={null}>
+    <LaunchpadServicePage about="certificates">
       <CertificateEmissionTask />
-    </Suspense>
+    </LaunchpadServicePage>
   );
 }

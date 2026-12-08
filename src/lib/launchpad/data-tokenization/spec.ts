@@ -15,7 +15,7 @@ export function defaultTerms(): SaleTerms {
 
 const fileRef = (file: File) => ({ name: file.name, size: file.size, type: file.type });
 
-export function runSpec(collection: CollectionChoice, terms: SaleTerms, items: ManifestItem[]) {
+export function runSpec(collection: CollectionChoice, terms: SaleTerms, items: ManifestItem[], recipients: string[]) {
   return {
     collection: collection.kind === "new" ? newCollectionSpec(collection) : collection,
     terms,
@@ -28,6 +28,7 @@ export function runSpec(collection: CollectionChoice, terms: SaleTerms, items: M
       ...(item.image ? { image: fileRef(item.image) } : {}),
       traits: item.traits,
     })),
+    guests: recipients,
   };
 }
 

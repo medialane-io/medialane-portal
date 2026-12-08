@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
 import { DOCS_URL } from "@/lib/site";
 
-const title = "IP Ticketing";
-const description =
-  "Create tickets for an event and send them to a list of recipients. Each ticket type has its own supply and validity dates.";
+const { service, description, image, steps } = LAUNCHPAD_ABOUT.ticketing;
+const title = service.label;
 
 export const metadata: Metadata = {
   title,
@@ -17,14 +17,9 @@ export const metadata: Metadata = {
 const content: ServiceDetailContent = {
   title,
   description,
-  cta: { label: "Open IP Ticketing", href: "/launchpad/ip-ticketing" },
-  image: "/img/tickets.jpg",
-  steps: [
-    { title: "Describe the ticket", description: "Add a name, a description and the artwork." },
-    { title: "Set dates and supply", description: "Choose when the ticket is valid and how many exist." },
-    { title: "Add the recipients", description: "Paste their email addresses, which identify their accounts." },
-    { title: "Review and send", description: "The total is shown in credits before you pay. Each ticket goes to its recipient's own wallet." },
-  ],
+  cta: { label: "Open IP Ticketing", href: service.href },
+  image,
+  steps: [...steps],
   details: [
     { title: "Recipients", description: "A wallet is created for anyone who needs one, linked to their email address." },
     { title: "Validity", description: "A ticket can have a start date and an end date. Its page shows whether it is upcoming, happening now or ended." },

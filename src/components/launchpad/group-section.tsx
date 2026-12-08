@@ -25,10 +25,8 @@ export function GroupSection({
   serviceId,
   owner,
   disabled,
-  inputClassName,
-  headingClassName = "font-semibold",
 }: {
-  heading?: string;
+  heading: string;
   words: GroupWords;
   group: Pick<
     ReturnType<typeof useGroupChoice<unknown, CollectionOption>>,
@@ -51,12 +49,10 @@ export function GroupSection({
   serviceId: CollectionServiceId;
   owner: string;
   disabled: boolean;
-  inputClassName?: string;
-  headingClassName?: string;
 }) {
   return (
     <section className="space-y-4">
-      {heading ? <h2 className={headingClassName}>{heading}</h2> : null}
+      <h2 className="text-lg font-semibold">{heading}</h2>
       <div className="flex gap-2">
         <Button variant={group.mode === "existing" ? "default" : "outline"} size="sm" onClick={() => group.setMode("existing")} disabled={disabled}>
           {words.existing}
@@ -67,7 +63,6 @@ export function GroupSection({
       </div>
       {group.mode === "existing" ? (
         <CollectionPicker
-          hideLabel={Boolean(heading)}
           serviceId={serviceId}
           owner={owner}
           value={group.pickedAddress}
@@ -82,15 +77,13 @@ export function GroupSection({
               preview={group.cover.preview}
               onChoose={group.cover.choose}
               disabled={disabled}
-              className="rounded-xl border-2 border-dashed border-border transition-colors hover:border-primary/50"
-              imageClassName="rounded-[10px]"
             />
             <div className="grid flex-1 gap-4 sm:grid-cols-2">
               <Field label={words.nameLabel}>
-                <Input value={group.name} onChange={(e) => group.setName(e.target.value)} placeholder={words.namePlaceholder} className={inputClassName} disabled={disabled} />
+                <Input value={group.name} onChange={(e) => group.setName(e.target.value)} placeholder={words.namePlaceholder} disabled={disabled} />
               </Field>
               <Field label="Short code">
-                <Input value={group.symbol} onChange={(e) => group.setSymbol(e.target.value)} placeholder={words.symbolPlaceholder} className={inputClassName} disabled={disabled} />
+                <Input value={group.symbol} onChange={(e) => group.setSymbol(e.target.value)} placeholder={words.symbolPlaceholder} disabled={disabled} />
               </Field>
             </div>
           </div>
@@ -111,7 +104,7 @@ export function GroupSection({
               value={group.externalLink}
               onChange={(e) => group.setExternalLink(e.target.value)}
               placeholder="https://yourwebsite.com"
-              className={inputClassName}
+             
               disabled={disabled}
             />
             {group.linkProblem ? (

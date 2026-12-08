@@ -2,7 +2,7 @@
 
 import useSWR from "swr";
 import { Check, ImageIcon } from "lucide-react";
-import { Label, Skeleton } from "@medialane/ui";
+import { Skeleton } from "@medialane/ui";
 import type { CollectionServiceId } from "@medialane/sdk";
 import { Button } from "@medialane/ui/button";
 import { getMedialaneClient } from "@/lib/medialane-client";
@@ -26,14 +26,12 @@ export function CollectionPicker({
   value,
   onChange,
   disabled,
-  hideLabel,
 }: {
   serviceId: CollectionServiceId;
   owner: string;
   value: string;
   onChange: (collection: CollectionOption) => void;
   disabled?: boolean;
-  hideLabel?: boolean;
 }) {
   const copy = collectionCopy(serviceId);
   const { data, isLoading, error: loadError, mutate } = useSWR(
@@ -50,7 +48,6 @@ export function CollectionPicker({
   if (isLoading) {
     return (
       <div className="space-y-2">
-        {hideLabel ? null : <Label>{copy.label}</Label>}
         <div className="grid gap-3 sm:grid-cols-2">
           <Skeleton className="h-20 rounded-xl" />
           <Skeleton className="h-20 rounded-xl" />
@@ -62,7 +59,6 @@ export function CollectionPicker({
   if (loadError) {
     return (
       <div className="space-y-2">
-        {hideLabel ? null : <Label>{copy.label}</Label>}
         <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 space-y-3">
           <p className="text-destructive">Could not load these.</p>
           <Button size="sm" variant="outline" onClick={() => mutate()}>
@@ -75,7 +71,6 @@ export function CollectionPicker({
 
   return (
     <div className="space-y-2">
-      {hideLabel ? null : <Label>{copy.label}</Label>}
 
       <div className="grid gap-3 sm:grid-cols-2">
         {collections.map((c) => {

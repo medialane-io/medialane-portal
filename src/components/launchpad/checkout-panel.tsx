@@ -22,6 +22,7 @@ function quoteByLabel(quote: RunQuote): { label: string; credits: number }[] {
 
 export function CheckoutPanel({
   run,
+  size,
   quote,
   balance,
   signer,
@@ -29,6 +30,7 @@ export function CheckoutPanel({
   onPaid,
 }: {
   run: LaunchpadRun;
+  size: string;
   quote: RunQuote;
   balance: number | undefined;
   signer: StarknetVenueSigner | null;
@@ -74,8 +76,8 @@ export function CheckoutPanel({
   return (
     <section className="space-y-5 rounded-2xl bg-muted/40 p-6">
       <div>
-        <h2 className="text-lg font-semibold">Checkout</h2>
-        <p className="mt-1 text-sm text-muted-foreground">You pay once for the whole run. Anything it does not use comes back to your credits.</p>
+        <h2 className="text-lg font-semibold">Checkout for {size}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">You pay once for the run. Credits it does not use come back to your balance.</p>
       </div>
 
       <dl className="space-y-2 text-sm">

@@ -1,328 +1,146 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ServiceFormShell, ClaimRail } from "@medialane/ui";
-import { ArrowLeft, Award, Layers, Loader2, ShieldCheck, Users, Wallet } from "lucide-react";
-import { Button } from "@medialane/ui/button";
+import { useState } from "react";
+import { Award, Layers, ShieldCheck, Wallet } from "lucide-react";
 import { Input } from "@medialane/ui/input";
 import { Textarea } from "@medialane/ui/textarea";
-import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
-import { usePortalSession } from "@/hooks/use-portal-account";
-import { useRunsClient } from "@/hooks/use-runs-client";
-import { useRunExecution } from "@/hooks/use-run-execution";
+import { Field } from "@/components/launchpad/form-fields";
 import { useArtwork } from "@/hooks/use-artwork";
 import { useGroupChoice } from "@/hooks/use-group-choice";
-import { CheckoutPanel } from "@/components/launchpad/checkout-panel";
+import { useLaunchpadRun } from "@/hooks/use-launchpad-run";
+import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
+import {
+  certificateEmissionApi,
+  describeCertificateEvent,
+  executeCertificateEmissionRun,
+  type CertificateEmissionEvent,
+} from "@/lib/launchpad/certificate-emission/executor";
+import { certificateEmissionRunSpec, defaultTerms, existingChoice, type GroupChoice } from "@/lib/launchpad/certificate-emission/spec";
+import { collectionFiles, collectionImageProblem } from "@/lib/launchpad/collection-choice";
+import { invalidRecipients, parseRecipients } from "@/lib/launchpad/recipients";
+import { runSizeProblem } from "@/lib/launchpad/run-size";
+import { LAUNCHPAD } from "@/lib/launchpad/services";
+import { ArtworkDrop } from "./artwork-drop";
 import type { CollectionOption } from "./collection-picker";
 import { GroupSection } from "./group-section";
-import { collectionFiles, collectionImageProblem } from "@/lib/launchpad/collection-choice";
+import { LaunchpadForm } from "./launchpad-form";
 import { LicensingTerms } from "./licensing-terms";
 import { RecipientsSection } from "./recipients-section";
-import { ArtworkDrop } from "./artwork-drop";
-import { ClosedRunSection, PaidRunSection, recipientCount } from "./issued-run-sections";
-import { Field } from "@/components/launchpad/form-fields";
-import { TaskDialog } from "./task-dialog";
-import { parseRecipients, invalidRecipients } from "@/lib/launchpad/recipients";
-import { issuedSummary } from "@/lib/launchpad/task-progress";
-import type { LaunchpadRun } from "@medialane/sdk";
-import { LAUNCHPAD } from "@/lib/launchpad/services";
-import { executeCertificateEmissionRun, describeCertificateEvent, certificateEmissionApi } from "@/lib/launchpad/certificate-emission/executor";
-import { existingChoice, certificateEmissionRunSpec, defaultTerms, type GroupChoice } from "@/lib/launchpad/certificate-emission/spec";
+
+const WORDS = {
+  title: LAUNCHPAD.certificates.label,
+  subtitle: "Create a certificate and issue it to a list of recipients.",
+  working: "Issuing certificates",
+  unit: "certificate",
+  done: "issued",
+};
+
+const INCLUDED = [
+  { icon: ShieldCheck, title: "Non-transferable", desc: "A certificate stays with the person it was issued to." },
+  { icon: Wallet, title: "Wallets", desc: "One is created for any recipient who needs it." },
+  { icon: Layers, title: "Collections", desc: "More people can be added to the same collection later." },
+];
+
+const COLLECTION_WORDS = {
+  existing: "One of my collections",
+  fresh: "A new collection",
+  nameLabel: "Collection name",
+  namePlaceholder: "Onboarding 2026",
+  symbolPlaceholder: "ONB26",
+};
 
 export function CertificateEmissionTask() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const runParam = useSearchParams().get("run");
-  const { address, signer, hasWallet } = useWalletNativeSession();
-  const { account, refresh } = usePortalSession();
-  const client = useRunsClient();
-
-  const groupState = useGroupChoice<GroupChoice, CollectionOption>(existingChoice);
+  const group = useGroupChoice<GroupChoice, CollectionOption>(existingChoice);
+  const art = useArtwork();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const art = useArtwork();
-  const artwork = art.artwork;
   const [recipientList, setRecipientList] = useState("");
   const [terms, setTerms] = useState(defaultTerms);
 
-  const [run, setRun] = useState<LaunchpadRun | null>(null);
-  const [missing, setMissing] = useState<string[]>([]);
-  const { phase, detail: progress, error, busy, execute: runWith, save: saveWith, fail, clearError, close } = useRunExecution({
-    client,
-    signer,
-    address,
+  const collection = group.choice;
+  const artwork = art.artwork;
+  const task = useLaunchpadRun<CertificateEmissionEvent>({
+    service: LAUNCHPAD.certificates.run,
     describe: describeCertificateEvent,
-    onRun: setRun,
-    onNeedsFiles: setMissing,
-    onSuccess: () => {
-      setRecipientList("");
-      void refresh();
-    },
-  });
-  const status = run?.status ?? "DRAFT";
-
-  useEffect(() => {
-    if (!runParam || run?.id === runParam) return;
-    client
-      .get(runParam)
-      .then(setRun)
-      .catch((e) => fail(e instanceof Error ? e.message : "Could not open this run.", "idle"));
-  }, [runParam, run?.id, client, fail]);
-
-  const recipients = parseRecipients(recipientList);
-  const invalid = invalidRecipients(recipients);
-
-  const group = groupState.choice;
-  const imageProblem = groupState.mode === "new" ? collectionImageProblem(groupState.cover.artwork, artwork ? [artwork] : []) : null;
-  const runFiles = new Map<string, File>([
-    ...(group ? collectionFiles(group) : []),
-    ...(artwork ? [[artwork.name, artwork] as [string, File]] : []),
-  ]);
-
-  function chooseArtwork(file: File | undefined) {
-    if (art.choose(file)) setMissing([]);
-  }
-
-  const ready =
-    Boolean(address) &&
-    group !== null &&
-    !imageProblem &&
-    name.trim().length > 0 &&
-    recipients.length > 0 &&
-    invalid.length === 0;
-
-  const save = () =>
-    group
-      ? saveWith(async () => {
-          const spec = certificateEmissionRunSpec({
-            collection: group,
-            name,
-            description,
-            artwork,
-            recipients: recipients.map((r) => r.value),
-            terms,
-          });
-          const saved =
-            run?.status === "DRAFT" ? await client.update(run.id, spec) : await client.create(LAUNCHPAD.certificates.run, spec);
-          router.replace(`${pathname}?run=${saved.id}`);
-          return saved;
-        })
-      : undefined;
-
-  function execute(target: LaunchpadRun) {
-    setMissing([]);
-    return runWith(target, ({ deps, emit }) =>
+    files: new Map([...(collection ? collectionFiles(collection) : []), ...(artwork ? [[artwork.name, artwork] as [string, File]] : [])]),
+    execute: (run, { deps, emit, client, userAddress, files }) =>
       executeCertificateEmissionRun(
-        target.id,
+        run.id,
         {
           ...deps,
           client: certificateEmissionApi(client),
-          files: runFiles,
-          userAddress: address!,
+          files,
+          userAddress,
           collectionBase: client.runCollectionBase,
           batchBase: client.runBatchBase,
         },
         emit,
       ),
-    );
-  }
+  });
+  const { busy } = task;
 
-  async function cancel() {
-    if (!run) return;
-    try {
-      setRun(await client.cancel(run.id));
-      refresh();
-    } catch (e) {
-      fail(e instanceof Error ? e.message : "Could not cancel this run.", "idle");
-    }
-  }
+  const recipients = parseRecipients(recipientList);
+  const imageProblem = group.mode === "new" ? collectionImageProblem(group.cover.artwork, artwork ? [artwork] : []) : null;
+  const sizeProblem = runSizeProblem(1, recipients.length);
+  const canSave =
+    Boolean(task.address) &&
+    collection !== null &&
+    !imageProblem &&
+    !sizeProblem &&
+    name.trim().length > 0 &&
+    recipients.length > 0 &&
+    invalidRecipients(recipients).length === 0;
 
-  function startOver() {
-    setRun(null);
-    setMissing([]);
-    clearError();
-    router.replace(pathname);
-  }
-
-  if (!hasWallet) {
-    return (
-      <main className="container mx-auto max-w-2xl px-4 py-24 text-center">
-        <h1 className="text-2xl font-bold tracking-tight">Certificate Emission</h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Sign in to issue certificates and distribute them to a list of people.
-        </p>
-        <Button asChild className="mt-5">
-          <Link href="/connect">Sign in</Link>
-        </Button>
-      </main>
-    );
+  function save() {
+    if (!collection) return;
+    void task.save(certificateEmissionRunSpec({ collection, name, description, artwork, recipients: recipients.map((r) => r.value), terms }));
   }
 
   return (
-    <>
-      <TaskDialog
-        open={phase !== "idle"}
-        title="Issuing certificates"
-        phase={phase}
-        detail={progress}
-        error={error}
-        successLine={issuedSummary(recipientCount(run), "recipient")}
-        onClose={close}
+    <LaunchpadForm
+      task={task}
+      words={WORDS}
+      icon={Award}
+      included={INCLUDED}
+      steps={LAUNCHPAD_ABOUT.certificates.steps}
+      canSave={canSave}
+      onSave={save}
+      onStartOver={() => setRecipientList("")}
+    >
+      <GroupSection
+        heading="Collection"
+        words={COLLECTION_WORDS}
+        group={group}
+        imageProblem={imageProblem}
+        serviceId={LAUNCHPAD.certificates.collections}
+        owner={task.address ?? ""}
+        disabled={busy}
       />
 
-      <ServiceFormShell
-        icon={<Award className="h-4 w-4 text-white" />}
-        title="Certificate Emission"
-        subtitle="Create a certificate and distribute it to a recipient list — everyone gets a wallet and their certificate."
-        backSlot={
-          <Link
-            href="/launchpad"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Launchpad
-          </Link>
-        }
-        aside={
-          <ClaimRail
-            included={[
-              { icon: ShieldCheck, title: "Soulbound credential", desc: "Non-transferable — each recipient keeps the one they're issued." },
-              { icon: Wallet, title: "A wallet for everyone", desc: "We deploy one for any recipient who doesn't already have it." },
-              { icon: Layers, title: "Reusable collection", desc: "Issue more certificates into the same collection later." },
-            ]}
-            steps={["Choose a collection", "Add the certificate's name, description and artwork", "Paste a recipient list and pay once"]}
-            trustIcon={ShieldCheck}
-            trustLead="You stay in control."
-            trust="Every certificate is minted straight to the recipient's own wallet."
-          />
-        }
-      >
-        <div className="space-y-8 text-sm">
-          {status === "DRAFT" ? (
-            <>
-              <GroupSection
-                heading="Collection"
-                headingClassName="text-lg font-semibold"
-                words={{
-                  existing: "One of my collections",
-                  fresh: "A new collection",
-                  nameLabel: "Collection name",
-                  namePlaceholder: "Onboarding 2026",
-                  symbolPlaceholder: "ONB26",
-                }}
-                group={groupState}
-                imageProblem={imageProblem}
-                serviceId={LAUNCHPAD.certificates.collections}
-                owner={address ?? ""}
-                disabled={busy}
-              />
-
-              <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Certificate</h2>
-                <div className="flex flex-col gap-4 sm:flex-row">
-                  <ArtworkDrop
-                    preview={art.preview}
-                    onChoose={chooseArtwork}
-                    disabled={busy}
-                    className="rounded-xl border-2 border-dashed border-border transition-colors hover:border-primary/50"
-                    imageClassName="rounded-[10px]"
-                  />
-
-                  <div className="flex-1 space-y-4">
-                    <Field label="Name">
-                      <Input
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Course completion"
-                        disabled={busy}
-                      />
-                    </Field>
-
-                    <Field label="Description">
-                      <Textarea
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                        placeholder="What it certifies"
-                        rows={3}
-                        disabled={busy}
-                      />
-                    </Field>
-                  </div>
-                </div>
-                {art.error ? <p className="text-sm text-destructive">{art.error}</p> : null}
-              </section>
-
-              <LicensingTerms
-                terms={terms}
-                onChange={setTerms}
-                note="These cover the certificate's artwork and text. The certificate stays with its recipient."
-                disabled={busy}
-              />
-
-              <RecipientsSection
-                heading="Recipient list"
-                headingClassName="text-lg font-semibold"
-                noun="recipient"
-                value={recipientList}
-                onChange={setRecipientList}
-                disabled={busy}
-                listClassName="divide-y divide-border rounded-xl bg-muted/40 px-4"
-              />
-
-              <div className="flex items-center gap-3">
-                <Button onClick={save} disabled={!ready || busy} size="lg">
-                  {busy ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Working
-                    </>
-                  ) : (
-                    <>
-                      <Users className="mr-2 h-4 w-4" />
-                      {run ? "Save changes" : "Save and review"}
-                    </>
-                  )}
-                </Button>
-                {!address ? <span className="text-sm text-muted-foreground">Sign in to issue.</span> : null}
-              </div>
-
-              {run?.status === "DRAFT" && run.quote ? (
-                <CheckoutPanel
-                  run={run}
-                  quote={run.quote}
-                  balance={account?.creditBalance}
-                  signer={signer}
-                  client={client}
-                  onPaid={(paid) => {
-                    refresh();
-                    void execute(paid);
-                  }}
-                />
-              ) : null}
-            </>
-          ) : null}
-
-          {run && (status === "PAID" || status === "RUNNING") ? (
-            <PaidRunSection
-              run={run}
-              unit="certificate"
-              missing={missing}
-              busy={busy}
-              onContinue={() => execute(run)}
-              onCancel={cancel}
-              headingClassName="text-lg font-semibold"
-            />
-          ) : null}
-
-          {run && (status === "COMPLETED" || status === "CANCELLED") ? (
-            <ClosedRunSection run={run} noun="recipient" onStartOver={startOver} headingClassName="text-lg font-semibold" />
-          ) : null}
-
-          {error && phase === "idle" ? <p className="text-sm text-destructive">{error}</p> : null}
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold">Certificate</h2>
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <ArtworkDrop preview={art.preview} onChoose={art.choose} disabled={busy} />
+          <div className="flex-1 space-y-4">
+            <Field label="Name">
+              <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Course completion" disabled={busy} />
+            </Field>
+            <Field label="Description">
+              <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What it certifies" rows={3} disabled={busy} />
+            </Field>
+          </div>
         </div>
-      </ServiceFormShell>
-    </>
+        {art.error ? <p className="text-destructive">{art.error}</p> : null}
+      </section>
+
+      <RecipientsSection value={recipientList} onChange={setRecipientList} problem={sizeProblem} disabled={busy} />
+
+      <LicensingTerms
+        terms={terms}
+        onChange={setTerms}
+        note="These cover the certificate's artwork and text. The certificate stays with its recipient."
+        disabled={busy}
+      />
+    </LaunchpadForm>
   );
 }

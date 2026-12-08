@@ -1,18 +1,21 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { canonical } from "@/lib/seo";
 import { DataTokenizationTask } from "@/components/launchpad/data-tokenization-task";
+import { LaunchpadServicePage } from "@/components/launchpad/launchpad-service-page";
+import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
+import { canonical } from "@/lib/seo";
+
+const { service, description } = LAUNCHPAD_ABOUT.dataTokenization;
 
 export const metadata: Metadata = {
-  title: "Data Tokenization",
-  description: "Establish verifiable ownership of your data, with licensing terms that hold up wherever it travels.",
-  alternates: canonical("/launchpad/data-tokenization"),
+  title: service.label,
+  description,
+  alternates: canonical(service.href),
 };
 
 export default function DataTokenizationPage() {
   return (
-    <Suspense fallback={null}>
+    <LaunchpadServicePage about="dataTokenization">
       <DataTokenizationTask />
-    </Suspense>
+    </LaunchpadServicePage>
   );
 }

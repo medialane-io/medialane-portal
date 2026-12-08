@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
 import { DOCS_URL } from "@/lib/site";
 
-const title = "Certificate Emission";
-const description =
-  "Issue certificates to a list of people. Each one is non-transferable and stays in the recipient's own wallet.";
+const { service, description, image, steps } = LAUNCHPAD_ABOUT.certificates;
+const title = service.label;
 
 export const metadata: Metadata = {
   title,
@@ -17,14 +17,9 @@ export const metadata: Metadata = {
 const content: ServiceDetailContent = {
   title,
   description,
-  cta: { label: "Open Certificate Emission", href: "/launchpad/certificate-emission" },
-  image: "/img/certificates.jpg",
-  steps: [
-    { title: "Choose a collection", description: "Use one you already own or create a new one." },
-    { title: "Describe the certificate", description: "Add a name, what it certifies and the artwork." },
-    { title: "Add the recipients", description: "Paste their email addresses." },
-    { title: "Review and issue", description: "The total is shown in credits before you pay. Each certificate goes to the recipient's wallet." },
-  ],
+  cta: { label: "Open Certificate Emission", href: service.href },
+  image,
+  steps: [...steps],
   details: [
     { title: "Recipients", description: "A wallet is created for anyone who needs one, linked to their email address." },
     { title: "Ownership", description: "A certificate stays with the person it was issued to. The holder can choose to remove it." },
