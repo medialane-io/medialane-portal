@@ -18,7 +18,7 @@ const content: ServiceDetailContent = {
   title,
   description,
   cta: { label: "Create on medialane.io", href: `${CONSUMER_APP_URL}/launchpad` },
-  image: "/img/editions.jpg",
+  image: "/img/editions.webp",
   steps: [
     { title: "Choose a format", description: "Use a limited edition for copies of one work, or a drop for a release with its own page." },
     { title: "Add the work", description: "Upload the artwork and choose the license terms." },

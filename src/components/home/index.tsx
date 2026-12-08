@@ -15,19 +15,19 @@ const SERVICES = [
     href: "/services/data-tokenization",
     title: "Data Tokenization",
     description: "Register a catalog in one run, with license terms recorded for each item.",
-    image: "/img/registration.jpg",
+    image: "/img/registration.webp",
   },
   {
     href: "/services/tickets",
     title: "IP Ticketing",
     description: "Tickets with their own supply and validity dates, sent to a list of recipients.",
-    image: "/img/tickets.jpg",
+    image: "/img/tickets.webp",
   },
   {
     href: "/services/certificates",
     title: "Certificate Emission",
     description: "Non-transferable certificates, sent to the wallets of a list of recipients.",
-    image: "/img/certificates.jpg",
+    image: "/img/certificates.webp",
   },
 ];
 
@@ -97,7 +97,7 @@ export function HomePage() {
 
         <section className="grid items-center gap-12 lg:grid-cols-2">
           <div className="relative aspect-[3/2] overflow-hidden rounded-3xl">
-            <Image src="/img/developers.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/img/developers.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="space-y-8">
             <div className="space-y-3">

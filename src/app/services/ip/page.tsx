@@ -18,7 +18,7 @@ const content: ServiceDetailContent = {
   title,
   description,
   cta: { label: "Register work", href: "/launchpad/data-tokenization" },
-  image: "/img/creator.jpg",
+  image: "/img/creator.webp",
   steps: [
     { title: "Prepare the files", description: "Gather the works and list them in the catalog template." },
     { title: "Choose the terms", description: "Pick a license and an AI policy." },

@@ -17,7 +17,7 @@ const content: ServiceDetailContent = {
   title,
   description,
   cta: { label: "Talk to us", href: "/contact" },
-  image: "/img/organizations.jpg",
+  image: "/img/organizations.webp",
   steps: [
     { title: "Choose a credential", description: "Certificates stay with one person. Tickets and membership cards can be passed on." },
     { title: "Prepare the list", description: "Collect the email addresses of the people who will receive it." },

@@ -36,7 +36,7 @@ const NEEDS = [
 export default function ServicesPage() {
   return (
     <ContentPage>
-      <PageIntro title={title} description={description} image="/img/video-creator.jpg" primary={{ label: "Open the Launchpad", href: "/launchpad" }} secondary={{ label: "Pricing", href: "/pricing" }} />
+      <PageIntro title={title} description={description} image="/img/video-creator.webp" primary={{ label: "Open the Launchpad", href: "/launchpad" }} secondary={{ label: "Pricing", href: "/pricing" }} />
       <Stacked title="On this portal" description="These run from the Launchpad and are paid with credits.">
         <Rows items={LAUNCHPAD} />
       </Stacked>

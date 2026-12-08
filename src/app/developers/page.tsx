@@ -33,7 +33,7 @@ const ENDPOINTS = [
 export default function DevelopersPage() {
   return (
     <ContentPage>
-      <PageIntro title={title} description={description} image="/img/developers.jpg" primary={{ label: "Read the docs", href: `${DOCS_URL}/dev` }} secondary={{ label: "Get an API key", href: "/account" }} />
+      <PageIntro title={title} description={description} image="/img/developers.webp" primary={{ label: "Read the docs", href: `${DOCS_URL}/dev` }} secondary={{ label: "Get an API key", href: "/account" }} />
       <Stacked title="Getting started">
         <Steps steps={STEPS} />
       </Stacked>

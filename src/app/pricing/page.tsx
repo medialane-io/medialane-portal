@@ -34,7 +34,7 @@ export default async function PricingPage() {
 
   return (
     <ContentPage>
-      <PageIntro title={title} description={description} image="/img/payments.jpg" primary={{ label: "Open the Launchpad", href: "/launchpad" }} secondary={{ label: "Your account", href: "/account" }} />
+      <PageIntro title={title} description={description} image="/img/payments.webp" primary={{ label: "Open the Launchpad", href: "/launchpad" }} secondary={{ label: "Your account", href: "/account" }} />
 
       {pricing && runs.length > 0 ? (
         <>

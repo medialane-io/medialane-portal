@@ -18,7 +18,7 @@ const content: ServiceDetailContent = {
   title,
   description,
   cta: { label: "Open on medialane.io", href: `${CONSUMER_APP_URL}/launchpad` },
-  image: "/img/sponsorship.jpg",
+  image: "/img/sponsorship.webp",
   steps: [
     { title: "Start a deal", description: "An owner opens a work to bids, or a sponsor proposes terms for a work they like." },
     { title: "Agree on terms", description: "The terms cover the amount, the length of the license and what it allows." },

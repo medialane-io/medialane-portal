@@ -145,7 +145,7 @@ export default function PlatformPage() {
       <PageIntro
         title={title}
         description="Tokenization turns a creative work into an asset its creator owns. The creator can sell or license that asset, and the people who follow the work can help fund it."
-        image="/img/music.jpg"
+        image="/img/music.webp"
         primary={{ label: "Create on medialane.io", href: `${CONSUMER_APP_URL}/launchpad` }}
         secondary={{ label: "See the ways to earn", href: "#earn" }}
       />
@@ -156,7 +156,7 @@ export default function PlatformPage() {
 
       <section className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <Image
-          src="/img/asset-ny-5.jpg"
+          src="/img/asset-ny-5.webp"
           alt="NY #5, a photograph of the Manhattan skyline"
           width={1400}
           height={1400}
