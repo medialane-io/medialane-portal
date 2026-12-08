@@ -49,7 +49,7 @@ export function AccountContent() {
       <main className="container mx-auto max-w-2xl space-y-8 px-4 py-24">
         <header className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight">Account</h1>
-          <p className="text-muted-foreground">Sign in to see your credits, your API keys and your Launchpad runs.</p>
+          <p className="text-muted-foreground">Sign in to see your credits, your API key and your Launchpad runs.</p>
         </header>
         <HowItWorks />
         {missingKey ? (
@@ -64,10 +64,10 @@ export function AccountContent() {
   }
 
   return (
-    <main className="container mx-auto max-w-3xl space-y-10 px-4 py-16">
+    <main className="container mx-auto max-w-3xl space-y-10 px-4 pb-16 pt-24">
       <header className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Account</h1>
-        <p className="text-muted-foreground">Your credits, API keys and Launchpad runs.</p>
+        <p className="text-muted-foreground">Your credits, API key and Launchpad runs.</p>
         <nav aria-label="Next steps" className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm font-medium">
           <Link href="/launchpad" className="underline underline-offset-4">
             Start a run
