@@ -65,7 +65,7 @@ export function DataTokenizationTask() {
   const recipients = parseRecipients(recipientList);
   const imageProblem = group.mode === "new" ? collectionImageProblem(group.cover.artwork, files) : null;
   const sizeProblem = manifest ? runSizeProblem(manifest.items.length, recipients.length) : null;
-  const canSave =
+  const spec =
     Boolean(task.address) &&
     collection !== null &&
     !imageProblem &&
@@ -73,7 +73,14 @@ export function DataTokenizationTask() {
     manifest !== null &&
     manifest.items.length > 0 &&
     manifest.problems.length === 0 &&
-    invalidRecipients(recipients).length === 0;
+    invalidRecipients(recipients).length === 0
+      ? runSpec(
+          collection,
+          terms,
+          manifest.items,
+          recipients.map((r) => r.value),
+        )
+      : null;
 
   async function attach(list: FileList | null) {
     const incoming = [...(list ?? [])];
@@ -83,18 +90,6 @@ export function DataTokenizationTask() {
     if (media.length > 0) setFiles((current) => [...current.filter((f) => !media.some((m) => m.name === f.name)), ...media]);
   }
 
-  function save() {
-    if (!collection || !manifest) return;
-    void task.save(
-      runSpec(
-        collection,
-        terms,
-        manifest.items,
-        recipients.map((r) => r.value),
-      ),
-    );
-  }
-
   return (
     <LaunchpadForm
       task={task}
@@ -102,8 +97,7 @@ export function DataTokenizationTask() {
       icon={Database}
       included={INCLUDED}
       steps={LAUNCHPAD_ABOUT.dataTokenization.steps}
-      canSave={canSave}
-      onSave={save}
+      spec={spec}
       onStartOver={() => {
         setCsv(null);
         setFiles([]);

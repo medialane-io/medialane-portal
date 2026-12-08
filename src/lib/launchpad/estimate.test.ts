@@ -21,6 +21,11 @@ describe("the cost of a run", () => {
     expect(total({ service: "data-tokenization", count: 100, newCollection: true, newWallets: 0 })).toBe(920);
   });
 
+  test("a catalog sent to recipients creates every item for each of them", () => {
+    expect(total({ service: "data-tokenization", count: 10, recipients: 3, newCollection: true, newWallets: 3 })).toBe(249);
+    expect(total({ service: "data-tokenization", count: 251, recipients: 2, newCollection: true, newWallets: 0 })).toBeUndefined();
+  });
+
   test("the lines add up to the total, and empty ones are left out", () => {
     const estimate = estimateRun(LIVE_PRICES, { service: "certificates", count: 26, newCollection: false, newWallets: 0 })!;
     expect(estimate.lines).toEqual([

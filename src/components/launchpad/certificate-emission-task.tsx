@@ -82,19 +82,16 @@ export function CertificateEmissionTask() {
   const recipients = parseRecipients(recipientList);
   const imageProblem = group.mode === "new" ? collectionImageProblem(group.cover.artwork, artwork ? [artwork] : []) : null;
   const sizeProblem = runSizeProblem(1, recipients.length);
-  const canSave =
+  const spec =
     Boolean(task.address) &&
     collection !== null &&
     !imageProblem &&
     !sizeProblem &&
     name.trim().length > 0 &&
     recipients.length > 0 &&
-    invalidRecipients(recipients).length === 0;
-
-  function save() {
-    if (!collection) return;
-    void task.save(certificateEmissionRunSpec({ collection, name, description, artwork, recipients: recipients.map((r) => r.value), terms }));
-  }
+    invalidRecipients(recipients).length === 0
+      ? certificateEmissionRunSpec({ collection, name, description, artwork, recipients: recipients.map((r) => r.value), terms })
+      : null;
 
   return (
     <LaunchpadForm
@@ -103,8 +100,7 @@ export function CertificateEmissionTask() {
       icon={Award}
       included={INCLUDED}
       steps={LAUNCHPAD_ABOUT.certificates.steps}
-      canSave={canSave}
-      onSave={save}
+      spec={spec}
       onStartOver={() => setRecipientList("")}
     >
       <GroupSection

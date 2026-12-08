@@ -104,7 +104,6 @@ export function GroupSection({
               value={group.externalLink}
               onChange={(e) => group.setExternalLink(e.target.value)}
               placeholder="https://yourwebsite.com"
-             
               disabled={disabled}
             />
             {group.linkProblem ? (

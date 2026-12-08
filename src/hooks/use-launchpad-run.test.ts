@@ -86,6 +86,32 @@ describe("a launchpad run", () => {
     expect(client.update).toHaveBeenCalledWith("new", { name: "y" });
   });
 
+  test("knows when the form no longer matches what was saved", async () => {
+    const { result } = start();
+    await act(async () => result.current.save({ guests: ["a@x.com"] }));
+    expect(result.current.unsaved({ guests: ["a@x.com"] })).toBe(false);
+    expect(result.current.unsaved({ guests: ["b@x.com"] })).toBe(true);
+    expect(result.current.unsaved(null)).toBe(true);
+  });
+
+  test("a failed save leaves the changes unsaved", async () => {
+    const { result } = start();
+    await act(async () => result.current.save({ name: "x" }));
+    client.update.mockImplementationOnce(async () => {
+      throw new Error("Offline");
+    });
+    await act(async () => result.current.save({ name: "y" }));
+    expect(result.current.unsaved({ name: "y" })).toBe(true);
+  });
+
+  test("a reopened draft can be paid for while the form is empty", async () => {
+    params = new URLSearchParams("run=r1");
+    const { result } = start();
+    await waitFor(() => expect(result.current.run?.id).toBe("r1"));
+    expect(result.current.unsaved(null)).toBe(false);
+    expect(result.current.unsaved({ name: "x" })).toBe(true);
+  });
+
   test("cancelling refreshes the balance", async () => {
     const { result } = start();
     await act(async () => result.current.save({}));

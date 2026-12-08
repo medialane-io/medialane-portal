@@ -46,8 +46,7 @@ export function LaunchpadForm({
   icon: Icon,
   included,
   steps,
-  canSave,
-  onSave,
+  spec,
   onStartOver,
   children,
 }: {
@@ -56,8 +55,7 @@ export function LaunchpadForm({
   icon: LucideIcon;
   included: { icon: LucideIcon; title: string; desc: string }[];
   steps: readonly { title: string }[];
-  canSave: boolean;
-  onSave: () => void;
+  spec: unknown;
   onStartOver?: () => void;
   children: ReactNode;
 }) {
@@ -99,11 +97,13 @@ export function LaunchpadForm({
           {status === "DRAFT" ? (
             <>
               {children}
-              <Button onClick={onSave} disabled={busy || !canSave} size="lg">
+              <Button onClick={() => void task.save(spec)} disabled={busy || spec === null} size="lg">
                 {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                 {run ? "Save changes" : "Save and review"}
               </Button>
-              {run?.quote ? (
+              {run?.quote && task.unsaved(spec) ? (
+                <p className="text-muted-foreground">Save your changes to see the new total.</p>
+              ) : run?.quote ? (
                 <CheckoutPanel run={run} size={size} quote={run.quote} balance={task.balance} signer={task.signer} client={task.client} onPaid={task.paid} />
               ) : null}
             </>

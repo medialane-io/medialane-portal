@@ -32,6 +32,7 @@ export function useLaunchpadRun<E>({ service, describe, files, execute }: Option
   const client = useRunsClient();
 
   const [run, setRun] = useState<LaunchpadRun | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
   const [missing, setMissing] = useState<string[]>([]);
   const [attached, setAttached] = useState<File[]>([]);
 
@@ -66,10 +67,15 @@ export function useLaunchpadRun<E>({ service, describe, files, execute }: Option
 
   function save(spec: unknown) {
     return saveWith(async () => {
-      const saved = run?.status === "DRAFT" ? await client.update(run.id, spec) : await client.create(service, spec);
-      router.replace(`${pathname}?run=${saved.id}`);
-      return saved;
+      const draft = run?.status === "DRAFT" ? await client.update(run.id, spec) : await client.create(service, spec);
+      setSaved(JSON.stringify(spec));
+      router.replace(`${pathname}?run=${draft.id}`);
+      return draft;
     });
+  }
+
+  function unsaved(spec: unknown) {
+    return saved === null ? spec !== null : JSON.stringify(spec) !== saved;
   }
 
   function start(target: LaunchpadRun) {
@@ -95,6 +101,7 @@ export function useLaunchpadRun<E>({ service, describe, files, execute }: Option
 
   function startOver() {
     setRun(null);
+    setSaved(null);
     setMissing([]);
     setAttached([]);
     clearError();
@@ -115,6 +122,7 @@ export function useLaunchpadRun<E>({ service, describe, files, execute }: Option
     client,
     balance: account?.creditBalance,
     save,
+    unsaved,
     start,
     paid,
     cancel,

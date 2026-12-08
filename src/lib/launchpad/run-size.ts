@@ -1,8 +1,6 @@
-import { MAX_RUN_SIZE } from "./estimate";
+import { MAX_RUN_SIZE, assetsFor } from "./estimate";
 
 const lengthOf = (list: unknown): number => (Array.isArray(list) ? list.length : 0);
-
-const assetsFor = (items: number, recipients: number) => items * Math.max(1, recipients);
 
 export function runSize(spec: unknown): number {
   const { items, guests } = (spec ?? {}) as { items?: unknown; guests?: unknown };

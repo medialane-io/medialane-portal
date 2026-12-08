@@ -46,6 +46,17 @@ describe("the cost calculator", () => {
     expect(total()).toBe("920 credits ($9.20)");
   });
 
+  test("a catalog can be sent to recipients", () => {
+    render(<CostCalculator rules={LIVE_PRICES} service="data-tokenization" />);
+    fireEvent.change(screen.getByLabelText("Items"), { target: { value: "10" } });
+    fireEvent.change(screen.getByLabelText("Recipients (optional)"), { target: { value: "3" } });
+    expect((screen.getByLabelText("Recipients who need a wallet") as HTMLInputElement).value).toBe("3");
+    expect(total()).toBe("249 credits ($2.49)");
+    fireEvent.change(screen.getByLabelText("Recipients (optional)"), { target: { value: "60" } });
+    expect(total()).toBeUndefined();
+    expect(screen.getByText("A run can create up to 500 assets. This one would create 600.")).toBeTruthy();
+  });
+
   test("offers every service when none is given", () => {
     render(<CostCalculator rules={LIVE_PRICES} />);
     fireEvent.change(screen.getByLabelText("Service"), { target: { value: "certificates" } });

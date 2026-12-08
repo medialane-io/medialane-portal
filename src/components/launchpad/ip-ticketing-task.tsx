@@ -94,7 +94,7 @@ export function IpTicketingTask() {
   const imageProblem = group.mode === "new" ? collectionImageProblem(group.cover.artwork, artwork ? [artwork] : []) : null;
   const supplyText = supplyNote(supply, recipients.length);
   const sizeProblem = runSizeProblem(1, recipients.length);
-  const canSave =
+  const spec =
     Boolean(task.address) &&
     collection !== null &&
     !imageProblem &&
@@ -103,14 +103,9 @@ export function IpTicketingTask() {
     recipients.length > 0 &&
     invalidRecipients(recipients).length === 0 &&
     maxSupplyFor(recipients.length, supply) !== null &&
-    !datesProblem;
-
-  function save() {
-    if (!collection) return;
-    void task.save(
-      ticketingRunSpec({ collection, name, description, artwork, validFrom, validUntil, supply, recipients: recipients.map((r) => r.value), terms }),
-    );
-  }
+    !datesProblem
+      ? ticketingRunSpec({ collection, name, description, artwork, validFrom, validUntil, supply, recipients: recipients.map((r) => r.value), terms })
+      : null;
 
   return (
     <LaunchpadForm
@@ -119,8 +114,7 @@ export function IpTicketingTask() {
       icon={Ticket}
       included={INCLUDED}
       steps={LAUNCHPAD_ABOUT.ticketing.steps}
-      canSave={canSave}
-      onSave={save}
+      spec={spec}
       onStartOver={() => setRecipientList("")}
     >
       <section className="space-y-4">

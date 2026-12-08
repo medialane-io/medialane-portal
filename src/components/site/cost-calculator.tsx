@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { MAX_RUN_SIZE, estimateRun, type EstimateService } from "@/lib/launchpad/estimate";
+import { runSizeProblem } from "@/lib/launchpad/run-size";
 import { creditsLabel, type PricingRule } from "@/lib/pricing-groups";
 import { Facts } from "./content";
 
@@ -31,15 +32,22 @@ export function CostCalculator({ rules, service: fixed }: { rules: PricingRule[]
   const serviceId = useId();
   const [service, setService] = useState<EstimateService>(fixed ?? "tickets");
   const [size, setSize] = useState("100");
+  const [catalogRecipients, setCatalogRecipients] = useState("");
   const [wallets, setWallets] = useState<string | null>(null);
   const [newCollection, setNewCollection] = useState(true);
 
   const { unit } = SERVICES.find((option) => option.value === service)!;
-  const toRecipients = service !== "data-tokenization";
+  const catalog = service === "data-tokenization";
   const count = wholeNumber(size);
   const inRange = count >= 1 && count <= MAX_RUN_SIZE;
-  const newWallets = !toRecipients ? 0 : wallets === null ? count : Math.min(count, wholeNumber(wallets) || 0);
-  const estimate = inRange ? estimateRun(rules, { service, count, newCollection, newWallets }) : null;
+  const recipients = catalog ? wholeNumber(catalogRecipients) || 0 : count;
+  const newWallets = wallets === null ? recipients : Math.min(recipients, wholeNumber(wallets) || 0);
+  const sizeProblem = !inRange
+    ? "A run can have 1 to 500. Larger lists can be split into several runs."
+    : catalog
+      ? runSizeProblem(count, recipients)
+      : null;
+  const estimate = sizeProblem ? null : estimateRun(rules, { service, count, recipients, newCollection, newWallets });
 
   return (
     <div className="grid gap-10 rounded-3xl bg-foreground/[0.04] p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
@@ -59,8 +67,14 @@ export function CostCalculator({ rules, service: fixed }: { rules: PricingRule[]
           </div>
         )}
         <NumberField label={unit} value={size} max={MAX_RUN_SIZE} onChange={setSize} />
-        {toRecipients ? (
-          <NumberField label="Recipients who need a wallet" value={wallets ?? size} max={inRange ? count : MAX_RUN_SIZE} onChange={setWallets} />
+        {catalog ? <NumberField label="Recipients (optional)" value={catalogRecipients} max={MAX_RUN_SIZE} onChange={setCatalogRecipients} /> : null}
+        {!catalog || recipients > 0 ? (
+          <NumberField
+            label="Recipients who need a wallet"
+            value={wallets ?? (catalog ? catalogRecipients : size)}
+            max={inRange ? recipients : MAX_RUN_SIZE}
+            onChange={setWallets}
+          />
         ) : null}
         <label className="flex items-center gap-3 text-[0.9375rem] text-foreground">
           <input type="checkbox" checked={newCollection} onChange={(e) => setNewCollection(e.target.checked)} className="h-5 w-5 accent-primary" />
@@ -82,7 +96,7 @@ export function CostCalculator({ rules, service: fixed }: { rules: PricingRule[]
           </>
         ) : (
           <p className="text-foreground/70">
-            {inRange ? "Prices are unavailable right now. Please try again in a moment." : "A run can have 1 to 500. Larger lists can be split into several runs."}
+            {sizeProblem ?? "Prices are unavailable right now. Please try again in a moment."}
           </p>
         )}
       </div>
