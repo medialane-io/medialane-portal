@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
-import { CardGrid, InfoCard, PageBody, PageHero } from "@/components/site/page-shell";
+import { ContentPage, PageIntro, ReadMore, Rows, Stacked } from "@/components/site/content";
 import { CONTACT_EMAIL, DOCS_URL } from "@/lib/site";
 
 const title = "Contact";
-const description = "Tell us what you are protecting, issuing or building, and we will help you choose the right service.";
+const description = "Write to us about your project, and we can help you choose a service.";
 
 export const metadata: Metadata = {
   title,
@@ -14,38 +14,27 @@ export const metadata: Metadata = {
 };
 
 const INCLUDE = [
-  { title: "What you want to do", description: "Register a catalog, issue tickets or certificates, license work for AI use, or build it into your product." },
-  { title: "How much", description: "A rough size: the number of items, recipients or calls you expect." },
-  { title: "Where you are", description: "Your organization and where your audience or rights holders are." },
+  { title: "Your project", description: "What you would like to do, such as registering a catalog or issuing tickets." },
+  { title: "Size", description: "A rough number of items, recipients or API calls." },
+  { title: "Location", description: "Where your organization and your audience are." },
+  { title: "Timing", description: "Any dates we should know about, such as an event or a launch." },
 ];
 
 export default function ContactPage() {
   return (
-    <div className="pb-20">
-      <PageHero title="Talk to us" description={description}>
-        <div>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="inline-flex items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            {CONTACT_EMAIL}
-          </a>
-        </div>
-      </PageHero>
-      <PageBody>
-        <CardGrid columns={3}>
-          {INCLUDE.map((item) => (
-            <InfoCard key={item.title} {...item} />
-          ))}
-        </CardGrid>
-        <p className="text-center text-sm text-muted-foreground">
-          Looking for technical answers first? Read the{" "}
-          <a href={DOCS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-            docs
-          </a>
-          .
-        </p>
-      </PageBody>
-    </div>
+    <ContentPage>
+      <PageIntro title={title} description={description} primary={{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }} />
+      <Stacked title="What to include" description="These details help us reply with something useful.">
+        <Rows items={INCLUDE} />
+      </Stacked>
+      <ReadMore
+        links={[
+          { label: "Documentation", href: DOCS_URL },
+          { label: "Support", href: `${DOCS_URL}/support` },
+          { label: "Services", href: "/services" },
+          { label: "Pricing", href: "/pricing" },
+        ]}
+      />
+    </ContentPage>
   );
 }

@@ -1,53 +1,45 @@
-import Link from "next/link";
-import { CardGrid, InfoCard, PageBody, PageHero, Section, StepList } from "@/components/site/page-shell";
-
-export interface ServiceDetailBlock {
-  eyebrow?: string;
-  title: string;
-  description: string;
-}
+import {
+  ContentPage,
+  PageIntro,
+  Questions,
+  ReadMore,
+  Rows,
+  Stacked,
+  Steps,
+  type Action,
+  type Question,
+  type TextItem,
+} from "@/components/site/content";
 
 export interface ServiceDetailContent {
-  eyebrow?: string;
   title: string;
   description: string;
-  blocks: ServiceDetailBlock[];
-  steps?: { title: string; description: string }[];
-  cta?: { label: string; href: string };
+  cta: Action;
+  image: string;
+  steps: TextItem[];
+  details: TextItem[];
+  questions: Question[];
+  links: Action[];
 }
 
 export function ServiceDetailPage({ content }: { content: ServiceDetailContent }) {
   return (
-    <div className="pb-20">
-      <PageHero eyebrow={content.eyebrow} title={content.title} description={content.description}>
-        {content.cta ? (
-          <div>
-            <Link
-              href={content.cta.href}
-              className="inline-flex items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              {content.cta.label}
-            </Link>
-          </div>
-        ) : null}
-      </PageHero>
-      <PageBody>
-        <CardGrid columns={3}>
-          {content.blocks.map((block) => (
-            <InfoCard key={block.title} eyebrow={block.eyebrow} title={block.title} description={block.description} />
-          ))}
-        </CardGrid>
-        {content.steps ? (
-          <Section title="How it works">
-            <StepList steps={content.steps} />
-          </Section>
-        ) : null}
-        <div className="text-center">
-          <Link href="/services" className="text-sm font-medium text-primary hover:underline">
-            All services
-          </Link>
-        </div>
-      </PageBody>
-    </div>
+    <ContentPage>
+      <PageIntro
+        title={content.title}
+        description={content.description}
+        image={content.image}
+        primary={content.cta}
+        secondary={{ label: "All services", href: "/services" }}
+      />
+      <Stacked title="How it works">
+        <Steps steps={content.steps} />
+      </Stacked>
+      <Stacked title="Details">
+        <Rows items={content.details} />
+      </Stacked>
+      <Questions items={content.questions} />
+      <ReadMore links={content.links} />
+    </ContentPage>
   );
 }

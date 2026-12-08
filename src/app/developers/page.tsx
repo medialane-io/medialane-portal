@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
-import { CardGrid, InfoCard, PageBody, PageHero, Section, StepList } from "@/components/site/page-shell";
+import { ContentPage, PageIntro, ReadMore, Rows, Stacked, Steps } from "@/components/site/content";
 import { DOCS_URL } from "@/lib/site";
 
 const title = "Developers";
-const description =
-  "A typed SDK, a service registry and one API for every live service: registration, licensing, minting, marketplace orders, metadata and onchain activity.";
+const description = "An API and a typed SDK for creating assets, reading onchain data and trading on the marketplace.";
 
 export const metadata: Metadata = {
   title,
@@ -15,69 +14,41 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { title: "Sign in and get a key", description: "Sign in with your email, then create your API key from your account. An account has one key." },
-  { title: "Top up", description: "Add USDC to cover every call your key makes." },
-  { title: "Read the service registry", description: "Every service is described as structured data, so behavior is clear before the first call." },
-  { title: "Call the API or sign an intent", description: "Reads return indexed data. Writes return ready-to-sign calldata, so your wallet key stays on your device." },
+  { title: "Get a key", description: "Sign in with your email and create an API key from your account." },
+  { title: "Add credits", description: "Top up with USDC. Calls made with the key use these credits." },
+  { title: "Choose a service", description: "The service registry describes what each service does and which actions it supports." },
+  { title: "Make a call", description: "Reads return indexed data. Writes return calldata for your wallet to sign." },
 ];
 
 const ENDPOINTS = [
-  { title: "Metadata", description: "Upload and resolve metadata for any asset, including license terms, AI policy and provenance." },
-  { title: "Launch and mint", description: "Deploy collections and mint assets programmatically, with ready-to-sign calldata." },
-  { title: "Collections and tokens", description: "Collection metadata, token inventories and ownership, indexed from the chain." },
-  { title: "Onchain activity", description: "Mints, transfers, sales, offers and cancellations, indexed as they happen." },
-  { title: "Marketplace orders", description: "Query listings, bids and completed sales, and sign trade intents with your own wallet." },
-  { title: "Tickets and clubs", description: "Issue and query tickets and membership cards, with full holder history." },
-  { title: "Sponsorship", description: "Bids and licenses settled directly when a deal is accepted." },
-  { title: "Coins", description: "Deploy and track fixed-supply coins." },
-];
-
-const CALLERS = [
-  { title: "Businesses", description: "Use the Launchpad services, or call the same capabilities from your own systems." },
-  { title: "AI agents", description: "Authenticate headlessly with a keypair and pay per call over x402, at the same prices as a person." },
+  { title: "Metadata", description: "Upload and resolve metadata, including license terms and AI policy." },
+  { title: "Collections and tokens", description: "Create collections, mint assets and read who owns them." },
+  { title: "Activity", description: "Read mints, transfers, sales, offers and cancellations." },
+  { title: "Marketplace orders", description: "Query listings and offers, and prepare trades for a wallet to sign." },
+  { title: "Tickets and clubs", description: "Issue tickets and membership cards, and check who holds them." },
+  { title: "Sponsorship", description: "Work with sponsorship offers, bids and licenses." },
+  { title: "Coins", description: "Deploy fixed-supply coins and follow them after launch." },
 ];
 
 export default function DevelopersPage() {
   return (
-    <div className="pb-20">
-      <PageHero
-        title="One API for the whole protocol"
-        description="One API covers every live service, for businesses and AI agents alike. Sign in, get a key and start building."
-      >
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={DOCS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            Read the docs
-          </a>
-        </div>
-      </PageHero>
-
-      <PageBody>
-        <Section title="Get building">
-          <StepList steps={STEPS} />
-        </Section>
-
-        <Section title="Every live service, one API">
-          <CardGrid columns={4}>
-            {ENDPOINTS.map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </CardGrid>
-        </Section>
-
-        <Section title="Built for every caller" description="The same registry and the same API for everyone.">
-          <CardGrid columns={2}>
-            {CALLERS.map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </CardGrid>
-        </Section>
-
-      </PageBody>
-    </div>
+    <ContentPage>
+      <PageIntro title={title} description={description} image="/img/developers.jpg" primary={{ label: "Read the docs", href: `${DOCS_URL}/dev` }} secondary={{ label: "Get an API key", href: "/account" }} />
+      <Stacked title="Getting started">
+        <Steps steps={STEPS} />
+      </Stacked>
+      <Stacked title="What the API covers">
+        <Rows items={ENDPOINTS} />
+      </Stacked>
+      <ReadMore
+        links={[
+          { label: "API reference", href: `${DOCS_URL}/dev/api` },
+          { label: "SDK", href: `${DOCS_URL}/dev/sdk` },
+          { label: "SDK on GitHub", href: "https://github.com/medialane-io/medialane-sdk" },
+          { label: "AI agents", href: "/agents" },
+          { label: "Pricing", href: "/pricing" },
+        ]}
+      />
+    </ContentPage>
   );
 }

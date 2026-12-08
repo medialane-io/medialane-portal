@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import type { ReactNode } from "react";
+import { ContentPage, Facts, Heading, PageIntro, Points, Questions, ReadMore, Rows, Split, Stacked, Steps, TextLink } from "@/components/site/content";
 import { VideoFrame } from "@/components/site/page-shell";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
@@ -56,7 +55,7 @@ const WAYS_TO_EARN = [
   {
     title: "Tickets",
     href: "/services/tickets",
-    description: "Event tickets have their own supply and validity dates. The creator decides if they can be passed on.",
+    description: "Event tickets have their own supply and validity dates, and holders can resell them.",
     paid: "as tickets sell",
   },
   {
@@ -140,91 +139,20 @@ const GUIDES = [
   { label: "Sponsorship", href: `${DOCS_URL}/learn/ip-sponsorship` },
 ];
 
-const SOFT = "text-foreground/70";
-const RULE = "border-t border-foreground/10";
-const SPLIT = "grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-20";
-
-function Heading({ title, children }: { title: string; children?: ReactNode }) {
-  return (
-    <div className="max-w-xl space-y-3.5">
-      <h2 className="font-display text-[1.7rem] font-semibold leading-[1.12] text-foreground sm:text-[2rem] lg:text-[2.5rem]">{title}</h2>
-      {children ? <p className={`text-pretty text-[1.0625rem] leading-relaxed ${SOFT}`}>{children}</p> : null}
-    </div>
-  );
-}
-
-function Point({ title, description }: { title: string; description: string }) {
-  return (
-    <div className="space-y-1.5">
-      <h3 className="font-display text-lg font-semibold text-foreground">{title}</h3>
-      <p className={`text-pretty text-[0.9375rem] leading-relaxed ${SOFT}`}>{description}</p>
-    </div>
-  );
-}
-
-function Facts({ rows }: { rows: { label: string; value: string }[] }) {
-  return (
-    <dl className="text-[0.9375rem]">
-      {rows.map((row) => (
-        <div key={row.label} className={`flex justify-between gap-4 py-3 ${RULE}`}>
-          <dt className={SOFT}>{row.label}</dt>
-          <dd className="text-right font-medium tabular-nums text-foreground">{row.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-function TextLink({ href, className = "", children }: { href: string; className?: string; children: ReactNode }) {
-  const classes = `transition-colors hover:text-primary ${className}`;
-  return href.startsWith("/") ? (
-    <Link href={href} className={classes}>
-      {children}
-    </Link>
-  ) : (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
-      {children}
-    </a>
-  );
-}
-
 export default function PlatformPage() {
   return (
-    <div className="mx-auto w-full max-w-screen-xl space-y-24 px-4 pb-24 pt-28 sm:px-6 lg:space-y-32 lg:pb-32 lg:pt-40">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] text-foreground sm:text-6xl sm:leading-[1.02] lg:text-7xl lg:leading-[1.02]">{title}</h1>
-        <p className={`mt-6 text-pretty text-lg leading-normal sm:text-xl ${SOFT}`}>
-          Tokenization turns a creative work into an asset its creator owns. The creator can sell or license that asset, and the people who follow the work can
-          help fund it.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-[0.9375rem] font-medium">
-          <a
-            href={`${CONSUMER_APP_URL}/launchpad`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-foreground px-6 py-3 text-background transition-opacity hover:opacity-85"
-          >
-            Create on medialane.io
-          </a>
-          <a href="#earn" className="transition-colors hover:text-primary">
-            See the ways to earn
-          </a>
-        </div>
-      </header>
+    <ContentPage>
+      <PageIntro
+        title={title}
+        description="Tokenization turns a creative work into an asset its creator owns. The creator can sell or license that asset, and the people who follow the work can help fund it."
+        image="/img/music.jpg"
+        primary={{ label: "Create on medialane.io", href: `${CONSUMER_APP_URL}/launchpad` }}
+        secondary={{ label: "See the ways to earn", href: "#earn" }}
+      />
 
-      <section className="space-y-10 lg:space-y-12">
-        <Heading title="Tokenizing a work">The steps are the same for a song, a photograph, a film or an article.</Heading>
-        <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          {STEPS.map((step, index) => (
-            <li key={step.title} className="flex gap-4 lg:block lg:space-y-4">
-              <span aria-hidden className="w-5 shrink-0 font-display text-2xl font-semibold leading-none text-primary lg:block">
-                {index + 1}
-              </span>
-              <Point {...step} />
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Stacked title="Tokenizing a work" description="The steps are the same for a song, a photograph, a film or an article.">
+        <Steps steps={STEPS} />
+      </Stacked>
 
       <section className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <Image
@@ -246,38 +174,30 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      <section id="earn" className="scroll-mt-24 space-y-9">
-        <Heading title="Ways to earn">Each service brings in income differently, and one work can use several.</Heading>
-        <ul>
-          {WAYS_TO_EARN.map((way) => (
-            <li key={way.title} className={`grid gap-1.5 py-5 text-[0.9375rem] leading-relaxed lg:grid-cols-[13rem_1fr_20rem] lg:items-baseline lg:gap-12 ${RULE}`}>
-              <h3 className="font-display text-lg font-semibold text-foreground">
-                <TextLink href={way.href}>{way.title}</TextLink>
-              </h3>
-              <p className={`text-pretty ${SOFT}`}>{way.description}</p>
-              <p className={`text-pretty ${SOFT}`}>
-                <span className="font-medium text-foreground">Paid</span> {way.paid}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Stacked id="earn" title="Ways to earn" description="Each service brings in income differently, and one work can use several.">
+        <Rows
+          items={WAYS_TO_EARN.map(({ paid, ...way }) => ({
+            ...way,
+            note: (
+              <>
+                <span className="font-medium text-foreground">Paid</span> {paid}
+              </>
+            ),
+          }))}
+        />
+      </Stacked>
 
-      <section className={SPLIT}>
-        <Heading title="Creator capital markets">
-          Capital markets are where projects find funding. In creator capital markets the asset is a creative work, and its audience can take part.
-        </Heading>
-        <div className="grid gap-8 sm:grid-cols-2 lg:gap-x-12 lg:gap-y-10 lg:pt-2">
-          {CAPITAL_MARKETS.map((point) => (
-            <Point key={point.title} {...point} />
-          ))}
-        </div>
-      </section>
+      <Split
+        title="Creator capital markets"
+        description="Capital markets are where projects find funding. In creator capital markets the asset is a creative work, and its audience can take part."
+      >
+        <Points items={CAPITAL_MARKETS} />
+      </Split>
 
-      <section className="space-y-9">
-        <Heading title="Where the money goes">
-          Two example sales of the same work. The 1% fee goes to the creators fund, and Medialane DAO members vote on how the fund is used.
-        </Heading>
+      <Stacked
+        title="Where the money goes"
+        description="Two example sales of the same work. The 1% fee goes to the creators fund, and Medialane DAO members vote on how the fund is used."
+      >
         <div className="grid gap-11 lg:grid-cols-2 lg:gap-20">
           {EXAMPLE_SALES.map((sale) => (
             <div key={sale.title} className="space-y-4">
@@ -286,39 +206,13 @@ export default function PlatformPage() {
             </div>
           ))}
         </div>
-      </section>
+      </Stacked>
 
-      <section className={SPLIT}>
-        <Heading title="Questions" />
-        <div>
-          {QUESTIONS.map((item) => (
-            <details key={item.question} className={`group ${RULE}`}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.0625rem] font-medium text-foreground [&::-webkit-details-marker]:hidden">
-                {item.question}
-                <span aria-hidden className={`text-2xl font-normal leading-none transition-transform group-open:rotate-45 ${SOFT}`}>
-                  +
-                </span>
-              </summary>
-              <p className={`max-w-2xl text-pretty pb-5 pr-8 leading-relaxed ${SOFT}`}>{item.answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <Questions items={QUESTIONS} />
 
       <VideoFrame id="uH3jem2_Ix8" title="Trailer: the story of media" />
 
-      <section className={SPLIT}>
-        <Heading title="Read more">These guides in the documentation go into more detail.</Heading>
-        <ul className="font-medium text-foreground">
-          {GUIDES.map((guide) => (
-            <li key={guide.label} className={RULE}>
-              <TextLink href={guide.href} className="block py-3.5">
-                {guide.label}
-              </TextLink>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+      <ReadMore description="These guides in the documentation go into more detail." links={GUIDES} />
+    </ContentPage>
   );
 }

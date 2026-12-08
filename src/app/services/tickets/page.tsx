@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { DOCS_URL } from "@/lib/site";
 
 const title = "IP Ticketing";
 const description =
-  "Tickets with their own supply and validity window, sent to a guest list and checkable against the chain.";
+  "Create tickets for an event and send them to a guest list. Each ticket type has its own supply and validity dates.";
 
 export const metadata: Metadata = {
   title,
@@ -14,18 +15,34 @@ export const metadata: Metadata = {
 };
 
 const content: ServiceDetailContent = {
-  eyebrow: "Launchpad",
-  title: "Tickets your guests can hold and you can verify",
-  description:
-    "Create a ticket with its own supply and validity window and send it to a guest list. Guests receive their ticket right away, with nothing to set up.",
-  cta: { label: "Get started", href: "/launchpad/ip-ticketing" },
-  blocks: [
-    { eyebrow: "Supply and validity", title: "Set how many, and when", description: "Each ticket type has its own supply and a start and end time." },
-    { eyebrow: "Guest list", title: "Send to a list of people", description: "Add your guests and they each receive a ticket. Anyone without a wallet gets one created for them." },
-    { eyebrow: "Transfer", title: "Resale is your call", description: "Let a ticket be passed on, or keep it with its original holder. You choose per ticket." },
-    { eyebrow: "At the door", title: "Checked against the chain", description: "A ticket is verified directly against the chain, so the door always sees exactly what was issued." },
-    { eyebrow: "Reusable", title: "One group, many events", description: "Issue new tickets into a group you already created." },
-    { eyebrow: "Terms", title: "License terms and AI policy", description: "Every ticket carries its terms, including an AI policy, in its record." },
+  title,
+  description,
+  cta: { label: "Open IP Ticketing", href: "/launchpad/ip-ticketing" },
+  image: "/img/tickets.jpg",
+  steps: [
+    { title: "Describe the ticket", description: "Add a name, a description and the artwork." },
+    { title: "Set dates and supply", description: "Choose when the ticket is valid and how many exist." },
+    { title: "Add the guest list", description: "Paste your guests' email addresses." },
+    { title: "Review and send", description: "The total is shown in credits before you pay. Each guest's ticket goes to their own wallet." },
+  ],
+  details: [
+    { title: "Guests", description: "A wallet is created for any guest who needs one, linked to their email address." },
+    { title: "Validity", description: "A ticket can have a start date and an end date. Its page shows whether it is upcoming, happening now or ended." },
+    { title: "Supply", description: "The number of tickets is fixed when the ticket type is created. Left empty, it matches the guest list." },
+    { title: "Resale", description: "Holders can sell a ticket on the marketplace, and the organizer can set a royalty of up to 50%." },
+    { title: "Groups", description: "Tickets are kept in a group, which can be used again for later events." },
+  ],
+  questions: [
+    { question: "How do guests open their ticket?", answer: "They sign in to medialane.io with the email address on the guest list. The organizer lets guests know their ticket is there." },
+    { question: "How is a ticket checked?", answer: "Who holds a ticket and its validity dates can be read from the chain. Apps can make the same check through the API." },
+    { question: "How many guests can one run include?", answer: "Up to 500. More guests can be added in another run." },
+    { question: "Can the dates be changed later?", answer: "The dates and supply are permanent once the ticket type is created, so it helps to review them first." },
+  ],
+  links: [
+    { label: "IP Ticketing guide", href: `${DOCS_URL}/learn/ip-ticketing` },
+    { label: "Tickets on the marketplace", href: `${DOCS_URL}/learn/ip-tickets` },
+    { label: "Clubs", href: "/services/club" },
+    { label: "Pricing", href: "/pricing" },
   ],
 };
 

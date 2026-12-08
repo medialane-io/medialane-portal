@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
-import { CardGrid, InfoCard, PageBody, PageHero, Section } from "@/components/site/page-shell";
-import { CONSUMER_APP_URL } from "@/lib/site";
+import { ContentPage, PageIntro, ReadMore, Rows, Stacked } from "@/components/site/content";
+import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
 
 const title = "Services";
 const description =
-  "Protect a catalog, issue tickets and certificates, and set license terms for AI use. Available from the Launchpad, with the wider protocol behind them.";
+  "Services for registering creative work, issuing tickets and certificates, and earning from what you own.";
 
 export const metadata: Metadata = {
   title,
@@ -15,80 +15,45 @@ export const metadata: Metadata = {
 };
 
 const LAUNCHPAD = [
-  { href: "/services/data-tokenization", eyebrow: "Launchpad", title: "Data Tokenization", description: "Register a whole catalog at once, with authorship, date and license terms recorded for each item." },
-  { href: "/services/tickets", eyebrow: "Launchpad", title: "IP Ticketing", description: "Tickets with their own supply and validity window, sent to a guest list and verifiable onchain." },
-  { href: "/services/certificates", eyebrow: "Launchpad", title: "Certificate Emission", description: "Non-transferable certificates sent to a list of recipients, who keep them in their own wallet." },
+  { href: "/services/data-tokenization", title: "Data Tokenization", description: "Register a catalog in one run, with the author, date and license terms recorded for each item." },
+  { href: "/services/tickets", title: "IP Ticketing", description: "Create tickets with their own supply and validity dates, and send them to a guest list." },
+  { href: "/services/certificates", title: "Certificate Emission", description: "Issue non-transferable certificates to a list of people, who hold them in their own wallet." },
 ];
 
-const SOLUTIONS = [
-  { href: "/services/ip", title: "IP protection", description: "A permanent, verifiable record of authorship and date for creative work, built for the Berne Convention." },
-  { href: "/services/ai-data", title: "AI data licensing", description: "Set an AI policy and license terms for each work in your catalog." },
-  { href: "/services/tokenize", title: "Credentials for organizations", description: "Passes, certificates and tickets for members, students and attendees." },
+const MARKETPLACE = [
+  { href: "/services/nfteditions", title: "Limited editions and drops", description: "Release a work in a set number of copies, or open a new collection for a set period." },
+  { href: "/services/club", title: "Clubs", description: "Run a membership program with cards that members own and can resell." },
+  { href: "/services/sponsorship", title: "Sponsorship", description: "A sponsor pays the owner of a work and receives a license." },
 ];
 
-const PROTOCOL = [
-  { href: "/services/nfteditions", title: "Limited editions and drops", description: "Numbered editions of a work and timed collection drops with a price, a supply and a window." },
-  { href: "/services/club", title: "Clubs", description: "Tiered membership cards, issued as a collection." },
-  { href: "/services/sponsorship", title: "Sponsorship", description: "A sponsor bids on an asset and receives a license, settled directly between the two parties." },
-];
-
-const USE_CASES = [
-  { eyebrow: "Publishers and media networks", title: "Register an archive, set its AI policy", description: "Tokenize a back catalog once, with the terms for AI use set per item, and a record of authorship anyone can check." },
-  { eyebrow: "Studios and agencies", title: "Timestamp work before it is shared", description: "Record concepts, edits and final deliverables with an author and a date before they leave your hands." },
-  { eyebrow: "Event organizers", title: "Sell tickets that can be checked", description: "Issue tickets with a supply and a validity window, and verify them against the chain at the door." },
-  { eyebrow: "Schools and training providers", title: "Issue certificates people keep", description: "Send a certificate to every graduate, held in their own wallet and verifiable by anyone." },
-  { eyebrow: "Data owners and sample libraries", title: "License a catalog with terms attached", description: "Publish items with license terms and an AI policy that stay with each item wherever it goes." },
+const NEEDS = [
+  { href: "/services/ip", title: "Show who made a work", description: "Publishers, studios and freelancers can record authorship and date before sharing their work." },
+  { href: "/services/ai-data", title: "Set terms for AI", description: "Data owners and media archives can record an AI policy and a license with each work." },
+  { href: "/services/tokenize", title: "Issue credentials", description: "Schools, event organizers and associations can send credentials to the people they serve." },
+  { href: "/infrastructure", title: "Add it to a product", description: "Product teams can offer these services inside their own app through the API." },
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="pb-20">
-      <PageHero
-        title="Services for protecting, licensing and issuing"
-        description="Protect creative work, license it for AI, and issue tickets and certificates, each with a permanent record anyone can verify."
+    <ContentPage>
+      <PageIntro title={title} description={description} image="/img/video-creator.jpg" primary={{ label: "Open the Launchpad", href: "/launchpad" }} secondary={{ label: "Pricing", href: "/pricing" }} />
+      <Stacked title="On this portal" description="These run from the Launchpad and are paid with credits.">
+        <Rows items={LAUNCHPAD} />
+      </Stacked>
+      <Stacked title="On medialane.io" description="Creators use these to sell to an audience. They are also available through the API.">
+        <Rows items={MARKETPLACE} />
+      </Stacked>
+      <Stacked title="Find a service by need">
+        <Rows items={NEEDS} />
+      </Stacked>
+      <ReadMore
+        links={[
+          { label: "How it works", href: "/platform" },
+          { label: "Service guides", href: `${DOCS_URL}/learn/services` },
+          { label: "Open medialane.io", href: CONSUMER_APP_URL },
+          { label: "Talk to us", href: "/contact" },
+        ]}
       />
-      <PageBody>
-        <Section title="From the Launchpad" description="Available now.">
-          <CardGrid columns={3}>
-            {LAUNCHPAD.map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </CardGrid>
-        </Section>
-
-        <Section title="Solutions">
-          <CardGrid columns={3}>
-            {SOLUTIONS.map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </CardGrid>
-        </Section>
-
-        <Section
-          title="Also on the protocol"
-          description="Available through the API and on medialane.io."
-        >
-          <CardGrid columns={3}>
-            {PROTOCOL.map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </CardGrid>
-          <div className="text-center">
-            <a href={CONSUMER_APP_URL} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline">
-              Open medialane.io
-            </a>
-          </div>
-        </Section>
-
-        <Section title="How teams use it">
-          <CardGrid columns={3}>
-            {USE_CASES.map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </CardGrid>
-        </Section>
-
-      </PageBody>
-    </div>
+    </ContentPage>
   );
 }

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
-import { BERNE_COUNTRIES } from "@/lib/site";
+import { DOCS_URL } from "@/lib/site";
 
 const title = "AI data licensing";
 const description =
-  "Set an AI policy and license terms for each work in your catalog, recorded with its author and date.";
+  "Record what AI systems may do with your catalog. The policy and license terms are stored with each work, where people and software can read them.";
 
 export const metadata: Metadata = {
   title,
@@ -15,16 +15,32 @@ export const metadata: Metadata = {
 };
 
 const content: ServiceDetailContent = {
-  eyebrow: "Solutions",
-  title: "AI terms for your catalog",
-  description:
-    "Each work in a catalog can carry an AI policy and license terms. They are recorded with the work, where people and AI systems can read them.",
+  title,
+  description,
   cta: { label: "Register a catalog", href: "/launchpad/data-tokenization" },
-  blocks: [
-    { eyebrow: "AI policy", title: "Allowed, Training Only or Not Allowed", description: "Choose one of these settings when the work is registered. It becomes part of the asset's record." },
-    { eyebrow: "License", title: "Terms for each work", description: "The record includes the license type, commercial use, derivatives, attribution, territory and royalty." },
-    { eyebrow: "Provenance", title: "Author and date", description: `The record shows who registered the work and when. It is built for the Berne Convention, which covers ${BERNE_COUNTRIES} countries.` },
-    { eyebrow: "Access", title: "Readable through the API", description: "AI agents and developers can look up a work's policy and terms with an API call." },
+  image: "/img/ai-data.jpg",
+  steps: [
+    { title: "Add the catalog", description: "List the works in a CSV and attach the files." },
+    { title: "Choose an AI policy", description: "Pick Allowed, Training Only or Not Allowed." },
+    { title: "Choose a license", description: "Set commercial use, derivatives and attribution." },
+    { title: "Register", description: "The policy and the license are recorded with every work in the run." },
+  ],
+  details: [
+    { title: "Allowed", description: "AI systems may use the work under its license." },
+    { title: "Training Only", description: "The work may be used to train models." },
+    { title: "Not Allowed", description: "The owner does not permit AI use of the work." },
+    { title: "Reading the terms", description: "Developers and AI agents can look up a work's policy through the API. It is also shown on the work's page." },
+  ],
+  questions: [
+    { question: "Does the policy block AI systems?", answer: "The policy is a public statement of the owner's terms. Following it is up to the people who run the AI system, and the record shows what the terms were." },
+    { question: "Can works have different policies?", answer: "Yes. Each run has one policy, so works that need another can go in a separate run." },
+    { question: "Can a buyer ask for other terms?", answer: "On medialane.io, anyone can propose a license and a fee to the creator of a work." },
+  ],
+  links: [
+    { label: "Programmable licensing", href: `${DOCS_URL}/learn/programmable-licensing` },
+    { label: "Data Tokenization", href: "/services/data-tokenization" },
+    { label: "AI agents", href: "/agents" },
+    { label: "Developers", href: "/developers" },
   ],
 };
 

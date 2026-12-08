@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { DOCS_URL } from "@/lib/site";
 
 const title = "Data Tokenization";
 const description =
-  "Register a whole catalog at once. Every item is created in your own collection with authorship, date and license terms recorded permanently.";
+  "Register a catalog in one run. Each item is created in your own collection, with its author, date and license terms on record.";
 
 export const metadata: Metadata = {
   title,
@@ -14,18 +15,34 @@ export const metadata: Metadata = {
 };
 
 const content: ServiceDetailContent = {
-  eyebrow: "Launchpad",
-  title: "Register a whole catalog at once",
-  description:
-    "Add the items, set the terms once, and every item is created in your own collection with authorship, date and license terms recorded permanently.",
-  cta: { label: "Get started", href: "/launchpad/data-tokenization" },
-  blocks: [
-    { eyebrow: "Proof", title: "Authorship and date, kept", description: "Each item carries a permanent record of who made it and when, in content-addressed metadata anyone can verify." },
-    { eyebrow: "Terms", title: "License terms that travel", description: "License type, commercial use, derivatives, attribution, territory and royalty are recorded with every item." },
-    { eyebrow: "AI", title: "An AI policy per item", description: "Choose Allowed, Training Only or Not Allowed. The policy is part of the item's record." },
-    { eyebrow: "Your collection", title: "New or existing", description: "Create items in a collection you already own, or start a new one. Everything is issued to your own wallet." },
-    { eyebrow: "Saved", title: "Pick it up any time", description: "Your progress is saved, so you can continue exactly where you left off." },
-    { eyebrow: "Pricing", title: "Pay for what you use", description: "Each action has a clear price, shown on the pricing page and read live." },
+  title,
+  description,
+  cta: { label: "Open Data Tokenization", href: "/launchpad/data-tokenization" },
+  image: "/img/registration.jpg",
+  steps: [
+    { title: "Choose a collection", description: "Use one you already own or create a new one." },
+    { title: "Add the catalog", description: "Attach a CSV with one row per item, along with the files it names." },
+    { title: "Set the terms", description: "Pick the license, AI policy, territory and royalty for the run." },
+    { title: "Review and run", description: "The total is shown in credits before you pay. You approve each batch, and the items arrive in your wallet." },
+  ],
+  details: [
+    { title: "Catalog file", description: "Each row gives an item's name, type and file. The Launchpad has a template to start from." },
+    { title: "Types of work", description: "Supported types include audio, video, art, photography, documents and publications." },
+    { title: "License terms", description: "The record covers commercial use, derivatives, attribution and territory, along with the royalty." },
+    { title: "AI policy", description: "The policy can be Allowed, Training Only or Not Allowed. It is recorded with every item in the run." },
+    { title: "Storage", description: "Files and metadata are stored on IPFS, and each item is recorded on Starknet." },
+  ],
+  questions: [
+    { question: "How many items fit in one run?", answer: "Up to 500. A larger catalog can be split into several runs that use the same collection." },
+    { question: "How large can a file be?", answer: "Up to 90 MB." },
+    { question: "Can items have different terms?", answer: "Terms apply to the whole run. Items that need other terms can go in a separate run." },
+    { question: "Can I stop and continue later?", answer: "Yes. Progress is saved in the Launchpad. If you cancel a run, the credits it has left are refunded." },
+  ],
+  links: [
+    { label: "Data Tokenization guide", href: `${DOCS_URL}/learn/data-tokenization` },
+    { label: "AI data licensing", href: "/services/ai-data" },
+    { label: "IP protection", href: "/services/ip" },
+    { label: "Pricing", href: "/pricing" },
   ],
 };
 

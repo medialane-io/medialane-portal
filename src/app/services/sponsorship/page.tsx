@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
 
 const title = "Sponsorship";
 const description =
-  "Structured sponsorship deals between a brand and a rights holder, settled directly when a bid is accepted.";
+  "A sponsor pays the owner of a work and receives a license. Either side can start the deal.";
 
 export const metadata: Metadata = {
   title,
@@ -14,14 +15,32 @@ export const metadata: Metadata = {
 };
 
 const content: ServiceDetailContent = {
-  eyebrow: "On the protocol",
-  title: "Let a sponsor back your work directly",
-  description: "Available through the API and on medialane.io. A song, an artwork or a patent can take a sponsorship offer in exchange for a license.",
-  cta: { label: "See the API", href: "/developers" },
-  blocks: [
-    { eyebrow: "Direct settlement", title: "Sponsor an asset, receive a license", description: "A sponsor bids on an asset you own and you accept. They receive a license and payment settles directly between the two of you." },
-    { eyebrow: "Open or invited", title: "Open bidding, or one sponsor", description: "Start an open offer anyone can bid on, or start a deal with one sponsor. Either side can propose the terms." },
-    { eyebrow: "Owner-verified", title: "Accepted by the owner", description: "The license is issued the moment the asset's owner accepts a bid." },
+  title,
+  description,
+  cta: { label: "Open on medialane.io", href: `${CONSUMER_APP_URL}/launchpad` },
+  image: "/img/sponsorship.jpg",
+  steps: [
+    { title: "Start a deal", description: "An owner opens a work to bids, or a sponsor proposes terms for a work they like." },
+    { title: "Agree on terms", description: "The terms cover the amount, the length of the license and what it allows." },
+    { title: "Accept", description: "The owner accepts a bid or a proposal." },
+    { title: "Settle", description: "The payment reaches the owner and the license reaches the sponsor in the same transaction." },
+  ],
+  details: [
+    { title: "Open offers", description: "The owner sets a minimum bid, and anyone can bid at or above it." },
+    { title: "Proposals", description: "A sponsor can propose fixed terms for a work, with an optional deadline to respond." },
+    { title: "Payment", description: "It goes from the sponsor's wallet to the owner's wallet when the deal is accepted." },
+    { title: "License", description: "The sponsor's license is an asset in their wallet, with its terms on record." },
+  ],
+  questions: [
+    { question: "Can a sponsor withdraw a bid?", answer: "Yes, at any time before it is accepted." },
+    { question: "What is the fee?", answer: "A 1% platform fee applies when a bid or proposal is accepted. It goes to the creators fund." },
+    { question: "What if the work is sold before a proposal is answered?", answer: "The new owner decides." },
+  ],
+  links: [
+    { label: "Sponsorship guide", href: `${DOCS_URL}/learn/ip-sponsorship` },
+    { label: "Fees", href: `${DOCS_URL}/dev/fees` },
+    { label: "How it works", href: "/platform" },
+    { label: "Developers", href: "/developers" },
   ],
 };
 

@@ -6,7 +6,7 @@ import { RunsList } from "@/components/launchpad/runs-list";
 
 const title = "Launchpad";
 const description =
-  "Register a catalog, issue tickets or issue certificates. Your progress is saved, so you can pick it back up any time.";
+  "Register a catalog, or send tickets and certificates to a list of people. Progress is saved, so you can continue later.";
 
 export const metadata: Metadata = {
   title,
@@ -20,10 +20,10 @@ export default function LaunchpadPage() {
     <div className="pb-20">
       <section className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 text-center space-y-5">
         <h1 className="font-display text-4xl md:text-6xl font-extrabold tracking-tight text-foreground">
-          Issue your work
+          {title}
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Register a catalog, issue tickets or issue certificates. Your progress is saved, so you can pick it back up any time. Everything is issued to your own wallet.
+          {description}
         </p>
       </section>
 
@@ -40,7 +40,7 @@ export default function LaunchpadPage() {
             <div className="space-y-1.5">
               <h2 className="font-semibold">Data Tokenization</h2>
               <p className="text-sm text-muted-foreground">
-                Register a whole catalog at once, with license terms attached to each item.
+                Register a catalog in one run, with license terms recorded for each item.
               </p>
             </div>
           </Link>
@@ -54,7 +54,7 @@ export default function LaunchpadPage() {
             <div className="space-y-1.5">
               <h2 className="font-semibold">IP Ticketing</h2>
               <p className="text-sm text-muted-foreground">
-                Issue tickets with their own supply and validity window, and send them to a guest list.
+                Create tickets with their own supply and validity dates, and send them to a guest list.
               </p>
             </div>
           </Link>
@@ -68,7 +68,7 @@ export default function LaunchpadPage() {
             <div className="space-y-1.5">
               <h2 className="font-semibold">Certificate Emission</h2>
               <p className="text-sm text-muted-foreground">
-                Issue non-transferable certificates and send them to a list of recipients.
+                Issue non-transferable certificates to a list of recipients.
               </p>
             </div>
           </Link>
