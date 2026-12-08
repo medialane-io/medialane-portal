@@ -4,11 +4,11 @@ import { getMedialaneClient } from "@/lib/medialane-client";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { tierRows, type MdlnTier } from "@/lib/mdln-tiers";
 import { groupPricing, type PricingRule } from "@/lib/pricing-groups";
-import { CardGrid, InfoCard, PageBody, PageHero, Section } from "@/components/site/page-shell";
+import { ContentPage, Facts, PageIntro, Questions, Rows, Split, Stacked } from "@/components/site/content";
 
 const title = "Pricing";
 const description =
-  "Clear prices for every action, read live, and the same for people and AI agents.";
+  "Services are paid with credits, which you buy with USDC. One credit is one cent, and holding MDLN lowers the rate.";
 
 export const metadata: Metadata = {
   title,
@@ -18,9 +18,16 @@ export const metadata: Metadata = {
 };
 
 const SERVICE_COSTS = [
-  { title: "Data Tokenization", description: "A collection if you create one, an upload for each file and each item's metadata, and a mint for each item." },
-  { title: "IP Ticketing", description: "A collection if you create one, an upload for the artwork and the metadata, a ticket type, and a wallet for each guest who needs one." },
-  { title: "Certificate Emission", description: "A collection if you create one, an upload for the artwork and the metadata, and a wallet for each recipient who needs one." },
+  { title: "Data Tokenization", href: "/services/data-tokenization", description: "An upload for each file, an upload for each item's metadata and a mint for each item. A new collection is added if you create one." },
+  { title: "IP Ticketing", href: "/services/tickets", description: "Uploads for the artwork and metadata, a ticket type, and a wallet for each guest who needs one. A new group is added if you create one." },
+  { title: "Certificate Emission", href: "/services/certificates", description: "Uploads for the artwork and metadata, and a wallet for each recipient who needs one. A new collection is added if you create one." },
+];
+
+const QUESTIONS = [
+  { question: "When do I see the total?", answer: "The Launchpad shows the total for a run before you pay." },
+  { question: "What happens to credits a run does not use?", answer: "They are refunded to your balance when the run ends or is cancelled." },
+  { question: "Do AI agents pay the same prices?", answer: "Yes. The same price list applies to people and agents." },
+  { question: "What does medialane.io cost?", answer: "Creating and listing on medialane.io is free. A 1% fee applies to completed sales and goes to the creators fund." },
 ];
 
 interface PricingResponse {
@@ -41,21 +48,8 @@ const livePricing = unstable_cache(
   { revalidate: 300 },
 );
 
-
-function PriceTable({ rows }: { rows: { actionKey: string; label: string; credits: number }[] }) {
-  return (
-    <div className="max-w-4xl mx-auto divide-y divide-border/40">
-      {rows.map((row) => (
-        <div key={row.actionKey} className="flex items-center justify-between px-2 py-3 text-sm">
-          <span className="text-muted-foreground">{row.label}</span>
-          <span className="font-medium text-foreground tabular-nums">
-            {row.credits} {row.credits === 1 ? "credit" : "credits"}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
+const priceRows = (rows: { label: string; credits: number }[]) =>
+  rows.map((row) => ({ label: row.label, value: `${row.credits} ${row.credits === 1 ? "credit" : "credits"}` }));
 
 export default async function PricingPage() {
   const pricing = await livePricing();
@@ -63,54 +57,38 @@ export default async function PricingPage() {
   const { runs, api } = groupPricing(pricing?.pricing.rules);
 
   return (
-    <div className="pb-20">
-      <PageHero
-        title="Pay for what you use"
-        description="Buy credits with USDC and use them as you go. One credit is one cent, and holding MDLN lowers the rate."
-      />
+    <ContentPage>
+      <PageIntro title={title} description={description} image="/img/payments.jpg" primary={{ label: "Open the Launchpad", href: "/launchpad" }} secondary={{ label: "Your account", href: "/account" }} />
 
-      <PageBody>
-        {runs.length > 0 ? (
-          <Section title="Launchpad" description="Each action is priced below, in credits.">
-            <PriceTable rows={runs} />
-            <CardGrid columns={3}>
-              {SERVICE_COSTS.map((item) => (
-                <InfoCard key={item.title} title={item.title} description={item.description} />
-              ))}
-            </CardGrid>
-          </Section>
-        ) : null}
+      {runs.length > 0 ? (
+        <Split title="Launchpad" description="The price of each action in a run.">
+          <Facts rows={priceRows(runs)} />
+        </Split>
+      ) : null}
 
-        {api.length > 0 ? (
-          <Section title="API calls" description="Every call your key makes is paid from the same credits, at the same price for people and agents.">
-            <PriceTable rows={api} />
-          </Section>
-        ) : null}
+      {runs.length > 0 ? (
+        <Stacked title="What a run includes">
+          <Rows items={SERVICE_COSTS} />
+        </Stacked>
+      ) : null}
 
-        {runs.length === 0 && api.length === 0 ? (
-          <Section title="Prices are unavailable right now" description="The live price list could not be loaded. Please try again in a moment." />
-        ) : null}
+      {api.length > 0 ? (
+        <Split title="API calls" description="Calls made with your key use the same credits.">
+          <Facts rows={priceRows(api)} />
+        </Split>
+      ) : null}
 
-        {pricing ? (
-          <Section title="Hold MDLN, pay less" description="Your discount applies the moment you deposit. Nothing to lock up or stake.">
-            <div className="max-w-4xl mx-auto divide-y divide-border/40">
-              <div className="grid grid-cols-3 px-2 py-4 text-sm font-semibold">
-                <div className="text-muted-foreground">MDLN holdings</div>
-                <div className="text-center text-foreground">Multiplier</div>
-                <div className="text-center text-primary">Rate</div>
-              </div>
-              {mdln.map((tier) => (
-                <div key={tier.range} className="grid grid-cols-3 px-2 py-4 items-center text-sm">
-                  <div className="text-muted-foreground">{tier.range}</div>
-                  <div className="text-center font-medium text-foreground">{tier.multiplier}</div>
-                  <div className="text-center font-medium text-primary">{tier.rate}</div>
-                </div>
-              ))}
-            </div>
-          </Section>
-        ) : null}
+      {runs.length === 0 && api.length === 0 ? (
+        <Stacked title="Prices are unavailable right now" description="The price list could not be loaded. Please try again in a moment." />
+      ) : null}
 
-      </PageBody>
-    </div>
+      {mdln.length > 0 ? (
+        <Split title="MDLN discount" description="The rate depends on how much MDLN your wallet holds when you deposit.">
+          <Facts rows={mdln.map((tier) => ({ label: tier.range, value: tier.rate }))} />
+        </Split>
+      ) : null}
+
+      <Questions items={QUESTIONS} />
+    </ContentPage>
   );
 }

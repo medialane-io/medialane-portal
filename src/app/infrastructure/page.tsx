@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
-import { CardGrid, InfoCard, PageBody, PageHero, Section } from "@/components/site/page-shell";
+import { ContentPage, PageIntro, Points, ReadMore, Rows, Split, Stacked } from "@/components/site/content";
 import { DOCS_URL } from "@/lib/site";
 
 const title = "Infrastructure";
-const description =
-  "Add ownership, licensing and monetization to your own products through one API: collections, drops, tickets, memberships, certificates, sponsorship and a marketplace, with your own interface on top.";
+const description = "Offer tokenization and licensing inside your own product. Your team designs the screens, and the API handles the assets.";
 
 export const metadata: Metadata = {
   title,
@@ -14,72 +13,44 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane Infrastructure" }),
 };
 
-const BUILDING_BLOCKS = [
-  { title: "Collections and editions", description: "Single works, numbered editions and whole catalogs, each carrying its own license terms and AI policy." },
-  { title: "Drops", description: "Timed releases with a price, a supply and an optional allowlist, shared through personal claim links." },
-  { title: "Tickets", description: "Tickets with their own supply and validity window, verified onchain at the door." },
-  { title: "Memberships", description: "Tiered membership cards that renew, expire and resell on the terms the organizer sets." },
-  { title: "Certificates and badges", description: "Non-transferable certificates and proof-of-participation badges for people who attended, contributed or reached a milestone." },
-  { title: "Sponsorship", description: "Brands bid on an asset and receive a license, with payment settled directly with the owner." },
-  { title: "Coins", description: "Fixed-supply coins with permanently locked liquidity, launched for a community, a game or a project." },
-  { title: "Marketplace", description: "Listings, offers, counter-offers and remix, with creators paid their royalties at every sale." },
+const FEATURES = [
+  { title: "Collections and editions", description: "Single works, limited editions and catalogs, with license terms and an AI policy." },
+  { title: "Drops", description: "Releases with a price, a supply and dates. An allowlist is optional." },
+  { title: "Tickets", description: "Event tickets with their own supply and validity dates." },
+  { title: "Memberships", description: "Membership cards with tiers, which members can resell." },
+  { title: "Certificates and badges", description: "Non-transferable records of a course, an event or a contribution." },
+  { title: "Sponsorship", description: "Sponsors pay the owner of a work and receive a license." },
+  { title: "Coins", description: "Fixed-supply coins with permanently locked liquidity." },
+  { title: "Marketplace", description: "Listings, offers and counter-offers, with creator royalties on resales." },
 ];
 
-const FOR_TEAMS = [
-  { title: "One API and a typed SDK", description: "Read collections, tokens, orders and activity, and create assets, listings and offers, from any stack." },
-  { title: "Your screens, your brand", description: "Design the interface your customers see. Branded collection pages, custom slugs and claim links keep every touchpoint on your identity." },
-  { title: "Sign-in your customers know", description: "Customers sign in with email or a wallet, and an account is created for them inside your product." },
-  { title: "Approved by the owner", description: "Every action is approved from the customer's own wallet, secured with a passkey, Face ID or Touch ID." },
-  { title: "Files and metadata", description: "Upload media and metadata to IPFS and attach license terms and an AI policy to each asset." },
-  { title: "Live data", description: "Mints, transfers, sales and offers appear as they happen, ready for portfolios, galleries and token-gated experiences." },
-];
-
-const OPEN = [
-  { title: "Recognized everywhere", description: "Every asset follows open token standards, so other marketplaces and apps read it the same way." },
-  { title: "Open source", description: "The SDK and the contracts are open and auditable on GitHub." },
-  { title: "Always compatible", description: "New features join the service registry as the catalog grows, and existing integrations keep working." },
+const IN_YOUR_PRODUCT = [
+  { title: "Accounts", description: "Customers can sign in with an email address or a wallet." },
+  { title: "Approvals", description: "Customers approve actions from their own wallet, using a passkey such as Face ID or Touch ID." },
+  { title: "Files", description: "Media and metadata are uploaded to IPFS through the API." },
+  { title: "Data", description: "Ownership, sales and offers can be read for portfolios and galleries." },
+  { title: "Standards", description: "Assets follow open token standards, which other marketplaces and wallets can read." },
+  { title: "Source code", description: "The SDK and the contracts are public on GitHub." },
 ];
 
 export default function InfrastructurePage() {
   return (
-    <div className="pb-24">
-      <PageHero
-        title="Power your products with Programmable IP"
-        description="Plug ownership, licensing and monetization into any product through one API and SDK, on the infrastructure that powers our own apps."
+    <ContentPage>
+      <PageIntro title={title} description={description} image="/img/business.jpg" primary={{ label: "Talk to us", href: "/contact" }} secondary={{ label: "Developers", href: "/developers" }} />
+      <Stacked title="Features you can add">
+        <Rows items={FEATURES} />
+      </Stacked>
+      <Split title="In your product" description="How the pieces fit into an app your customers already use.">
+        <Points items={IN_YOUR_PRODUCT} />
+      </Split>
+      <ReadMore
+        links={[
+          { label: "Developer docs", href: `${DOCS_URL}/dev` },
+          { label: "Architecture", href: `${DOCS_URL}/dev/architecture` },
+          { label: "SDK on GitHub", href: "https://github.com/medialane-io/medialane-sdk" },
+          { label: "Pricing", href: "/pricing" },
+        ]}
       />
-      <PageBody>
-        <Section title="Building blocks for every kind of work" description="Choose the features a product needs. New ones arrive as the catalog grows.">
-          <CardGrid columns={4}>
-            {BUILDING_BLOCKS.map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </CardGrid>
-        </Section>
-
-        <Section title="Made for product teams" description="Everything needed to bring these features to customers under your own name.">
-          <CardGrid columns={3}>
-            {FOR_TEAMS.map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </CardGrid>
-        </Section>
-
-        <Section title="Open by design" description="Open standards, open source code and a registry that grows without breaking integrations.">
-          <CardGrid columns={3}>
-            {OPEN.map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </CardGrid>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
-            <a href={`${DOCS_URL}/dev`} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-              Read the developer docs
-            </a>
-            <a href="https://github.com/medialane-io/medialane-sdk" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-              SDK on GitHub
-            </a>
-          </div>
-        </Section>
-      </PageBody>
-    </div>
+    </ContentPage>
   );
 }

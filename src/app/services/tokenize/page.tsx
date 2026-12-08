@@ -4,7 +4,7 @@ import { ServiceDetailPage, type ServiceDetailContent } from "@/components/servi
 
 const title = "Credentials for organizations";
 const description =
-  "Passes, certificates and tickets for members, students and attendees, tamper-proof and issued from your own wallet.";
+  "Issue certificates, tickets and membership cards to the people in your organization. Each person holds theirs in their own wallet.";
 
 export const metadata: Metadata = {
   title,
@@ -14,16 +14,32 @@ export const metadata: Metadata = {
 };
 
 const content: ServiceDetailContent = {
-  eyebrow: "Solutions",
-  title: "Credentials people can trust",
-  description:
-    "Every credential is tamper-proof and owned directly by the person holding it, always available to them.",
+  title,
+  description,
   cta: { label: "Talk to us", href: "/contact" },
-  blocks: [
-    { eyebrow: "Schools and organizations", title: "Digital passes and certificates", description: "Give members, students or attendees a tamper-proof credential, ready to use with nothing to download." },
-    { eyebrow: "Direct settlement", title: "Direct settlement", description: "Payments settle directly through the smart contracts, between you and the other party." },
-    { eyebrow: "In your control", title: "Issued from your wallet", description: "You approve every issue with your passkey, and the transactions are sponsored for you." },
-    { eyebrow: "Your own product", title: "Or build it in", description: "Issue credentials inside your own product through the API, with your own screens on top." },
+  image: "/img/organizations.jpg",
+  steps: [
+    { title: "Choose a credential", description: "Certificates stay with one person. Tickets and membership cards can be passed on." },
+    { title: "Prepare the list", description: "Collect the email addresses of the people who will receive it." },
+    { title: "Issue", description: "Send it from the Launchpad, or from your own product through the API." },
+    { title: "Share", description: "People sign in to medialane.io with their email to see what they received." },
+  ],
+  details: [
+    { title: "Schools and training", description: "Certificates for courses and graduations, with one collection for each program." },
+    { title: "Events", description: "Tickets with validity dates, sent to a guest list." },
+    { title: "Associations and clubs", description: "Membership cards with tiers and optional end dates." },
+    { title: "Your own product", description: "The API can issue credentials inside your app, with screens you design." },
+  ],
+  questions: [
+    { question: "Do recipients need a wallet?", answer: "A wallet is created for anyone on a Launchpad list who needs one." },
+    { question: "Who approves what is issued?", answer: "You do, with the passkey on your wallet." },
+    { question: "What does it cost?", answer: "Each action has a price in credits, listed on the pricing page. The Launchpad shows the total before you pay." },
+  ],
+  links: [
+    { label: "Certificate Emission", href: "/services/certificates" },
+    { label: "IP Ticketing", href: "/services/tickets" },
+    { label: "Clubs", href: "/services/club" },
+    { label: "Infrastructure", href: "/infrastructure" },
   ],
 };
 

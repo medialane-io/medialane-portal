@@ -120,31 +120,6 @@ export function InfoCard({
   );
 }
 
-export function StepList({ steps }: { steps: { title: string; description: string }[] }) {
-  return (
-    <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-      {steps.map((step) => (
-        <li key={step.title} className="space-y-2 border-l-2 border-primary/60 pl-5">
-          <h3 className="font-display text-lg font-semibold text-foreground">{step.title}</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{step.description}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-export function Panel({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative isolate overflow-hidden rounded-3xl bg-[hsl(var(--brand-navy))] px-6 py-16 text-center sm:px-16 sm:py-24">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(55%_90%_at_12%_0%,hsl(var(--brand-purple)/0.24),transparent_70%),radial-gradient(55%_90%_at_90%_100%,hsl(var(--brand-blue)/0.26),transparent_70%),radial-gradient(35%_60%_at_55%_110%,hsl(var(--brand-rose)/0.14),transparent_70%)]"
-      />
-      <div className="mx-auto max-w-2xl space-y-5 text-[#f5f6fa]">{children}</div>
-    </div>
-  );
-}
-
 export function VideoFrame({ id, title }: { id: string; title: string }) {
   return (
     <div className="relative mx-auto aspect-video w-full max-w-4xl overflow-hidden rounded-3xl bg-[hsl(var(--brand-navy))]">

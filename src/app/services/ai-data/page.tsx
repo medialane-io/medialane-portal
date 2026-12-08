@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
-import { BERNE_COUNTRIES } from "@/lib/site";
+import { DOCS_URL } from "@/lib/site";
 
 const title = "AI data licensing";
 const description =
-  "Set what AI systems may do with your catalog, with license terms and provenance that travel with every asset, and be paid when they use it.";
+  "Record what AI systems may do with your catalog. The policy and license terms are stored with each work, where people and software can read them.";
 
 export const metadata: Metadata = {
   title,
@@ -15,16 +15,32 @@ export const metadata: Metadata = {
 };
 
 const content: ServiceDetailContent = {
-  eyebrow: "Solutions",
-  title: "License your catalog for AI, and be paid per use",
-  description:
-    "Provenance, license terms and a payment rail in one place: a verifiable record of authorship and terms, and a way to be paid when AI systems use your catalog.",
+  title,
+  description,
   cta: { label: "Register a catalog", href: "/launchpad/data-tokenization" },
-  blocks: [
-    { eyebrow: "Provenance", title: "A record you can point to", description: `Every asset carries an immutable record of authorship and license terms, built for the Berne Convention, which covers ${BERNE_COUNTRIES} countries. Anyone can verify it, for the asset's whole life.` },
-    { eyebrow: "AI policy", title: "Allowed, Training Only or Not Allowed", description: "You decide per work or per collection, and the choice is part of the asset's record." },
-    { eyebrow: "Payment", title: "Paid when your catalog is used", description: "The machine-payable rail AI agents use to pay for access works in reverse: you are paid per call, when your content is used." },
-    { eyebrow: "The other side", title: "The same rail an agent pays through", description: "An agent authenticates and calls the API on the same usage-based payment system, so your catalog and their access meet on one layer." },
+  image: "/img/ai-data.jpg",
+  steps: [
+    { title: "Add the catalog", description: "List the works in a CSV and attach the files." },
+    { title: "Choose an AI policy", description: "Pick Allowed, Training Only or Not Allowed." },
+    { title: "Choose a license", description: "Set commercial use, derivatives and attribution." },
+    { title: "Register", description: "The policy and the license are recorded with every work in the run." },
+  ],
+  details: [
+    { title: "Allowed", description: "AI systems may use the work under its license." },
+    { title: "Training Only", description: "The work may be used to train models." },
+    { title: "Not Allowed", description: "The owner does not permit AI use of the work." },
+    { title: "Reading the terms", description: "Developers and AI agents can look up a work's policy through the API. It is also shown on the work's page." },
+  ],
+  questions: [
+    { question: "Does the policy block AI systems?", answer: "The policy is a public statement of the owner's terms. Following it is up to the people who run the AI system, and the record shows what the terms were." },
+    { question: "Can works have different policies?", answer: "Yes. Each run has one policy, so works that need another can go in a separate run." },
+    { question: "Can a buyer ask for other terms?", answer: "On medialane.io, anyone can propose a license and a fee to the creator of a work." },
+  ],
+  links: [
+    { label: "Programmable licensing", href: `${DOCS_URL}/learn/programmable-licensing` },
+    { label: "Data Tokenization", href: "/services/data-tokenization" },
+    { label: "AI agents", href: "/agents" },
+    { label: "Developers", href: "/developers" },
   ],
 };
 

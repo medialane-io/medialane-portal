@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
 
 const title = "Clubs";
-const description = "Tiered membership programs issued as cards the member owns.";
+const description =
+  "Run a membership program with cards that members own. Each tier has its own supply and can have validity dates.";
 
 export const metadata: Metadata = {
   title,
@@ -13,14 +15,33 @@ export const metadata: Metadata = {
 };
 
 const content: ServiceDetailContent = {
-  eyebrow: "On the protocol",
-  title: "Membership that outlasts one event",
-  description: "Available through the API and on medialane.io. Membership cards your community owns directly, ready to use anywhere.",
-  cta: { label: "See the API", href: "/developers" },
-  blocks: [
-    { eyebrow: "Tiers", title: "As many as you need", description: "Set up membership tiers such as supporters, press and season passes, each issued as its own card." },
-    { eyebrow: "Validity", title: "Renews or expires on your terms", description: "A membership can carry an optional validity window." },
-    { eyebrow: "Monetization", title: "Sold like any collection", description: "Membership cards can be listed and resold the way any other asset can." },
+  title,
+  description,
+  cta: { label: "Create on medialane.io", href: `${CONSUMER_APP_URL}/launchpad` },
+  image: "/img/clubs.jpg",
+  steps: [
+    { title: "Create the club", description: "Add a name and a cover image." },
+    { title: "Add tiers", description: "Give each tier its artwork, supply and royalty. Dates are optional." },
+    { title: "Issue cards", description: "Send cards to members, or list them for sale." },
+    { title: "Recognize members", description: "Anyone holding a card within its dates counts as a member." },
+  ],
+  details: [
+    { title: "Tiers", description: "A club can have several, such as supporter and patron." },
+    { title: "Season passes", description: "A pass can be sold before the period it covers. Membership begins on the start date." },
+    { title: "Lifetime cards", description: "A tier with no dates gives membership for as long as the card is held." },
+    { title: "Resale", description: "Members can sell their card on the marketplace, and the creator's royalty applies." },
+    { title: "Access", description: "Apps can check membership onchain before opening content or perks." },
+  ],
+  questions: [
+    { question: "How are cards sold?", answer: "They are listed on the marketplace like other assets, at a price the creator chooses." },
+    { question: "What happens when a card is sold?", answer: "Membership moves to the new holder." },
+    { question: "How does a membership renew?", answer: "A card keeps the dates it was created with. A new season can be added as a new tier." },
+  ],
+  links: [
+    { label: "IP Club guide", href: `${DOCS_URL}/learn/ip-club` },
+    { label: "IP Ticketing", href: "/services/tickets" },
+    { label: "How it works", href: "/platform" },
+    { label: "Developers", href: "/developers" },
   ],
 };
 

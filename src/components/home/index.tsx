@@ -4,40 +4,38 @@ import { CardGrid, InfoCard, PageBody, PageHero, Section } from "@/components/si
 import { BERNE_COUNTRIES, CONSUMER_APP_URL } from "@/lib/site";
 
 const RECORD_POINTS = [
-  { title: "Authorship and date", description: "Who made the work, and when, recorded permanently with every asset." },
-  { title: "License terms", description: "License type, commercial use, derivatives, attribution, territory and royalties travel with the asset." },
-  { title: "AI policy", description: "Every asset declares what AI may do with it: Allowed, Training Only or Not Allowed." },
+  { title: "Author and date", description: "Who registered the work and when." },
+  { title: "License terms", description: "What others may do with the work, including commercial use and derivatives." },
+  { title: "AI policy", description: "Whether AI systems may use the work." },
+  { title: "Royalty", description: "The percentage its creator receives from resales." },
 ];
 
 const SERVICES = [
   {
     href: "/services/data-tokenization",
-    eyebrow: "Protect and license",
     title: "Data Tokenization",
-    description: "A whole catalog registered at once, with license terms that travel with every item.",
+    description: "Register a catalog in one run, with license terms recorded for each item.",
     image: "/img/registration.jpg",
   },
   {
     href: "/services/tickets",
-    eyebrow: "Admit and verify",
     title: "IP Ticketing",
-    description: "Tickets with their own supply and validity window, sent to a guest list.",
+    description: "Tickets with their own supply and validity dates, sent to a guest list.",
     image: "/img/tickets.jpg",
   },
   {
     href: "/services/certificates",
-    eyebrow: "Credential and certify",
     title: "Certificate Emission",
-    description: "Non-transferable certificates for a list of recipients, each added to their own wallet.",
-    image: "/img/business.jpg",
+    description: "Non-transferable certificates, sent to the wallets of a list of recipients.",
+    image: "/img/certificates.jpg",
   },
 ];
 
 const BUILD = [
-  { href: "/developers", title: "Developers", description: "One API for registration, licensing, creation and activity." },
-  { href: "/agents", title: "AI agents", description: "Agents sign in with a keypair and use the same services as people." },
-  { href: "/infrastructure", title: "Infrastructure", description: "Tokenization inside a product, with its own screens on top." },
-  { href: "/pricing", title: "Pricing", description: "Clear prices for every action, shown live." },
+  { href: "/developers", title: "Developers", description: "An API and SDK for creating assets and reading onchain data." },
+  { href: "/agents", title: "AI agents", description: "Agents sign in with a keypair and pay for calls in USDC." },
+  { href: "/infrastructure", title: "Infrastructure", description: "Tokenization and licensing inside your own product." },
+  { href: "/pricing", title: "Pricing", description: "The price of each action, in credits." },
 ];
 
 export function HomePage() {
@@ -45,8 +43,8 @@ export function HomePage() {
     <div className="pb-24">
       <PageHero
         eyebrow="Portal"
-        title="Protect, tokenize and monetize intellectual property"
-        description="Every work gets a record of who made it, when, and what anyone, including AI systems, may do with it. Catalogs, tickets and certificates are launched from the Launchpad, or built into a product with one API."
+        title="Tokenize and monetize intellectual property"
+        description="Register creative work with its author and license terms, then sell it or license it. The Launchpad also issues tickets and certificates, and the API brings these services into other products."
       >
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -67,8 +65,8 @@ export function HomePage() {
       <PageBody>
         <Section
           id="launchpad"
-          title="Launch from the Launchpad"
-          description="Protect catalogs, issue tickets and certificates, and verify them onchain."
+          title="Launchpad services"
+          description="Available on this portal and paid with credits."
         >
           <CardGrid columns={3}>
             {SERVICES.map((service) => (
@@ -79,10 +77,10 @@ export function HomePage() {
 
         <Section
           id="ai"
-          title="A record that travels with the work"
-          description={`Every work carries a verifiable record of who made it and the terms that apply, kept in immutable metadata that anyone can check. Built for the Berne Convention, which covers ${BERNE_COUNTRIES} countries.`}
+          title="What an asset records"
+          description={`The record is stored with the work, and anyone can check it. It is built for the Berne Convention, which covers ${BERNE_COUNTRIES} countries.`}
         >
-          <div className="grid gap-10 sm:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {RECORD_POINTS.map((point) => (
               <div key={point.title} className="space-y-2 border-l-2 border-primary/60 pl-5">
                 <h3 className="font-display text-lg font-semibold text-foreground">{point.title}</h3>
@@ -91,8 +89,8 @@ export function HomePage() {
             ))}
           </div>
           <div className="text-center">
-            <Link href="/services/ai-data" className="text-sm font-medium text-primary hover:underline">
-              How AI data licensing works
+            <Link href="/platform" className="text-sm font-medium text-primary hover:underline">
+              How it works
             </Link>
           </div>
         </Section>
@@ -104,7 +102,7 @@ export function HomePage() {
           <div className="space-y-8">
             <div className="space-y-3">
               <h2 className="font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">Build on the API</h2>
-              <p className="text-base text-muted-foreground sm:text-lg">The same services are available to developers, AI agents and organizations through one API.</p>
+              <p className="text-base text-muted-foreground sm:text-lg">These services are also available through the API.</p>
             </div>
             <ul className="divide-y divide-border/60">
               {BUILD.map((item) => (
