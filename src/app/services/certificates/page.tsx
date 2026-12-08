@@ -32,7 +32,7 @@ const content: ServiceDetailContent = {
     { title: "Terms", description: "A license and an AI policy for the artwork are recorded with the certificate." },
   ],
   questions: [
-    { question: "How do recipients see their certificate?", answer: "They sign in to medialane.io with the email address on the list. The issuer lets recipients know it is there." },
+    { question: "How do recipients see their certificate?", answer: "They sign in to medialane.io with the email address on the list." },
     { question: "Can one person receive several certificates?", answer: "Each collection holds one certificate per person. A second course or event can use its own collection." },
     { question: "Can I add people later?", answer: "Yes. New recipients can be added to the same collection in another run." },
     { question: "How many people can one run include?", answer: "Up to 500." },

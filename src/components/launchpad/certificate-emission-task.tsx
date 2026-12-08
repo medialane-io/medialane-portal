@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ServiceFormShell, ClaimRail, CollapsibleSection } from "@medialane/ui";
-import { AI_POLICIES, GEOGRAPHIC_SCOPES, LICENSE_TYPES } from "@medialane/ui/data/ip";
+import { ServiceFormShell, ClaimRail } from "@medialane/ui";
 import { ArrowLeft, Award, Layers, Loader2, ShieldCheck, Users, Wallet } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { Input } from "@medialane/ui/input";
@@ -19,17 +18,18 @@ import { CheckoutPanel } from "@/components/launchpad/checkout-panel";
 import type { CollectionOption } from "./collection-picker";
 import { GroupSection } from "./group-section";
 import { collectionFiles, collectionImageProblem } from "@/lib/launchpad/collection-choice";
+import { LicensingTerms } from "./licensing-terms";
 import { RecipientsSection } from "./recipients-section";
 import { ArtworkDrop } from "./artwork-drop";
 import { ClosedRunSection, PaidRunSection, recipientCount } from "./issued-run-sections";
-import { Choice, Field } from "@/components/launchpad/form-fields";
+import { Field } from "@/components/launchpad/form-fields";
 import { TaskDialog } from "./task-dialog";
 import { parseRecipients, invalidRecipients } from "@/lib/launchpad/recipients";
 import { issuedSummary } from "@/lib/launchpad/task-progress";
 import type { LaunchpadRun } from "@medialane/sdk";
 import { LAUNCHPAD } from "@/lib/launchpad/services";
 import { executeCertificateEmissionRun, describeCertificateEvent, certificateEmissionApi } from "@/lib/launchpad/certificate-emission/executor";
-import { existingChoice, certificateEmissionRunSpec, defaultTerms, withPreset, type GroupChoice } from "@/lib/launchpad/certificate-emission/spec";
+import { existingChoice, certificateEmissionRunSpec, defaultTerms, type GroupChoice } from "@/lib/launchpad/certificate-emission/spec";
 
 export function CertificateEmissionTask() {
   const router = useRouter();
@@ -44,9 +44,8 @@ export function CertificateEmissionTask() {
   const [description, setDescription] = useState("");
   const art = useArtwork();
   const artwork = art.artwork;
-  const [guests, setGuests] = useState("");
+  const [recipientList, setRecipientList] = useState("");
   const [terms, setTerms] = useState(defaultTerms);
-  const [termsOpen, setTermsOpen] = useState(false);
 
   const [run, setRun] = useState<LaunchpadRun | null>(null);
   const [missing, setMissing] = useState<string[]>([]);
@@ -58,7 +57,7 @@ export function CertificateEmissionTask() {
     onRun: setRun,
     onNeedsFiles: setMissing,
     onSuccess: () => {
-      setGuests("");
+      setRecipientList("");
       void refresh();
     },
   });
@@ -72,7 +71,7 @@ export function CertificateEmissionTask() {
       .catch((e) => fail(e instanceof Error ? e.message : "Could not open this run.", "idle"));
   }, [runParam, run?.id, client, fail]);
 
-  const recipients = parseRecipients(guests);
+  const recipients = parseRecipients(recipientList);
   const invalid = invalidRecipients(recipients);
 
   const group = groupState.choice;
@@ -102,7 +101,7 @@ export function CertificateEmissionTask() {
             name,
             description,
             artwork,
-            guests: recipients.map((r) => r.value),
+            recipients: recipients.map((r) => r.value),
             terms,
           });
           const saved =
@@ -255,48 +254,19 @@ export function CertificateEmissionTask() {
                 {art.error ? <p className="text-sm text-destructive">{art.error}</p> : null}
               </section>
 
-              <CollapsibleSection
-                open={termsOpen}
-                onOpenChange={setTermsOpen}
-                icon={<ShieldCheck className="h-4 w-4 text-primary" />}
-                label="Licensing terms"
-                hint={`${terms.licenseType} · AI ${terms.aiPolicy.toLowerCase()}`}
-              >
-                <p className="text-xs text-muted-foreground">These describe rights over the certificate&apos;s artwork and content — the certificate itself is soulbound and never trades.</p>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="License">
-                    <Choice
-                      value={terms.licenseType}
-                      options={LICENSE_TYPES.map((l) => ({ value: l.value, label: l.label }))}
-                      onChange={(v) => setTerms((t) => withPreset(t, v))}
-                      disabled={busy}
-                    />
-                  </Field>
-                  <Field label="AI and data mining">
-                    <Choice
-                      value={terms.aiPolicy}
-                      options={AI_POLICIES}
-                      onChange={(v) => setTerms((t) => ({ ...t, aiPolicy: v as typeof t.aiPolicy }))}
-                      disabled={busy}
-                    />
-                  </Field>
-                  <Field label="Territory">
-                    <Choice
-                      value={terms.territory}
-                      options={GEOGRAPHIC_SCOPES}
-                      onChange={(v) => setTerms((t) => ({ ...t, territory: v }))}
-                      disabled={busy}
-                    />
-                  </Field>
-                </div>
-              </CollapsibleSection>
+              <LicensingTerms
+                terms={terms}
+                onChange={setTerms}
+                note="These cover the certificate's artwork and text. The certificate stays with its recipient."
+                disabled={busy}
+              />
 
               <RecipientsSection
                 heading="Recipient list"
                 headingClassName="text-lg font-semibold"
                 noun="recipient"
-                value={guests}
-                onChange={setGuests}
+                value={recipientList}
+                onChange={setRecipientList}
                 disabled={busy}
                 listClassName="divide-y divide-border rounded-xl bg-muted/40 px-4"
               />

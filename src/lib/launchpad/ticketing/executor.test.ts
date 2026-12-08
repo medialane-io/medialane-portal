@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { executeTicketingRun, type TicketingExecutorDeps, type TicketingEvent } from "./executor";
+import { describeTicketingEvent, executeTicketingRun, type TicketingExecutorDeps, type TicketingEvent } from "./executor";
 import { MissingFilesError, StillConfirmingError } from "@/lib/launchpad/engine";
 import type { LaunchpadRun, TicketingNextStep } from "@medialane/sdk";
 
@@ -176,4 +176,8 @@ describe("executing a paid ticketing run", () => {
       expect(ms).toBeLessThan(10000);
     }
   });
+});
+
+test("progress names recipients", () => {
+  expect(describeTicketingEvent({ kind: "wallets", done: 0, total: 2 })).toBe("Preparing recipient 1 of 2");
 });

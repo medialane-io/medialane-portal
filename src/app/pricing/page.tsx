@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const SERVICE_COSTS = [
   { title: "Data Tokenization", href: "/services/data-tokenization", description: "An upload for each file, an upload for each item's metadata and a mint for each item. A new collection is added if you create one." },
-  { title: "IP Ticketing", href: "/services/tickets", description: "Uploads for the artwork and metadata, a ticket type, and a wallet for each guest who needs one. A new group is added if you create one." },
+  { title: "IP Ticketing", href: "/services/tickets", description: "Uploads for the artwork and metadata, a ticket type, and a wallet for each recipient who needs one. A new group is added if you create one." },
   { title: "Certificate Emission", href: "/services/certificates", description: "Uploads for the artwork and metadata, and a wallet for each recipient who needs one. A new collection is added if you create one." },
 ];
 

@@ -16,11 +16,11 @@ import type { CollectionOption } from "./collection-picker";
 import { GroupSection } from "./group-section";
 import { TaskDialog } from "./task-dialog";
 import { CatalogSection } from "./data-tokenization/catalog-section";
-import { TermsSection } from "./data-tokenization/terms-section";
+import { LicensingTerms } from "./licensing-terms";
 import { RunClosed, RunInProgress, itemCount } from "./data-tokenization/run-section";
 import { LAUNCHPAD } from "@/lib/launchpad/services";
 import { readManifest } from "@/lib/launchpad/data-tokenization/manifest";
-import { defaultTerms, runSpec, type CollectionChoice, type Terms } from "@/lib/launchpad/data-tokenization/spec";
+import { defaultTerms, runSpec, type CollectionChoice } from "@/lib/launchpad/data-tokenization/spec";
 import { collectionFiles, collectionImageProblem } from "@/lib/launchpad/collection-choice";
 import type { LaunchpadRun } from "@medialane/sdk";
 import { executeRun, describeRunEvent } from "@/lib/launchpad/data-tokenization/executor";
@@ -36,7 +36,7 @@ export function DataTokenizationTask() {
   const groupState = useGroupChoice<CollectionChoice, CollectionOption>((c) =>
     c.collectionId ? { kind: "existing", collectionId: c.collectionId, contractAddress: c.contractAddress } : null,
   );
-  const [terms, setTerms] = useState<Terms>(defaultTerms);
+  const [terms, setTerms] = useState(defaultTerms);
   const [csv, setCsv] = useState<{ name: string; text: string } | null>(null);
   const [files, setFiles] = useState<File[]>([]);
 
@@ -205,7 +205,7 @@ export function DataTokenizationTask() {
                 disabled={busy}
               />
 
-              <TermsSection terms={terms} onChange={setTerms} disabled={busy} />
+              <LicensingTerms terms={terms} onChange={setTerms} note="Recorded with every item in the catalog." disabled={busy} />
 
               <div className="flex items-center gap-3">
                 <Button onClick={save} disabled={busy || !canSave} size="lg">

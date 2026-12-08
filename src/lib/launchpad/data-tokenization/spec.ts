@@ -1,11 +1,7 @@
 import { LAUNCHPAD } from "@/lib/launchpad/services";
 import { newCollectionSpec, type NewCollectionChoice } from "@/lib/launchpad/collection-choice";
-import { baseTerms, withPreset, type Terms as BaseTerms } from "@/lib/launchpad/terms";
+import { baseTerms, withPreset, type SaleTerms } from "@/lib/launchpad/terms";
 import type { ManifestItem } from "./manifest";
-
-export interface Terms extends BaseTerms {
-  royalty: number;
-}
 
 export type CollectionChoice =
   | { kind: "existing"; collectionId: string; contractAddress: string }
@@ -13,13 +9,13 @@ export type CollectionChoice =
 
 export { withPreset };
 
-export function defaultTerms(): Terms {
+export function defaultTerms(): SaleTerms {
   return { ...baseTerms(LAUNCHPAD.dataTokenization.run), royalty: 0 };
 }
 
 const fileRef = (file: File) => ({ name: file.name, size: file.size, type: file.type });
 
-export function runSpec(collection: CollectionChoice, terms: Terms, items: ManifestItem[]) {
+export function runSpec(collection: CollectionChoice, terms: SaleTerms, items: ManifestItem[]) {
   return {
     collection: collection.kind === "new" ? newCollectionSpec(collection) : collection,
     terms,

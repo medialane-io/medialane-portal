@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { Textarea } from "@medialane/ui/textarea";
-import { guestRows, repeatsIn } from "@/lib/launchpad/ticketing/event";
+import { recipientRows, repeatsIn } from "@/lib/launchpad/ticketing/event";
 
 export function RecipientsSection({
   heading,
@@ -21,7 +21,7 @@ export function RecipientsSection({
   headingClassName?: string;
   listClassName?: string;
 }) {
-  const rows = guestRows(value);
+  const rows = recipientRows(value);
   const repeats = repeatsIn(value);
 
   return (

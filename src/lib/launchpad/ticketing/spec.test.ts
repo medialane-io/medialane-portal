@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { ticketingRunSpec, existingChoice, type TicketingForm } from "./spec";
+import { withPreset } from "@/lib/launchpad/terms";
+import { ticketingRunSpec, existingChoice, ticketTerms, type TicketingForm } from "./spec";
 
 const form: TicketingForm = {
   collection: {
@@ -16,12 +17,12 @@ const form: TicketingForm = {
   validFrom: "",
   validUntil: "",
   supply: "",
-  guests: ["ana@x.com", "bruno@x.com"],
-  terms: { licenseType: "All Rights Reserved", aiPolicy: "Not Allowed", transferable: "Allowed", territory: "Worldwide", royalty: "5" },
+  recipients: ["ana@x.com", "bruno@x.com"],
+  terms: { ...ticketTerms(), royalty: 5 },
 };
 
 describe("the run spec for a ticketing run", () => {
-  test("carries the collection, the ticket, the artwork's identity and the guests", () => {
+  test("carries the collection, the ticket, the artwork's identity and the recipients", () => {
     const spec = ticketingRunSpec(form);
     expect(spec.collection).toEqual({
       kind: "new",
@@ -36,25 +37,19 @@ describe("the run spec for a ticketing run", () => {
     expect(spec.guests).toEqual(["ana@x.com", "bruno@x.com"]);
   });
 
-  test("turns the licensing choices into terms, and whether it can be passed on into what derivatives allow", () => {
-    expect(ticketingRunSpec(form).terms).toEqual({
+  test("a ticket's rights come from its license", () => {
+    expect(ticketingRunSpec({ ...form, terms: ticketTerms() }).terms).toEqual({
       licenseType: "All Rights Reserved",
       commercialUse: "No",
-      derivatives: "Allowed",
+      derivatives: "Not Allowed",
       attribution: "Required",
       territory: "Worldwide",
       aiPolicy: "Not Allowed",
-      royalty: 5,
+      royalty: 0,
       transferable: "Allowed",
     });
-    const fixed = ticketingRunSpec({ ...form, terms: { ...form.terms, transferable: "Not Allowed" } }).terms;
-    expect(fixed.derivatives).toBe("Not Allowed");
-    expect(fixed.transferable).toBe("Not Allowed");
-  });
-
-  test("a blank or unreadable royalty is zero", () => {
-    expect(ticketingRunSpec({ ...form, terms: { ...form.terms, royalty: "" } }).terms.royalty).toBe(0);
-    expect(ticketingRunSpec({ ...form, terms: { ...form.terms, royalty: "abc" } }).terms.royalty).toBe(0);
+    const open = ticketingRunSpec({ ...form, terms: withPreset(ticketTerms(), "CC BY") }).terms;
+    expect([open.commercialUse, open.derivatives]).toEqual(["Yes", "Allowed"]);
   });
 
   test("leaves out what was not entered", () => {

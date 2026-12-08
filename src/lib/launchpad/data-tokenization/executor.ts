@@ -25,7 +25,7 @@ export function describeRunEvent(event: RunEvent): string {
     case "metadata":
       return `Recording details (${event.done + 1} of ${event.total})`;
     case "wallets":
-      return `Preparing guest ${event.done + 1} of ${event.total}`;
+      return `Preparing recipient ${event.done + 1} of ${event.total}`;
     case "batch":
       return `Confirm batch ${event.index + 1} in your wallet`;
     case "confirming":
@@ -80,7 +80,7 @@ export function executeRun(
         resolve: deps.client.resolveGuests,
         register: (id, recipient) => deps.client.registerGuest(id, { recipient }),
         onProgress: (done, total) => onEvent({ kind: "wallets", done, total }),
-        stalledMessage: "A guest's wallet is still being prepared. Try again in a moment.",
+        stalledMessage: "A recipient's wallet is still being prepared. Try again in a moment.",
         pace: pacedBy(deps),
       }),
     },

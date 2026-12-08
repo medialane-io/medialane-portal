@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ServiceHeader, CollapsibleSection, Label } from "@medialane/ui";
-import { ArrowLeft, Loader2, ShieldCheck, Ticket, Users } from "lucide-react";
+import { ServiceHeader } from "@medialane/ui";
+import { ArrowLeft, Loader2, Ticket, Users } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { Input } from "@medialane/ui/input";
 import { Textarea } from "@medialane/ui/textarea";
@@ -18,27 +18,20 @@ import { CheckoutPanel } from "@/components/launchpad/checkout-panel";
 import type { CollectionOption } from "./collection-picker";
 import { GroupSection } from "./group-section";
 import { collectionFiles, collectionImageProblem } from "@/lib/launchpad/collection-choice";
+import { LicensingTerms } from "./licensing-terms";
 import { RecipientsSection } from "./recipients-section";
 import { ArtworkDrop } from "./artwork-drop";
 import { ClosedRunSection, PaidRunSection, recipientCount } from "./issued-run-sections";
-import { Choice, Field } from "@/components/launchpad/form-fields";
+import { Field } from "@/components/launchpad/form-fields";
 import { TaskDialog } from "./task-dialog";
 import { parseRecipients, invalidRecipients } from "@/lib/launchpad/recipients";
 import { issuedSummary } from "@/lib/launchpad/task-progress";
 import { capacity, validitySentence } from "@/lib/launchpad/ticketing/event";
-import {
-  maxSupplyFor,
-  validityError,
-  LICENSE_PRESETS,
-  AI_POLICIES,
-  TERRITORIES,
-} from "@/lib/launchpad/issuance-form";
+import { maxSupplyFor, validityError } from "@/lib/launchpad/issuance-form";
 import { LAUNCHPAD } from "@/lib/launchpad/services";
 import type { LaunchpadRun } from "@medialane/sdk";
 import { executeTicketingRun, describeTicketingEvent, ticketingApi } from "@/lib/launchpad/ticketing/executor";
-import { existingChoice, ticketingRunSpec, type GroupChoice } from "@/lib/launchpad/ticketing/spec";
-
-const TRANSFERABLE = ["Allowed", "Not Allowed"] as const;
+import { existingChoice, ticketTerms, ticketingRunSpec, type GroupChoice } from "@/lib/launchpad/ticketing/spec";
 
 export function IpTicketingTask() {
   const router = useRouter();
@@ -56,14 +49,8 @@ export function IpTicketingTask() {
   const [validFrom, setValidFrom] = useState("");
   const [validUntil, setValidUntil] = useState("");
   const [supply, setSupply] = useState("");
-  const [guests, setGuests] = useState("");
-  const [royalty, setRoyalty] = useState("0");
-
-  const [termsOpen, setTermsOpen] = useState(false);
-  const [licenseType, setLicenseType] = useState<string>("All Rights Reserved");
-  const [aiPolicy, setAiPolicy] = useState<string>("Not Allowed");
-  const [transferable, setTransferable] = useState<string>("Allowed");
-  const [territory, setTerritory] = useState<string>("Worldwide");
+  const [recipientList, setRecipientList] = useState("");
+  const [terms, setTerms] = useState(ticketTerms);
 
   const [run, setRun] = useState<LaunchpadRun | null>(null);
   const [missing, setMissing] = useState<string[]>([]);
@@ -75,7 +62,7 @@ export function IpTicketingTask() {
     onRun: setRun,
     onNeedsFiles: setMissing,
     onSuccess: () => {
-      setGuests("");
+      setRecipientList("");
       void refresh();
     },
   });
@@ -89,7 +76,7 @@ export function IpTicketingTask() {
       .catch((e) => fail(e instanceof Error ? e.message : "Could not open this run.", "idle"));
   }, [runParam, run?.id, client, fail]);
 
-  const recipients = parseRecipients(guests);
+  const recipients = parseRecipients(recipientList);
   const invalid = invalidRecipients(recipients);
   const windowError = validityError(validFrom, validUntil);
 
@@ -128,8 +115,8 @@ export function IpTicketingTask() {
             validFrom,
             validUntil,
             supply,
-            guests: recipients.map((r) => r.value),
-            terms: { licenseType, aiPolicy, transferable, territory, royalty },
+            recipients: recipients.map((r) => r.value),
+            terms,
           });
           const saved =
             run?.status === "DRAFT" ? await client.update(run.id, spec) : await client.create(LAUNCHPAD.ticketing.run, spec);
@@ -196,7 +183,7 @@ export function IpTicketingTask() {
         phase={phase}
         detail={progress}
         error={error}
-        successLine={issuedSummary(recipientCount(run), "guest")}
+        successLine={issuedSummary(recipientCount(run), "recipient")}
         onClose={close}
       />
 
@@ -215,7 +202,7 @@ export function IpTicketingTask() {
               className="mt-2"
               icon={<Ticket className="h-4 w-4 text-white" />}
               title="IP Ticketing"
-              subtitle="Create a ticket and distribute it to a guest list."
+              subtitle="Create a ticket and send it to a list of recipients."
             />
           </div>
           <p className="text-muted-foreground">
@@ -307,7 +294,7 @@ export function IpTicketingTask() {
               </Field>
               <div>
                 {!hasRun ? (
-                  <p className="text-muted-foreground">Empty matches the guest list.</p>
+                  <p className="text-muted-foreground">Left empty, it matches the recipient list.</p>
                 ) : room.shortBy > 0 ? (
                   <p className="text-destructive">
                     {room.shortBy.toLocaleString()} more {room.shortBy === 1 ? "ticket" : "tickets"} needed
@@ -321,49 +308,11 @@ export function IpTicketingTask() {
               </div>
             </section>
 
-            <CollapsibleSection
-              open={termsOpen}
-              onOpenChange={setTermsOpen}
-              icon={<ShieldCheck className="h-4 w-4 text-primary" />}
-              label="Licensing terms"
-              hint="Optional"
-            >
-              <p className="text-muted-foreground">Tickets are tradable assets. These terms travel with them.</p>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label>Passing on</Label>
-                  <Choice value={transferable} options={TRANSFERABLE} onChange={setTransferable} disabled={busy} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Resale royalty %</Label>
-                  <Input
-                    type="number"
-                    min={0}
-                    max={50}
-                    value={royalty}
-                    onChange={(e) => setRoyalty(e.target.value)}
-                    className="h-11"
-                    disabled={busy}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>License</Label>
-                  <Choice value={licenseType} options={LICENSE_PRESETS} onChange={setLicenseType} disabled={busy} />
-                </div>
-                <div className="space-y-2">
-                  <Label>AI and data mining</Label>
-                  <Choice value={aiPolicy} options={AI_POLICIES} onChange={setAiPolicy} disabled={busy} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Territory</Label>
-                  <Choice value={territory} options={TERRITORIES} onChange={setTerritory} disabled={busy} />
-                </div>
-              </div>
-            </CollapsibleSection>
+            <LicensingTerms terms={terms} onChange={setTerms} note="Recorded with the ticket. The royalty applies when a holder resells it." disabled={busy} />
           </div>
 
           <div className="space-y-8">
-            <RecipientsSection heading="Guest list" noun="guest" value={guests} onChange={setGuests} disabled={busy} />
+            <RecipientsSection heading="Recipients" noun="recipient" value={recipientList} onChange={setRecipientList} disabled={busy} />
 
             <GroupSection
               heading="Group"
@@ -430,7 +379,7 @@ export function IpTicketingTask() {
             ) : null}
 
             {run && (status === "COMPLETED" || status === "CANCELLED") ? (
-              <ClosedRunSection run={run} noun="guest" onStartOver={startOver} />
+              <ClosedRunSection run={run} noun="recipient" onStartOver={startOver} />
             ) : null}
 
             {error && phase === "idle" ? <p className="text-destructive">{error}</p> : null}

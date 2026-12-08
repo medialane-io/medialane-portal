@@ -20,7 +20,7 @@ const SERVICES = [
   {
     href: "/services/tickets",
     title: "IP Ticketing",
-    description: "Tickets with their own supply and validity dates, sent to a guest list.",
+    description: "Tickets with their own supply and validity dates, sent to a list of recipients.",
     image: "/img/tickets.jpg",
   },
   {

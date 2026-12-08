@@ -1,17 +1,5 @@
 import { uploadError } from "@medialane/ui/utils/upload-limits";
 
-export const LICENSE_PRESETS = [
-  "All Rights Reserved",
-  "CC BY-SA",
-  "CC BY",
-  "CC BY-NC",
-  "CC0",
-] as const;
-
-export const AI_POLICIES = ["Allowed", "Training Only", "Not Allowed"] as const;
-
-export const TERRITORIES = ["Worldwide", "Americas", "Europe", "Asia Pacific"] as const;
-
 export function imageRejectionReason(file: File): string | null {
   return uploadError(file, "image");
 }
