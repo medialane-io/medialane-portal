@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { MedialaneLogoFull } from "@medialane/ui/brand-logo";
+import Image from "next/image";
 import { PRIVACY_URL, TERMS_URL } from "@/lib/site";
 import { FEATURE_GROUPS, LINK_GROUPS } from "./footer-content";
 
@@ -25,10 +25,14 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-screen-xl px-4 pb-8 pt-16 sm:px-6 lg:pb-10 lg:pt-24">
         <section className="grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <h2>
-            <MedialaneLogoFull width={231} height={40} />
+            {/* Both logos are in the page and the theme class picks one, so the logo needs no script to appear. */}
+            <Link href="/" className="inline-block transition-opacity hover:opacity-80">
+              <Image src="/medialane-dark-logo.png" alt="Medialane" width={231} height={40} className="dark:hidden" />
+              <Image src="/medialane-light-logo.png" alt="Medialane" width={231} height={40} className="hidden dark:block" />
+            </Link>
           </h2>
           <p className={`text-pretty text-[1.0625rem] leading-relaxed lg:pt-1 ${SOFT}`}>
-            Tokenization, IP protection, content licensing and monetization for creative work and data. Every service is available through the API.
+            Tokenization, IP protection, content licensing and monetization for creative work and data.
           </p>
         </section>
 

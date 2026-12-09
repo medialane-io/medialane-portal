@@ -1,19 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export interface TextItem {
-  title: string;
-  description: string;
-}
+/* Text pieces: headings, paragraphs, links, tables. Page sections and graphics are in visuals.tsx. */
 
 const SOFT = "text-foreground/70";
 const RULE = "border-t border-foreground/10";
 export const CONTROL = "h-12 w-full rounded-xl border border-foreground/15 bg-transparent px-4 text-base text-foreground placeholder:text-foreground/40";
 const SPLIT = "grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-20";
-
-export function ContentPage({ children }: { children: ReactNode }) {
-  return <div className="mx-auto w-full max-w-screen-xl space-y-24 px-4 pb-24 pt-28 sm:px-6 lg:space-y-32 lg:pb-32 lg:pt-40">{children}</div>;
-}
 
 export function TextLink({ href, className = "", children }: { href: string; className?: string; children: ReactNode }) {
   const classes = `transition-colors hover:text-primary ${className}`;
@@ -45,15 +38,6 @@ export function MoreLink({ label, href }: Action) {
   );
 }
 
-export function PageIntro({ title, description }: { title: string; description: string }) {
-  return (
-    <header className="max-w-3xl">
-      <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] text-foreground sm:text-6xl sm:leading-[1.02] lg:text-7xl lg:leading-[1.02]">{title}</h1>
-      <p className={`mt-6 text-pretty text-lg leading-normal sm:text-xl ${SOFT}`}>{description}</p>
-    </header>
-  );
-}
-
 export function Heading({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="max-w-xl space-y-3.5">
@@ -81,15 +65,6 @@ export function Split({ id, title, description, children }: { id?: string; title
   );
 }
 
-export function Point({ title, description }: TextItem) {
-  return (
-    <div className="space-y-1.5">
-      <h3 className="font-display text-lg font-semibold text-foreground">{title}</h3>
-      <p className={`text-pretty text-[0.9375rem] leading-relaxed ${SOFT}`}>{description}</p>
-    </div>
-  );
-}
-
 export function Figures({ items }: { items: { value: string; label: string }[] }) {
   return (
     <dl className="flex flex-wrap gap-x-16 gap-y-6">
@@ -100,21 +75,6 @@ export function Figures({ items }: { items: { value: string; label: string }[] }
         </div>
       ))}
     </dl>
-  );
-}
-
-export function Steps({ steps }: { steps: readonly TextItem[] }) {
-  return (
-    <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-      {steps.map((step, index) => (
-        <li key={step.title} className="flex gap-4 lg:block lg:space-y-4">
-          <span aria-hidden className="w-5 shrink-0 font-display text-2xl font-semibold leading-none text-primary lg:block">
-            {index + 1}
-          </span>
-          <Point {...step} />
-        </li>
-      ))}
-    </ol>
   );
 }
 

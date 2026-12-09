@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import useSWR from "swr";
 import { Check, ImageIcon } from "lucide-react";
 import { Skeleton } from "@medialane/ui";
@@ -113,5 +114,5 @@ function Thumb({ image }: { image?: string | null }) {
       </div>
     );
   }
-  return <img src={image} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" />;
+  return <Image src={image} alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-lg object-cover" />;
 }
