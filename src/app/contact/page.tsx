@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
-import { ContentPage, PageIntro, ReadMore, Rows, Stacked } from "@/components/site/content";
+import { ContentPage, PageIntro, ReadMore, Stacked } from "@/components/site/content";
+import { ProjectBrief } from "@/components/site/project-brief";
 import { CONTACT_EMAIL, DOCS_URL } from "@/lib/site";
 
 const title = "Contact";
@@ -13,19 +14,12 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: "Contact Medialane" }),
 };
 
-const INCLUDE = [
-  { title: "Your project", description: "What you would like to do, such as registering a catalog or issuing tickets." },
-  { title: "Size", description: "A rough number of items, recipients or API calls." },
-  { title: "Location", description: "Where your organization and your audience are." },
-  { title: "Timing", description: "Any dates we should know about, such as an event or a launch." },
-];
-
 export default function ContactPage() {
   return (
     <ContentPage>
-      <PageIntro title={title} description={description} primary={{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }} />
-      <Stacked title="What to include" description="These details help us reply with something useful.">
-        <Rows items={INCLUDE} />
+      <PageIntro title={title} description={description} image="/img/payments.webp" primary={{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }} secondary={{ label: "Questions", href: "/questions" }} />
+      <Stacked title="Describe your project" description="Fill in what you know. The button opens a message in your mail app, ready to review and send.">
+        <ProjectBrief />
       </Stacked>
       <ReadMore
         links={[

@@ -9,6 +9,7 @@ export interface TextItem {
 
 const SOFT = "text-foreground/70";
 const RULE = "border-t border-foreground/10";
+export const CONTROL = "h-12 w-full rounded-xl border border-foreground/15 bg-transparent px-4 text-base text-foreground placeholder:text-foreground/40";
 const SPLIT = "grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-20";
 
 export function ContentPage({ children }: { children: ReactNode }) {
@@ -235,9 +236,9 @@ export interface Question {
   answer: string;
 }
 
-export function Questions({ items }: { items: Question[] }) {
+export function Questions({ title = "Questions", items }: { title?: string; items: Question[] }) {
   return (
-    <Split title="Questions">
+    <Split title={title}>
       {items.map((item) => (
         <details key={item.question} className={`group ${RULE}`}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.0625rem] font-medium text-foreground [&::-webkit-details-marker]:hidden">

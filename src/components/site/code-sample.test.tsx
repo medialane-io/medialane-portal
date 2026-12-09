@@ -27,7 +27,7 @@ test("the arrow keys move between samples and keep the focus", () => {
 });
 
 test("copies the sample on screen", async () => {
-  const writeText = mock(async (_text: string) => undefined);
+  const writeText = mock<(text: string) => Promise<void>>(async () => undefined);
   Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
   render(<CodeSample samples={samples} />);
   fireEvent.click(screen.getByRole("button", { name: "Copy" }));

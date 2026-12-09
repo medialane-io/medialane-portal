@@ -101,6 +101,9 @@ export const LINK_GROUPS: { title: string; links: { label: string; href: string 
     title: "Learn",
     links: [
       { label: "How it works", href: "/platform" },
+      { label: "Examples", href: "/examples" },
+      { label: "Look up an asset", href: "/lookup" },
+      { label: "Questions", href: "/questions" },
       { label: "Documentation", href: DOCS_URL },
       { label: "Tokenization", href: `${DOCS_URL}/learn/tokenization` },
       { label: "Programmable IP", href: `${DOCS_URL}/learn/programmable-ip` },
@@ -111,6 +114,8 @@ export const LINK_GROUPS: { title: string; links: { label: string; href: string 
   {
     title: "Medialane",
     links: [
+      { label: "Business", href: "/business" },
+      { label: "Partners", href: "/partners" },
       { label: "About", href: `${DOCS_URL}/about` },
       { label: "medialane.io", href: CONSUMER_APP_URL },
       { label: "Marketplace", href: `${CONSUMER_APP_URL}/marketplace` },

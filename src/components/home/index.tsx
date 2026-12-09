@@ -1,9 +1,10 @@
 import { CodeSample } from "@/components/site/code-sample";
 import { CollectionGallery } from "@/components/site/collection-gallery";
-import { ContentPage, Facts, Feature, Figures, PageIntro, PhotoLinks, Questions, Split, Stacked, TextLink } from "@/components/site/content";
+import { ContentPage, Facts, Feature, Figures, MoreLink, PageIntro, PhotoLinks, Questions, Split, Stacked, TextLink } from "@/components/site/content";
 import { LIST_COLLECTIONS } from "@/lib/code-samples";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { liveCollections, liveFigures } from "@/lib/live-data";
+import { questions } from "@/lib/questions";
 import { photoLinks } from "@/lib/services-content";
 import { BERNE_COUNTRIES, CONSUMER_APP_URL } from "@/lib/site";
 
@@ -11,7 +12,7 @@ const VISITORS = [
   {
     title: "Businesses and organizations",
     description: "Issue certificates, tickets and membership cards, or register a catalog with its license terms.",
-    href: "/services/tokenize",
+    href: "/business",
     image: "/img/business.webp",
   },
   {
@@ -29,27 +30,8 @@ const VISITORS = [
   {
     title: "Partners",
     description: "Bring tokenization and licensing to your own product or to your clients.",
-    href: "/infrastructure",
+    href: "/partners",
     image: "/img/sponsorship.webp",
-  },
-];
-
-const QUESTIONS = [
-  {
-    question: "What does it cost?",
-    answer: "The Launchpad and the API use credits, and one credit costs $0.01. The Launchpad shows the total of a run before you pay. Creating and listing on medialane.io is free.",
-  },
-  {
-    question: "How do people receive what I send?",
-    answer: "Each asset goes to the recipient's own wallet, and a wallet is created for anyone who needs one. They sign in to medialane.io with the email address on your list to see it.",
-  },
-  {
-    question: "What can be registered?",
-    answer: "Audio, video, art, photography, documents and publications are among the supported types. A file can be up to 90 MB.",
-  },
-  {
-    question: "Where is the record kept?",
-    answer: "Files and metadata are stored on IPFS, and each asset is recorded on Starknet. Anyone can look up the record.",
   },
 ];
 
@@ -85,6 +67,7 @@ export async function HomePage() {
             />
           ) : null}
           <CollectionGallery collections={collections} />
+          <MoreLink label="See more examples" href="/examples" />
         </Stacked>
       ) : null}
 
@@ -111,7 +94,7 @@ export async function HomePage() {
         </div>
       </Split>
 
-      <Questions items={QUESTIONS} />
+      <Questions items={questions("cost", "receiving", "types", "record")} />
     </ContentPage>
   );
 }

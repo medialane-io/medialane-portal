@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { questions } from "@/lib/questions";
 import { SERVICES } from "@/lib/services-content";
 import { DOCS_URL } from "@/lib/site";
 
@@ -38,12 +39,7 @@ const content: ServiceDetailContent = {
     { title: "Verification", description: "Anyone can look up a certificate onchain and see who issued it and which wallet holds it." },
     { title: "Terms", description: "A license and an AI policy for the artwork are recorded with the certificate." },
   ],
-  questions: [
-    { question: "How do recipients see their certificate?", answer: "They sign in to medialane.io with the email address on the list." },
-    { question: "Can one person receive several certificates?", answer: "Each collection holds one certificate per person. A second course or event can use its own collection." },
-    { question: "Can I add people later?", answer: "Yes. New recipients can be added to the same collection in another run." },
-    { question: "How many people can one run include?", answer: "Up to 500." },
-  ],
+  questions: questions("receiving", "severalCertificates", "addPeople", "runRecipients"),
   related: ["tokenize", "tickets", "club"],
   guide: { label: "Certificate Emission guide", href: `${DOCS_URL}/learn/certificate-emission` },
 };

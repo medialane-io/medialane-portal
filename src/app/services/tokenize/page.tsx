@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { questions } from "@/lib/questions";
 import { SERVICES } from "@/lib/services-content";
 import { DOCS_URL } from "@/lib/site";
 
@@ -43,11 +44,7 @@ const content: ServiceDetailContent = {
     { title: "Associations and clubs", description: "Membership cards with tiers and optional end dates." },
     { title: "Your own product", description: "The API can issue credentials inside your app, with screens you design." },
   ],
-  questions: [
-    { question: "Do recipients need a wallet?", answer: "A wallet is created for anyone on a Launchpad list who needs one." },
-    { question: "Who approves what is issued?", answer: "You do, with the passkey on your wallet." },
-    { question: "What does it cost?", answer: "Each action has a price in credits, listed on the pricing page. The Launchpad shows the total before you pay." },
-  ],
+  questions: questions("recipientWallets", "approval", "cost"),
   related: ["certificates", "tickets", "club"],
   guide: { label: "Certificate Emission guide", href: `${DOCS_URL}/learn/certificate-emission` },
 };

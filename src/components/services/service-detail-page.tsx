@@ -14,17 +14,14 @@ import {
   type Question,
   type TextItem,
 } from "@/components/site/content";
-import { estimateRun, type EstimateInput } from "@/lib/launchpad/estimate";
+import { exampleRows, type ExampleRun } from "@/lib/launchpad/example";
 import { livePricing } from "@/lib/live-data";
-import { costLabel, type PricingRule } from "@/lib/pricing-groups";
 import { SERVICES, photoLinks, type ServiceSlug } from "@/lib/services-content";
 
-interface Example {
+interface Example extends ExampleRun {
   title: string;
   description: string;
   image: string;
-  rows: { label: string; value: string }[];
-  run?: EstimateInput;
 }
 
 export interface ServiceDetailContent {
@@ -37,11 +34,6 @@ export interface ServiceDetailContent {
   questions: Question[];
   related: ServiceSlug[];
   guide: Action;
-}
-
-export function exampleRows({ rows, run }: Pick<Example, "rows" | "run">, rules: PricingRule[]) {
-  const estimate = run ? estimateRun(rules, run) : null;
-  return estimate ? [...rows, { label: "Estimated cost", value: costLabel(estimate.total) }] : rows;
 }
 
 export async function ServiceDetailPage({ content }: { content: ServiceDetailContent }) {

@@ -35,11 +35,11 @@ const PUBLIC_SOURCES = [
   ...filesIn(join(SRC, "components", "home")),
   ...filesIn(join(SRC, "components", "site")),
   ...filesIn(join(SRC, "components", "services")),
-  ...["platform", "services", "launchpad", "pricing", "developers", "agents", "infrastructure", "contact"].flatMap((dir) => filesIn(join(APP, dir))),
+  ...["platform", "business", "partners", "examples", "lookup", "questions", "services", "launchpad", "pricing", "developers", "agents", "infrastructure", "contact"].flatMap((dir) => filesIn(join(APP, dir))),
   join(APP, "page.tsx"),
   join(APP, "providers.tsx"),
   join(SRC, "lib", "nav-commands.ts"),
-  join(SRC, "lib", "site.ts"),
+  ...["site.ts", "questions.ts", "services-content.ts"].map((file) => join(SRC, "lib", file)),
 ];
 
 const HREF = /(?:href=|href:)\s*\{?\s*["'`](\/[^"'`?#\s${}]*)/g;

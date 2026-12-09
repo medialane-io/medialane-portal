@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { questions } from "@/lib/questions";
 import { SERVICES } from "@/lib/services-content";
 import { DOCS_URL } from "@/lib/site";
 
@@ -40,12 +41,7 @@ const content: ServiceDetailContent = {
     { title: "AI policy", description: "The policy can be Allowed, Training Only or Not Allowed. It is recorded with every item in the run." },
     { title: "Storage", description: "Files and metadata are stored on IPFS, and each item is recorded on Starknet." },
   ],
-  questions: [
-    { question: "How many items fit in one run?", answer: "Up to 500. A larger catalog can be split into several runs that use the same collection." },
-    { question: "How large can a file be?", answer: "Up to 90 MB." },
-    { question: "Can items have different terms?", answer: "Terms apply to the whole run. Items that need other terms can go in a separate run." },
-    { question: "Can I stop and continue later?", answer: "Yes. Progress is saved in the Launchpad. If you cancel a run, the credits it has left are refunded." },
-  ],
+  questions: questions("runItems", "fileSize", "itemTerms", "pause"),
   related: ["ai-data", "ip", "nfteditions"],
   guide: { label: "Data Tokenization guide", href: `${DOCS_URL}/learn/data-tokenization` },
 };

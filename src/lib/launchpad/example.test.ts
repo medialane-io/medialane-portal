@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { LIVE_PRICES } from "@/lib/launchpad/live-prices.fixture";
-import { exampleRows } from "./service-detail-page";
+import { LIVE_PRICES } from "./live-prices.fixture";
+import { exampleRows } from "./example";
 
 const rows = [{ label: "Tickets", value: "300" }];
 const run = { service: "tickets", count: 300, newCollection: true, newWallets: 300 } as const;

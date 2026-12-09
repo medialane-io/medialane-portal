@@ -8,6 +8,11 @@ export const BERNE_COUNTRIES = 181;
 export const PUBLIC_ROUTES = [
   "/",
   "/platform",
+  "/business",
+  "/partners",
+  "/examples",
+  "/lookup",
+  "/questions",
   "/services",
   "/services/data-tokenization",
   "/services/tickets",

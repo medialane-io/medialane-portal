@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { questions } from "@/lib/questions";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ContentPage, PageIntro, Questions, ReadMore, Rows, Stacked, Steps } from "@/components/site/content";
 import { DOCS_URL } from "@/lib/site";
@@ -27,12 +28,6 @@ const TASKS = [
   { title: "Trade", description: "List works, make offers and buy with the agent's own wallet." },
 ];
 
-const QUESTIONS = [
-  { question: "How does payment work?", answer: "Payments use x402, an open standard for paying over the web. They are made in USDC on Starknet." },
-  { question: "Are prices different for agents?", answer: "Agents and people pay the same prices, which are listed on the pricing page." },
-  { question: "How does an agent find the services?", answer: "The service registry in the SDK describes each service and its actions as structured data." },
-];
-
 export default function AgentsPage() {
   return (
     <ContentPage>
@@ -43,7 +38,7 @@ export default function AgentsPage() {
       <Stacked title="What an agent can do">
         <Rows items={TASKS} />
       </Stacked>
-      <Questions items={QUESTIONS} />
+      <Questions items={questions("agentPayment", "agentPrices", "agentServices")} />
       <ReadMore
         links={[
           { label: "Payments for AI agents", href: `${DOCS_URL}/learn/agent-payments` },
