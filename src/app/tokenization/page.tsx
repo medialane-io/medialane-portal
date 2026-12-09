@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Code, FileText, Layers, MonitorSmartphone } from "lucide-react";
 import { Heading, Text, TextLink } from "@/components/site/content";
-import { Chips, GlowHeader, IconCard, Page, RecordCard, Stage, Wide } from "@/components/site/visuals";
+import { Chips, GlowHeader, IconCard, Page, Photo, RecordCard, Stage, Wide } from "@/components/site/visuals";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { assetRecord } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
@@ -31,9 +30,7 @@ export default async function TokenizationPage() {
 
       <Wide>
         <section className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
-            <Image src="/img/organizations.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-          </div>
+          <Photo image="/img/organizations.webp" />
           <div className="space-y-6">
             <Heading title="Works of every type" />
             <Text>
@@ -51,10 +48,10 @@ export default async function TokenizationPage() {
         <Stage hue="blue" className="px-6 py-14 sm:px-12 lg:py-20">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-[1.9rem] font-semibold leading-[1.1] sm:text-[2.4rem]">The record</h2>
-            <p className="mt-5 text-pretty text-[1.0625rem] leading-relaxed text-white/75">
+            <p className="mt-5 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">
               The record holds the work&apos;s name, file, author, date, license and AI policy. It is stored on IPFS at an address derived from its content, so
               the record a buyer reads today is the one written at creation.
-              {typeof record === "string" ? null : ` This is the live record of ${EXAMPLE_ASSET.name}, a photograph on Medialane.`}
+              {typeof record === "string" ? null : ` This is the live record of the photograph ${EXAMPLE_ASSET.name}.`}
             </p>
           </div>
           {typeof record === "string" ? null : (
@@ -88,7 +85,7 @@ export default async function TokenizationPage() {
             <Text>
               <p>
                 Assets follow the ERC-721 and ERC-1155 token standards and the metadata format marketplaces already read. Other marketplaces, wallets and
-                explorers display them, and they remain readable if Medialane stops operating.
+                explorers display them, and they remain readable if the platform stops operating.
               </p>
             </Text>
           </div>

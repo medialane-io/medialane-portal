@@ -80,7 +80,7 @@ const cachedAsset = unstable_cache(
       description: token.metadata?.description || null,
       image: cachedImage(token.metadata?.image),
       terms: [
-        { label: "Created with", value: token.service?.startsWith("external-") ? "Another platform" : "Medialane" },
+        ...(token.service?.startsWith("external-") ? [{ label: "Created with", value: "Another platform" }] : []),
         ...(creator ? [{ label: "Creator", value: shortAddress(creator) }] : []),
         ...TERMS.flatMap(({ trait, label }) => {
           const value = traits.get(trait);

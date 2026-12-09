@@ -39,7 +39,7 @@ export const FEATURE_GROUPS: { title: string; hue: string; features: Feature[] }
       { icon: Scale, title: "Berne Convention", description: "Copyright applies in 181 countries, and each asset records its authorship." },
       { icon: Gem, title: "Permanent records", description: "Assets are recorded on Starknet, with metadata on IPFS." },
       { icon: Globe, title: "Public network", description: "Assets and ownership live on a public, decentralized network." },
-      { icon: Database, title: "The chain as the record", description: "Medialane's data is built from the public chain." },
+      { icon: Database, title: "The chain as the record", description: "The platform's data is built from the public chain." },
     ],
   },
   {
@@ -48,7 +48,7 @@ export const FEATURE_GROUPS: { title: string; hue: string; features: Feature[] }
     features: [
       { icon: EyeOff, title: "Privacy by design", description: "You choose what you share." },
       { icon: UserCheck, title: "Your own wallet", description: "Assets and payments stay in the owner's wallet." },
-      { icon: ScanEye, title: "Minimal personal data", description: "Medialane keeps as little personal data as it can." },
+      { icon: ScanEye, title: "Minimal personal data", description: "The platform keeps as little personal data as it can." },
       { icon: ShieldCheck, title: "STARK proofs", description: "Every transaction is proven and verified on Ethereum." },
     ],
   },

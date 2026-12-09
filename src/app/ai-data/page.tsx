@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Heading, Split, Text, TextLink } from "@/components/site/content";
-import { Chips, DarkBand, Flow, Page, PhotoHero, Stage, Wide } from "@/components/site/visuals";
+import { Chips, Band, Flow, Page, PhotoHero, Stage, Wide } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 
 const title = "Data for AI training";
@@ -76,7 +76,7 @@ export default function AiDataPage() {
         </div>
       </Wide>
 
-      <DarkBand
+      <Band
         title="AI agents"
         hue="purple"
         description={

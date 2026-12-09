@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Activity, FilePlus2, Repeat, ScrollText } from "lucide-react";
 import { CodeSample } from "@/components/site/code-sample";
 import { Heading, Split, Text, TextLink } from "@/components/site/content";
-import { DarkBand, Flow, IconCard, Page, Wide } from "@/components/site/visuals";
+import { Band, Flow, IconCard, Page, Wide } from "@/components/site/visuals";
 import { AGENT_CALL, AGENT_PAYMENT, AGENT_PRICES } from "@/lib/code-samples";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { DOCS_URL } from "@/lib/site";
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 export default function AgentsPage() {
   return (
     <Page>
-      <DarkBand heading="h1" hue="maeve" title={title} description={<p>{description}</p>}>
-        <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] px-6 py-10 sm:px-10">
+      <Band heading="h1" hue="maeve" title={title} description={<p>{description}</p>}>
+        <div className="rounded-[1.75rem] border border-border bg-background/60 px-6 py-10 sm:px-10">
           <Flow
             label="Connection and payment"
             nodes={[
@@ -32,7 +32,7 @@ export default function AgentsPage() {
             ]}
           />
         </div>
-      </DarkBand>
+      </Band>
 
       <Wide>
         <Split title="Price list">
