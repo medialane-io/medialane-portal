@@ -8,7 +8,7 @@ describe("certificateEmissionRunSpec", () => {
       name: "Course completion",
       description: "",
       artwork: null,
-      guests: ["a@x.com"],
+      recipients: ["a@x.com"],
       terms: defaultTerms(),
     });
     expect(spec).not.toHaveProperty("artwork");
@@ -23,7 +23,7 @@ describe("certificateEmissionRunSpec", () => {
       name: "Course completion",
       description: "",
       artwork: file,
-      guests: ["a@x.com"],
+      recipients: ["a@x.com"],
       terms: defaultTerms(),
     });
     expect(spec).toMatchObject({ artwork: { name: "a.png", type: "image/png" } });
@@ -36,7 +36,7 @@ describe("certificateEmissionRunSpec", () => {
       name: "Course completion",
       description: "",
       artwork: null,
-      guests: ["a@x.com"],
+      recipients: ["a@x.com"],
       terms: defaultTerms(),
     });
     expect(spec.terms.royalty).toBe(0);

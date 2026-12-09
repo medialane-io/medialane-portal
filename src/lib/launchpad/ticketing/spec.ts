@@ -1,5 +1,7 @@
+import { LAUNCHPAD } from "@/lib/launchpad/services";
 import { toUnixSeconds } from "@/lib/launchpad/issuance-form";
 import { newCollectionSpec, type NewCollectionChoice } from "@/lib/launchpad/collection-choice";
+import { baseTerms, withPreset, type SaleTerms } from "@/lib/launchpad/terms";
 
 export type GroupChoice = { kind: "existing"; contractAddress: string } | NewCollectionChoice;
 
@@ -11,14 +13,12 @@ export interface TicketingForm {
   validFrom: string;
   validUntil: string;
   supply: string;
-  guests: string[];
-  terms: {
-    licenseType: string;
-    aiPolicy: string;
-    transferable: string;
-    territory: string;
-    royalty: string;
-  };
+  recipients: string[];
+  terms: SaleTerms;
+}
+
+export function ticketTerms(): SaleTerms {
+  return { ...withPreset(baseTerms(LAUNCHPAD.ticketing.run), "All Rights Reserved"), aiPolicy: "Not Allowed", royalty: 0 };
 }
 
 export function existingChoice(group: { contractAddress: string }): GroupChoice {
@@ -32,22 +32,13 @@ export function ticketingRunSpec(form: TicketingForm) {
 
   return {
     collection: form.collection.kind === "new" ? newCollectionSpec(form.collection) : form.collection,
-    terms: {
-      licenseType: form.terms.licenseType,
-      commercialUse: "No" as const,
-      derivatives: form.terms.transferable === "Allowed" ? ("Allowed" as const) : ("Not Allowed" as const),
-      attribution: "Required" as const,
-      territory: form.terms.territory,
-      aiPolicy: form.terms.aiPolicy,
-      royalty: Number(form.terms.royalty) || 0,
-      transferable: form.terms.transferable,
-    },
+    terms: { ...form.terms, transferable: "Allowed" as const },
     name: form.name.trim(),
     description: form.description,
     ...(form.artwork ? { artwork: { name: form.artwork.name, size: form.artwork.size, type: form.artwork.type } } : {}),
     ...(validFrom !== null ? { validFrom } : {}),
     ...(validUntil !== null ? { validUntil } : {}),
     ...(supply ? { supply: Number(supply) } : {}),
-    guests: form.guests,
+    guests: form.recipients,
   };
 }

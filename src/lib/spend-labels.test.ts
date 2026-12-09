@@ -3,7 +3,7 @@ import { labelForAction } from "./spend-labels";
 
 test("known actions read as what a person paid for", () => {
   expect(labelForAction("wallet:deploy")).toBe("Recipient wallets");
-  expect(labelForAction("intent:mint")).toBe("Assets issued");
+  expect(labelForAction("intent:mint")).toBe("Items created");
   expect(labelForAction("read")).toBe("API reads");
 });
 

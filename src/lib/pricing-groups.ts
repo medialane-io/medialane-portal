@@ -6,7 +6,6 @@ export interface PricingRule {
 }
 
 export interface PriceRow {
-  actionKey: string;
   label: string;
   credits: number;
 }
@@ -16,40 +15,54 @@ export interface PriceGroups {
   api: PriceRow[];
 }
 
-const RUN_ACTIONS: Record<string, string> = {
-  "intent:create-collection": "Create a collection",
-  "intent:create-tier": "Create a ticket type",
-  "metadata:upload-file": "Upload a file to IPFS",
-  "metadata:upload-json": "Upload an item's metadata to IPFS",
-  "intent:mint": "Mint an item",
-  "wallet:deploy": "Create a wallet for a recipient",
-};
+export const TRANSACTION = ["paymaster:invoke-build", "paymaster:invoke-execute"];
+export const NEW_WALLET = ["wallet:deploy", "paymaster:deploy-build", "paymaster:deploy-execute"];
 
-const API_ACTIONS: Record<string, string> = {
-  read: "Read or query",
-  "intent:create-coin": "Deploy a coin",
-  "intent:launch-coin": "Launch a coin on Ekubo",
-  "intent:listing": "List an asset for sale",
-  "intent:offer": "Make an offer",
-  "intent:cancel": "Cancel an order",
-  "intent:fulfill": "Buy an asset",
-  "intent:counter-offer": "Counter an offer",
-  "intent:checkout": "Checkout",
-};
+const RUN_ACTIONS: [label: string, actions: string[]][] = [
+  ["Create a collection", ["intent:create-collection", ...TRANSACTION]],
+  ["Create a ticket type", ["intent:create-tier", ...TRANSACTION]],
+  ["Store a file", ["metadata:upload-file"]],
+  ["Store an item's details", ["metadata:upload-json"]],
+  ["Create an item", ["intent:mint"]],
+  ["Send an asset to a recipient", ["issuance:emission"]],
+  ["Create a wallet for a new recipient", NEW_WALLET],
+  ["Transaction for each batch of up to 25", TRANSACTION],
+];
 
-const NOT_SOLD_PREFIXES = ["paymaster:", "launchpad:"];
+const API_ACTIONS: [label: string, actions: string[]][] = [
+  ["Read or query", ["read"]],
+  ["Deploy a coin", ["intent:create-coin"]],
+  ["Launch a coin on Ekubo", ["intent:launch-coin"]],
+  ["List an asset for sale", ["intent:listing"]],
+  ["Make an offer", ["intent:offer"]],
+  ["Cancel an order", ["intent:cancel"]],
+  ["Buy an asset", ["intent:fulfill"]],
+  ["Counter an offer", ["intent:counter-offer"]],
+  ["Checkout", ["intent:checkout"]],
+];
 
-const isSold = (actionKey: string): boolean => !NOT_SOLD_PREFIXES.some((prefix) => actionKey.startsWith(prefix));
+export function defaultCredits(rules: PricingRule[]): Map<string, number> {
+  return new Map(rules.filter((rule) => rule.chain === "ALL" && rule.service === "ALL").map((rule) => [rule.actionKey, rule.credits]));
+}
 
-const rowsFor = (labels: Record<string, string>, credits: Map<string, number>): PriceRow[] =>
-  Object.entries(labels)
-    .filter(([actionKey]) => credits.has(actionKey))
-    .map(([actionKey, label]) => ({ actionKey, label, credits: credits.get(actionKey)! }));
+export function creditsFor(prices: Map<string, number>, actions: string[]): number | null {
+  let total = 0;
+  for (const action of actions) {
+    const credits = prices.get(action);
+    if (credits === undefined) return null;
+    total += credits;
+  }
+  return total;
+}
 
 export function groupPricing(rules: PricingRule[] | undefined): PriceGroups {
-  const credits = new Map<string, number>();
-  for (const rule of rules ?? []) {
-    if (rule.chain === "ALL" && rule.service === "ALL" && isSold(rule.actionKey)) credits.set(rule.actionKey, rule.credits);
-  }
-  return { runs: rowsFor(RUN_ACTIONS, credits), api: rowsFor(API_ACTIONS, credits) };
+  const prices = defaultCredits(rules ?? []);
+  const rowsFor = (actions: typeof RUN_ACTIONS): PriceRow[] =>
+    actions.flatMap(([label, keys]) => {
+      const credits = creditsFor(prices, keys);
+      return credits === null ? [] : [{ label, credits }];
+    });
+  return { runs: rowsFor(RUN_ACTIONS), api: rowsFor(API_ACTIONS) };
 }
+
+export const creditsLabel = (credits: number): string => `${credits.toLocaleString("en-US")} ${credits === 1 ? "credit" : "credits"}`;

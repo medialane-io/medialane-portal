@@ -28,7 +28,7 @@ export function describeTicketingEvent(event: TicketingEvent): string {
     case "tier":
       return "Confirm ticket in your wallet";
     case "wallets":
-      return `Preparing guest ${event.done + 1} of ${event.total}`;
+      return `Preparing recipient ${event.done + 1} of ${event.total}`;
     case "batch":
       return `Confirm tickets ${event.index + 1} in your wallet`;
     case "confirming":
@@ -90,7 +90,7 @@ export function executeTicketingRun(
         resolve: deps.client.resolveWallets,
         register: (id, recipient) => deps.client.registerWallet(id, { recipient }),
         onProgress: (done, total) => onEvent({ kind: "wallets", done, total }),
-        stalledMessage: "A guest's wallet is still being prepared. Try again in a moment.",
+        stalledMessage: "A recipient's wallet is still being prepared. Try again in a moment.",
         pace: pacedBy(deps),
       }),
     },

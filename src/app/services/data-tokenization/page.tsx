@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
 import { DOCS_URL } from "@/lib/site";
 
-const title = "Data Tokenization";
-const description =
-  "Register a catalog in one run. Each item is created in your own collection, with its author, date and license terms on record.";
+const { service, description, image, steps } = LAUNCHPAD_ABOUT.dataTokenization;
+const title = service.label;
 
 export const metadata: Metadata = {
   title,
@@ -17,14 +17,9 @@ export const metadata: Metadata = {
 const content: ServiceDetailContent = {
   title,
   description,
-  cta: { label: "Open Data Tokenization", href: "/launchpad/data-tokenization" },
-  image: "/img/registration.jpg",
-  steps: [
-    { title: "Choose a collection", description: "Use one you already own or create a new one." },
-    { title: "Add the catalog", description: "Attach a CSV with one row per item, along with the files it names." },
-    { title: "Set the terms", description: "Pick the license, AI policy, territory and royalty for the run." },
-    { title: "Review and run", description: "The total is shown in credits before you pay. You approve each batch, and the items arrive in your wallet." },
-  ],
+  cta: { label: "Open Data Tokenization", href: service.href },
+  image,
+  steps: [...steps],
   details: [
     { title: "Catalog file", description: "Each row gives an item's name, type and file. The Launchpad has a template to start from." },
     { title: "Types of work", description: "Supported types include audio, video, art, photography, documents and publications." },

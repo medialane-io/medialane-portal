@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { MissingFilesError, StillConfirmingError } from "@/lib/launchpad/engine";
-import { executeRun, type ExecutorDeps, type RunEvent } from "./executor";
+import { describeRunEvent, executeRun, type ExecutorDeps, type RunEvent } from "./executor";
 import type { LaunchpadRun, NextStep } from "@medialane/sdk";
 
 const file = (name: string) => new File(["x"], name, { type: "application/pdf" });
@@ -163,4 +163,8 @@ describe("executeRun", () => {
       { kind: "wallets", done: 1, total: 2 },
     ]);
   });
+});
+
+test("progress names recipients", () => {
+  expect(describeRunEvent({ kind: "wallets", done: 0, total: 2 })).toBe("Preparing recipient 1 of 2");
 });

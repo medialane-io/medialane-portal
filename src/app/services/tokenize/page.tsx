@@ -26,7 +26,7 @@ const content: ServiceDetailContent = {
   ],
   details: [
     { title: "Schools and training", description: "Certificates for courses and graduations, with one collection for each program." },
-    { title: "Events", description: "Tickets with validity dates, sent to a guest list." },
+    { title: "Events", description: "Tickets with validity dates, sent to a list of recipients." },
     { title: "Associations and clubs", description: "Membership cards with tiers and optional end dates." },
     { title: "Your own product", description: "The API can issue credentials inside your app, with screens you design." },
   ],

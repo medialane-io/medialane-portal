@@ -22,11 +22,11 @@ export function repeatsIn(raw: string): number {
   return splitEntries(raw).length - parseRecipients(raw).length;
 }
 
-export interface GuestRow extends Recipient {
+export interface RecipientRow extends Recipient {
   valid: boolean;
 }
 
-export function guestRows(raw: string): GuestRow[] {
+export function recipientRows(raw: string): RecipientRow[] {
   return parseRecipients(raw).map((r) => ({ ...r, valid: isValidEmail(r.value) }));
 }
 

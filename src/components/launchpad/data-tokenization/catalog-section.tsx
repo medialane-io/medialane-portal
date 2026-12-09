@@ -1,25 +1,10 @@
 "use client";
 
-import { Download, Upload } from "lucide-react";
-import { Button } from "@medialane/ui/button";
+import { Upload } from "lucide-react";
+import { CatalogTemplateButton } from "@/components/launchpad/catalog-template";
 import type { Manifest } from "@/lib/launchpad/data-tokenization/manifest";
 
-const TEMPLATE = [
-  "name,description,ip_type,file,image,Author",
-  '"Quarterly report","Findings for the third quarter",Documents,report.pdf,cover.png,Ana',
-  '"Street study",,Photography,street.jpg,,Rui',
-].join("\n");
-
-function downloadTemplate() {
-  const url = URL.createObjectURL(new Blob([TEMPLATE], { type: "text/csv" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "catalog.csv";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-export function CatalogDrop({ onFiles, disabled }: { onFiles: (files: FileList | null) => void; disabled?: boolean }) {
+function CatalogDrop({ onFiles, disabled }: { onFiles: (files: FileList | null) => void; disabled?: boolean }) {
   return (
     <label
       className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border p-8 text-center transition-colors hover:border-primary/50"
@@ -29,7 +14,7 @@ export function CatalogDrop({ onFiles, disabled }: { onFiles: (files: FileList |
         onFiles(e.dataTransfer.files);
       }}
     >
-      <input type="file" multiple className="hidden" disabled={disabled} onChange={(e) => onFiles(e.target.files)} />
+      <input type="file" multiple className="sr-only" disabled={disabled} onChange={(e) => onFiles(e.target.files)} />
       <Upload className="h-5 w-5 text-muted-foreground" />
       <span className="text-sm text-muted-foreground">Drop your CSV and files here, or click to choose them</span>
     </label>
@@ -56,17 +41,14 @@ export function CatalogSection({
           <h2 className="text-lg font-semibold">Your catalog</h2>
           <p className="mt-1 text-sm text-muted-foreground">Add a CSV with one row per item, together with the files it names.</p>
         </div>
-        <Button variant="ghost" size="sm" onClick={downloadTemplate}>
-          <Download className="mr-2 h-4 w-4" />
-          Template
-        </Button>
+        <CatalogTemplateButton />
       </div>
 
       <CatalogDrop onFiles={onFiles} disabled={disabled} />
 
       {csvName ? (
         <p className="text-sm text-muted-foreground">
-          {csvName} · {fileCount.toLocaleString()} files attached
+          {csvName} and {fileCount.toLocaleString("en-US")} {fileCount === 1 ? "file" : "files"} attached
         </p>
       ) : null}
 

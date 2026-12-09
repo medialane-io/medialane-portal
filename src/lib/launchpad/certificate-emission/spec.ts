@@ -13,7 +13,7 @@ export interface CertificateEmissionForm {
   name: string;
   description: string;
   artwork: File | null;
-  guests: string[];
+  recipients: string[];
   terms: Terms;
 }
 
@@ -34,6 +34,6 @@ export function certificateEmissionRunSpec(form: CertificateEmissionForm) {
     name: form.name.trim(),
     description: form.description,
     ...(form.artwork ? { artwork: { name: form.artwork.name, size: form.artwork.size, type: form.artwork.type } } : {}),
-    guests: form.guests,
+    guests: form.recipients,
   };
 }

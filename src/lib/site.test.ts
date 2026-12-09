@@ -60,6 +60,11 @@ describe("the public pages", () => {
     expect(broken).toEqual([]);
   });
 
+  test("they say recipients, whoever the assets are sent to", () => {
+    const found = PUBLIC_SOURCES.filter((file) => /\bguests?\b/i.test(readFileSync(file, "utf8"))).map((file) => file.replace(SRC, "src"));
+    expect(found).toEqual([]);
+  });
+
   test("they link to the pages that exist for each Launchpad service", () => {
     for (const route of ["/launchpad/data-tokenization", "/launchpad/ip-ticketing", "/launchpad/certificate-emission"]) {
       expect(routeExists(route), route).toBe(true);

@@ -19,7 +19,7 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
     heading: "Launchpad",
     items: [
       { id: "data-tokenization",   label: "Data Tokenization",   icon: Database, href: "/launchpad/data-tokenization",   keywords: ["catalog", "register", "license", "ip", "ai"], description: "Register a catalog" },
-      { id: "ip-ticketing",        label: "IP Ticketing",        icon: Ticket,   href: "/launchpad/ip-ticketing",        keywords: ["event", "pass", "entry", "admission"], description: "Issue tickets to a guest list" },
+      { id: "ip-ticketing",        label: "IP Ticketing",        icon: Ticket,   href: "/launchpad/ip-ticketing",        keywords: ["event", "pass", "entry", "admission"], description: "Send tickets to a list of recipients" },
       { id: "certificate-emission", label: "Certificate Emission", icon: Award,   href: "/launchpad/certificate-emission", keywords: ["credential", "diploma", "badge", "soulbound"], description: "Issue certificates to recipients" },
     ],
   },

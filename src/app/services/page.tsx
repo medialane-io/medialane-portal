@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const LAUNCHPAD = [
   { href: "/services/data-tokenization", title: "Data Tokenization", description: "Register a catalog in one run, with the author, date and license terms recorded for each item." },
-  { href: "/services/tickets", title: "IP Ticketing", description: "Create tickets with their own supply and validity dates, and send them to a guest list." },
+  { href: "/services/tickets", title: "IP Ticketing", description: "Create tickets with their own supply and validity dates, and send them to a list of recipients." },
   { href: "/services/certificates", title: "Certificate Emission", description: "Issue non-transferable certificates to a list of people, who hold them in their own wallet." },
 ];
 

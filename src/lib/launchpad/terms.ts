@@ -10,6 +10,10 @@ export interface Terms {
   aiPolicy: (typeof AI_POLICIES)[number];
 }
 
+export interface SaleTerms extends Terms {
+  royalty: number;
+}
+
 export function withPreset<T extends Terms>(terms: T, licenseType: string): T {
   const preset = LICENSE_TYPES.find((l) => l.value === licenseType);
   if (!preset) return { ...terms, licenseType };

@@ -54,7 +54,7 @@ export default function LaunchpadPage() {
             <div className="space-y-1.5">
               <h2 className="font-semibold">IP Ticketing</h2>
               <p className="text-sm text-muted-foreground">
-                Create tickets with their own supply and validity dates, and send them to a guest list.
+                Create tickets with their own supply and validity dates, and send them to a list of recipients.
               </p>
             </div>
           </Link>

@@ -48,7 +48,9 @@ describe("run spec", () => {
       { kind: "new", name: "Archive", symbol: "ARC", description: "All my work", externalLink: "", image: null },
       defaultTerms(),
       items,
+      [],
     );
+    expect(spec.guests).toEqual([]);
     expect(spec.collection).toEqual({ kind: "new", name: "Archive", symbol: "ARC", description: "All my work" });
     expect(spec.items[0]).toEqual({
       name: "Report",
@@ -60,6 +62,11 @@ describe("run spec", () => {
       traits: [{ traitType: "Author", value: "Ana" }],
     });
     expect("image" in spec.items[1]!).toBe(false);
+  });
+
+  test("a recipient list goes with the items", () => {
+    const spec = runSpec({ kind: "existing", collectionId: "1", contractAddress: "0x1" }, defaultTerms(), items, ["ana@x.com"]);
+    expect(spec.guests).toEqual(["ana@x.com"]);
   });
 
   test("the files to upload are every item file and cover, once each", () => {

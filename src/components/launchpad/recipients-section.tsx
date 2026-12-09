@@ -2,39 +2,40 @@
 
 import { Check } from "lucide-react";
 import { Textarea } from "@medialane/ui/textarea";
-import { guestRows, repeatsIn } from "@/lib/launchpad/ticketing/event";
+import { recipientRows, repeatsIn } from "@/lib/launchpad/ticketing/event";
 
 export function RecipientsSection({
-  heading,
-  noun,
+  heading = "Recipients",
+  note,
   value,
   onChange,
+  problem,
   disabled,
-  headingClassName = "font-semibold",
-  listClassName = "divide-y divide-border",
 }: {
-  heading: string;
-  noun: string;
+  heading?: string;
+  note?: string;
   value: string;
   onChange: (value: string) => void;
+  problem?: string | null;
   disabled: boolean;
-  headingClassName?: string;
-  listClassName?: string;
 }) {
-  const rows = guestRows(value);
+  const rows = recipientRows(value);
   const repeats = repeatsIn(value);
 
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className={headingClassName}>{heading}</h2>
+        <h2 className="text-lg font-semibold">{heading}</h2>
         <p className="text-muted-foreground">
-          {rows.length.toLocaleString()} {rows.length === 1 ? noun : `${noun}s`}
-          {repeats > 0 ? ` · ${repeats} repeated` : ""}
+          {rows.length.toLocaleString()} {rows.length === 1 ? "recipient" : "recipients"}
+          {repeats > 0 ? `, ${repeats} repeated` : ""}
         </p>
       </div>
 
+      {note ? <p className="text-muted-foreground">{note}</p> : null}
+
       <Textarea
+        aria-label="Recipients"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={"Paste a list, or type one address per line\nana@company.com\nbruno@company.com"}
@@ -43,8 +44,10 @@ export function RecipientsSection({
         disabled={disabled}
       />
 
+      {problem ? <p className="text-destructive">{problem}</p> : null}
+
       {rows.length > 0 ? (
-        <ul className={listClassName}>
+        <ul className="max-h-96 divide-y divide-border overflow-y-auto rounded-xl bg-muted/40 px-4">
           {rows.map((row) => (
             <li key={row.value} className="flex items-center justify-between gap-4 py-2.5">
               <span className="truncate">{row.value}</span>
