@@ -34,8 +34,8 @@ export function CodeSample({ samples }: { samples: Sample[] }) {
   }
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-3xl bg-[hsl(var(--brand-navy))] text-white ring-1 ring-white/10">
-      <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 text-sm font-medium">
+    <div className="panel min-w-0 overflow-hidden border border-border text-foreground">
+      <div className="flex items-center justify-between gap-4 border-b border-border px-6 text-sm font-medium">
         <div role="tablist" aria-label="Language" className="flex gap-5">
           {samples.map((sample, index) => (
             <button
@@ -51,13 +51,13 @@ export function CodeSample({ samples }: { samples: Sample[] }) {
               tabIndex={index === current ? 0 : -1}
               onClick={() => show(index)}
               onKeyDown={move}
-              className={`-mb-px border-b-2 py-4 transition-colors ${index === current ? "border-white" : "border-transparent text-white/60 hover:text-white"}`}
+              className={`-mb-px border-b-2 py-4 transition-colors ${index === current ? "border-foreground" : "border-transparent text-foreground/60 hover:text-foreground"}`}
             >
               {sample.label}
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => void copy().catch(() => setCopied(null))} className="py-4 text-white/70 transition-colors hover:text-white">
+        <button type="button" onClick={() => void copy().catch(() => setCopied(null))} className="py-4 text-foreground/70 transition-colors hover:text-foreground">
           {copied === current ? "Copied" : "Copy"}
         </button>
       </div>

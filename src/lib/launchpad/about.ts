@@ -5,6 +5,10 @@ export interface LaunchpadAbout {
   service: LaunchpadService;
   estimate: EstimateService;
   description: string;
+  /** The photo for the service, on the Launchpad and on the service's own page. */
+  image: string;
+  /** The heading over the service's steps. */
+  stepsTitle: string;
   provide: string;
   created: string;
   steps: { title: string; description: string }[];
@@ -15,6 +19,8 @@ export const LAUNCHPAD_ABOUT = {
     service: LAUNCHPAD.dataTokenization,
     estimate: "data-tokenization",
     description: "Registers a catalog or dataset as assets in your own collection, with the author, date and license terms of each item on record.",
+    image: "/img/registration.webp",
+    stepsTitle: "Registering a catalog",
     provide: "Files, a CSV describing them, and the terms for the batch, up to 500 items",
     created: "An asset for each item, in your collection and your wallet",
     steps: [
@@ -28,6 +34,8 @@ export const LAUNCHPAD_ABOUT = {
     service: LAUNCHPAD.ticketing,
     estimate: "tickets",
     description: "Sends tickets for an event to a list of recipients. Each ticket type has its own supply and validity dates.",
+    image: "/img/tickets.webp",
+    stepsTitle: "Sending tickets",
     provide: "Ticket types with their supply and validity dates, and a list of up to 500 recipients",
     created: "A ticket for each recipient, set as transferable or not",
     steps: [
@@ -41,6 +49,8 @@ export const LAUNCHPAD_ABOUT = {
     service: LAUNCHPAD.certificates,
     estimate: "certificates",
     description: "Sends certificates to a list of recipients. Each one is non-transferable and stays in the recipient's own wallet.",
+    image: "/img/certificates.webp",
+    stepsTitle: "Issuing certificates",
     provide: "The certificate details and a list of up to 500 recipients",
     created: "A non-transferable certificate for each recipient",
     steps: [

@@ -89,7 +89,7 @@ export default function MonetizationPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Revenue services">Each service is available on medialane.io and through the API.</Heading>
+        <Heading title="Revenue services">Each one is available on medialane.io.</Heading>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {REVENUE_SERVICES.map((service) => (
             <IconCard key={service.title} {...service} />

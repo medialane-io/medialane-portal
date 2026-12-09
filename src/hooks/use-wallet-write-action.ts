@@ -52,7 +52,7 @@ export function useWalletWriteAction(
         lockVenueSigner(signer.address);
       }
     },
-    [hasWallet, signer, verify],
+    [hasWallet, signer, verify, session?.walletAddress],
   );
 
   const reset = useCallback(() => {

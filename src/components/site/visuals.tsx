@@ -22,9 +22,14 @@ import {
 import type { AssetRecord } from "@/lib/live-data";
 import { TextLink } from "./content";
 
+/* Page sections and graphics: headers, bands, cards, diagrams. Text pieces are in content.tsx. */
+
 export type Hue = "blue" | "purple" | "rose" | "orange" | "maeve";
 
 const hueVar = (hue: Hue) => ({ "--h": `var(--brand-${hue})` }) as CSSProperties;
+
+/** The order brand colors take in sequences: diagram nodes and steps. */
+const SEQUENCE_HUES: Hue[] = ["blue", "purple", "maeve", "rose", "orange"];
 
 const WIDE = "mx-auto w-full max-w-screen-xl px-4 sm:px-6";
 const TITLE = "font-display text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl sm:leading-[1.02] lg:text-7xl lg:leading-[1.02]";
@@ -136,6 +141,22 @@ export function PhotoHero({ image, title, description, children }: { image: stri
   );
 }
 
+/** Title and text on the left, a rounded photo on the right. */
+export function MediaHeader({ image, title, description, children }: { image: string; title: string; description: string; children?: ReactNode }) {
+  return (
+    <header className={`${WIDE} pt-32 lg:pt-40`}>
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
+        <div>
+          <h1 className={`${TITLE} text-balance text-foreground`}>{title}</h1>
+          <p className={`${LEAD} mt-6 max-w-xl text-foreground/70`}>{description}</p>
+          {children ? <div className="mt-8">{children}</div> : null}
+        </div>
+        <Photo image={image} />
+      </div>
+    </header>
+  );
+}
+
 /** Text on the left, the photo fading in from the right. */
 export function SidePhotoHero({ image, title, description }: { image: string; title: string; description: string }) {
   return (
@@ -231,6 +252,28 @@ export function DotList({ items }: { items: readonly { title: string; descriptio
   );
 }
 
+/** Numbered cards for a sequence of steps. */
+export function Steps({ steps }: { steps: readonly { title: string; description: string }[] }) {
+  return (
+    <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step, index) => {
+        const hue = SEQUENCE_HUES[index % SEQUENCE_HUES.length]!;
+        return (
+          <li key={step.title} style={hueVar(hue)} className="panel hue-border flex flex-col gap-5 p-6">
+            <span aria-hidden className="icon-tile h-10 w-10 font-display text-lg font-semibold">
+              {index + 1}
+            </span>
+            <div className="space-y-1.5">
+              <h3 className="font-display text-lg font-semibold text-foreground">{step.title}</h3>
+              <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{step.description}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export function BigFigure({ value, children }: { value: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-10">
@@ -304,8 +347,6 @@ const FLOW_ICONS = {
   file: FileText,
 } satisfies Record<string, LucideIcon>;
 
-const FLOW_HUES: Hue[] = ["blue", "purple", "maeve", "rose", "orange"];
-
 export interface FlowNode {
   title: string;
   icon: keyof typeof FLOW_ICONS;
@@ -320,7 +361,7 @@ export function Flow({ label, nodes }: { label: string; nodes: readonly FlowNode
       {nodes.flatMap((node, index) => {
         const Icon = FLOW_ICONS[node.icon];
         const item = (
-          <li key={node.title} className="flow-node" style={{ ...hueVar(FLOW_HUES[index % FLOW_HUES.length]!), "--k": index } as CSSProperties}>
+          <li key={node.title} className="flow-node" style={{ ...hueVar(SEQUENCE_HUES[index % SEQUENCE_HUES.length]!), "--k": index } as CSSProperties}>
             <span aria-hidden className="flow-icon">
               <Icon strokeWidth={2} />
             </span>

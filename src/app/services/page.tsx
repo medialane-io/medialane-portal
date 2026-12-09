@@ -6,7 +6,7 @@ import { Chips, CompactHeader, Page, Wide, type Hue } from "@/components/site/vi
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 
 const title = "Services";
-const description = "Every service with its token standard and its actions. Each one is also available through the API.";
+const description = "Every service with its token standard and the actions it supports.";
 
 export const metadata: Metadata = {
   title,

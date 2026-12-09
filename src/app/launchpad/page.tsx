@@ -9,7 +9,7 @@ import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Launchpad";
-const description = "The portal's Launchpad offers three services that work from a catalog or a list of recipients. Every Launchpad action is also available through the API.";
+const description = "The portal's Launchpad offers Data Tokenization, IP Ticketing and Certificate Emission.";
 
 export const metadata: Metadata = {
   title,
@@ -17,12 +17,6 @@ export const metadata: Metadata = {
   alternates: canonical("/launchpad"),
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane Launchpad" }),
 };
-
-const IMAGES = {
-  dataTokenization: "/img/registration.webp",
-  ticketing: "/img/tickets.webp",
-  certificates: "/img/certificates.webp",
-} satisfies Record<keyof typeof LAUNCHPAD_ABOUT, string>;
 
 const NOTES = [
   { title: "Recipients", description: "Recipients who have no wallet get one along with their ticket or certificate.", hue: "maeve" as const },
@@ -63,7 +57,7 @@ export default async function LaunchpadPage() {
             return (
               <ImageCard
                 key={key}
-                image={IMAGES[key]}
+                image={about.image}
                 title={about.service.label}
                 href={about.service.href}
                 description={

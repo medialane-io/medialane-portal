@@ -67,12 +67,7 @@ export default async function IpProtectionPage() {
         heading="h1"
         hue="rose"
         title={title}
-        description={
-          <>
-            <p>{description}</p>
-            <p>The record adds evidence of authorship to copyright: who created the work and when, timestamped when the asset is created.</p>
-          </>
-        }
+        description={<p>{description}</p>}
         aside={typeof record === "string" ? undefined : <RecordCard record={record} />}
       />
 
