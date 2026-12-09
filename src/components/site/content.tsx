@@ -9,7 +9,7 @@ export interface TextItem {
 
 const SOFT = "text-foreground/70";
 const RULE = "border-t border-foreground/10";
-const SPLIT = "grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-20";
+const SPLIT = "grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-20";
 
 export function ContentPage({ children }: { children: ReactNode }) {
   return <div className="mx-auto w-full max-w-screen-xl space-y-24 px-4 pb-24 pt-28 sm:px-6 lg:space-y-32 lg:pb-32 lg:pt-40">{children}</div>;
@@ -35,6 +35,14 @@ export function TextLink({ href, className = "", children }: { href: string; cla
 export interface Action {
   label: string;
   href: string;
+}
+
+export function MoreLink({ label, href }: Action) {
+  return (
+    <TextLink href={href} className="inline-block text-[0.9375rem] font-medium underline decoration-foreground/25 underline-offset-4">
+      {label}
+    </TextLink>
+  );
 }
 
 export function PageIntro({
@@ -123,7 +131,63 @@ export function Points({ items }: { items: TextItem[] }) {
   );
 }
 
-export function Steps({ steps }: { steps: TextItem[] }) {
+export function PhotoLinks({ items, columns }: { items: (TextItem & { href: string; image: string })[]; columns: 2 | 3 }) {
+  return (
+    <ul className={`grid gap-x-8 gap-y-12 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : "lg:gap-y-16"}`}>
+      {items.map((item) => (
+        <li key={item.title}>
+          <TextLink href={item.href} className="group block space-y-5">
+            <span className="relative block aspect-[3/2] overflow-hidden rounded-3xl">
+              <Image src={item.image} alt="" fill sizes={`(min-width: 1024px) ${columns === 3 ? "33vw" : "50vw"}, (min-width: 640px) 50vw, 100vw`} className="object-cover" />
+            </span>
+            <span className="block space-y-1.5">
+              <span className="block font-display text-xl font-semibold">{item.title}</span>
+              <span className={`block max-w-md text-pretty text-[0.9375rem] leading-relaxed ${SOFT}`}>{item.description}</span>
+            </span>
+          </TextLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Feature({
+  title,
+  description,
+  image,
+  alt = "",
+  imageSide,
+  action,
+  children,
+}: TextItem & { image: string; alt?: string; imageSide: "left" | "right"; action?: Action; children?: ReactNode }) {
+  return (
+    <section className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+      <div className={`relative aspect-[4/3] overflow-hidden rounded-3xl ${imageSide === "right" ? "lg:order-last" : ""}`}>
+        <Image src={image} alt={alt} fill sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" className="object-cover" />
+      </div>
+      <div className="space-y-7">
+        <Heading title={title}>{description}</Heading>
+        {children}
+        {action ? <MoreLink {...action} /> : null}
+      </div>
+    </section>
+  );
+}
+
+export function Figures({ items }: { items: { value: string; label: string }[] }) {
+  return (
+    <dl className="flex flex-wrap gap-x-16 gap-y-6">
+      {items.map((item) => (
+        <div key={item.label} className="flex flex-col-reverse gap-1">
+          <dt className={`text-[0.9375rem] ${SOFT}`}>{item.label}</dt>
+          <dd className="font-display text-4xl font-semibold tabular-nums text-foreground sm:text-5xl">{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function Steps({ steps }: { steps: readonly TextItem[] }) {
   return (
     <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
       {steps.map((step, index) => (
@@ -202,5 +266,21 @@ export function ReadMore({ description, links }: { description?: string; links: 
         ))}
       </ul>
     </Split>
+  );
+}
+
+export function VideoFrame({ id, title }: { id: string; title: string }) {
+  return (
+    <div className="relative mx-auto aspect-video w-full max-w-4xl overflow-hidden rounded-3xl bg-[hsl(var(--brand-navy))]">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${id}`}
+        title={title}
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowFullScreen
+        className="absolute inset-0 h-full w-full border-0"
+      />
+    </div>
   );
 }

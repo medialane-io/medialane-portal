@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { MAX_RUN_SIZE, estimateRun, type EstimateService } from "@/lib/launchpad/estimate";
 import { runSizeProblem } from "@/lib/launchpad/run-size";
-import { creditsLabel, type PricingRule } from "@/lib/pricing-groups";
+import { costLabel, type PricingRule } from "@/lib/pricing-groups";
 import { Facts } from "./content";
 
 const SERVICES: { value: EstimateService; label: string; unit: string }[] = [
@@ -88,7 +88,7 @@ export function CostCalculator({ rules, service: fixed }: { rules: PricingRule[]
             <div className="space-y-1">
               <p className="text-[0.9375rem] text-foreground/70">Estimated total</p>
               <p data-testid="estimate-total" className="font-display text-3xl font-semibold text-foreground sm:text-4xl">
-                {creditsLabel(estimate.total)} (${(estimate.total / 100).toFixed(2)})
+                {costLabel(estimate.total)}
               </p>
             </div>
             <Facts rows={estimate.lines.map((line) => ({ label: line.label, value: line.credits.toLocaleString("en-US") }))} />

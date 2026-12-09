@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { ServiceDetailPage, type ServiceDetailContent } from "@/components/services/service-detail-page";
+import { SERVICES } from "@/lib/services-content";
 import { DOCS_URL } from "@/lib/site";
 
-const { service, description, image, steps } = LAUNCHPAD_ABOUT.dataTokenization;
-const title = service.label;
+const { service, description, steps } = LAUNCHPAD_ABOUT.dataTokenization;
+const { title } = SERVICES["data-tokenization"];
 
 export const metadata: Metadata = {
   title,
@@ -15,11 +16,23 @@ export const metadata: Metadata = {
 };
 
 const content: ServiceDetailContent = {
-  title,
+  slug: "data-tokenization",
   description,
   cta: { label: "Open Data Tokenization", href: service.href },
-  image,
-  steps: [...steps],
+  steps,
+  example: {
+    title: "a photo archive of 200 images",
+    description: "A photographer registers an archive in one run. Every image gets its own page, with the same license and AI policy.",
+    image: "/img/asset-ny-5.webp",
+    rows: [
+      { label: "Items", value: "200 photographs" },
+      { label: "License", value: "CC BY-NC" },
+      { label: "AI policy", value: "Not Allowed" },
+      { label: "Royalty on resales", value: "10%" },
+      { label: "The owner receives", value: "200 assets in their wallet" },
+    ],
+    run: { service: "data-tokenization", count: 200, newCollection: true, newWallets: 0 },
+  },
   details: [
     { title: "Catalog file", description: "Each row gives an item's name, type and file. The Launchpad has a template to start from." },
     { title: "Types of work", description: "Supported types include audio, video, art, photography, documents and publications." },
@@ -33,12 +46,8 @@ const content: ServiceDetailContent = {
     { question: "Can items have different terms?", answer: "Terms apply to the whole run. Items that need other terms can go in a separate run." },
     { question: "Can I stop and continue later?", answer: "Yes. Progress is saved in the Launchpad. If you cancel a run, the credits it has left are refunded." },
   ],
-  links: [
-    { label: "Data Tokenization guide", href: `${DOCS_URL}/learn/data-tokenization` },
-    { label: "AI data licensing", href: "/services/ai-data" },
-    { label: "IP protection", href: "/services/ip" },
-    { label: "Pricing", href: "/pricing" },
-  ],
+  related: ["ai-data", "ip", "nfteditions"],
+  guide: { label: "Data Tokenization guide", href: `${DOCS_URL}/learn/data-tokenization` },
 };
 
 export default function DataTokenizationServicePage() {

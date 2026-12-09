@@ -13,7 +13,7 @@ export const LAUNCHPAD_ABOUT = {
   dataTokenization: {
     service: LAUNCHPAD.dataTokenization,
     estimate: "data-tokenization",
-    image: "/img/registration.jpg",
+    image: "/img/registration.webp",
     description: "Register a catalog in one run. Each item is created in your own collection, with its author, date and license terms on record.",
     steps: [
       { title: "Choose a collection", description: "Use one you already own or create a new one." },
@@ -25,7 +25,7 @@ export const LAUNCHPAD_ABOUT = {
   ticketing: {
     service: LAUNCHPAD.ticketing,
     estimate: "tickets",
-    image: "/img/tickets.jpg",
+    image: "/img/tickets.webp",
     description: "Create tickets for an event and send them to a list of recipients. Each ticket type has its own supply and validity dates.",
     steps: [
       { title: "Describe the ticket", description: "Add a name, a description and the artwork." },
@@ -37,7 +37,7 @@ export const LAUNCHPAD_ABOUT = {
   certificates: {
     service: LAUNCHPAD.certificates,
     estimate: "certificates",
-    image: "/img/certificates.jpg",
+    image: "/img/certificates.webp",
     description: "Issue certificates to a list of people. Each one is non-transferable and stays in the recipient's own wallet.",
     steps: [
       { title: "Choose a collection", description: "Use one you already own or create a new one." },

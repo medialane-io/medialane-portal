@@ -13,6 +13,7 @@ import { isPathAllowed } from "./allowlist";
 const REPO_ROOT = process.cwd();
 const PROXY_PREFIX = "/api/proxy/v1/";
 const SDK_HELPER_METHODS = ["account.sessionWallet"];
+const SERVER_ONLY = [join(REPO_ROOT, "src", "lib", "live-data.ts")];
 const SDK_CALL = /\bapi(?:\(\))?((?:\.[A-Za-z]+)+)\(\s*(?:"([a-z-]+)")?/g;
 const DUMMY = "0x0123";
 
@@ -40,6 +41,7 @@ function sourceFiles(dir: string, out: string[] = []): string[] {
 function sdkMethodsUsed(): string[] {
   const names = new Set<string>(SDK_HELPER_METHODS);
   for (const file of sourceFiles(join(REPO_ROOT, "src"))) {
+    if (SERVER_ONLY.includes(file)) continue;
     for (const match of readFileSync(file, "utf8").matchAll(SDK_CALL)) {
       const path = match[1]!.slice(1);
       if (path === "intents.create" && !match[2]) continue;
@@ -73,7 +75,7 @@ async function requestMade(method: string): Promise<{ verb: string; path: string
   return seen;
 }
 
-test("every SDK api method the app calls reaches a path the proxy allows, with the verb it uses", async () => {
+test("every SDK api method the browser calls reaches a path the proxy allows, with the verb it uses", async () => {
   const blocked: string[] = [];
   const unexercised: string[] = [];
 

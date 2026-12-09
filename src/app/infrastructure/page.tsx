@@ -36,7 +36,7 @@ const IN_YOUR_PRODUCT = [
 export default function InfrastructurePage() {
   return (
     <ContentPage>
-      <PageIntro title={title} description={description} image="/img/business.jpg" primary={{ label: "Talk to us", href: "/contact" }} secondary={{ label: "Developers", href: "/developers" }} />
+      <PageIntro title={title} description={description} image="/img/business.webp" primary={{ label: "Talk to us", href: "/contact" }} secondary={{ label: "Developers", href: "/developers" }} />
       <Stacked title="Features you can add">
         <Rows items={FEATURES} />
       </Stacked>
