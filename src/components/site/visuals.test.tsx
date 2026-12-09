@@ -10,7 +10,6 @@ const record = {
   image: null,
   href: "https://medialane.io/asset/starknet/0x1/5",
   terms: [
-    { label: "Created with", value: "Medialane" },
     { label: "License", value: "CC BY-SA" },
     { label: "AI policy", value: "Training Only" },
   ],
@@ -20,7 +19,13 @@ test("the record card lists the asset's terms", () => {
   render(<RecordCard record={record} />);
   const card = screen.getByRole("figure", { name: "NY #5" });
   expect(within(card).getByText("License").nextSibling?.textContent).toBe("CC BY-SA");
-  expect(within(card).getByText("Created with").nextSibling?.textContent).toBe("Medialane");
+});
+
+test("the record card names the asset once and links to it", () => {
+  render(<RecordCard record={record} />);
+  const card = screen.getByRole("figure", { name: "NY #5" });
+  expect(within(card).queryByText("Medialane record")).toBeNull();
+  expect(within(card).getByRole("link").textContent).toBe("View this asset on medialane.io");
 });
 
 test("the record card marks the asset's AI policy among the three", () => {

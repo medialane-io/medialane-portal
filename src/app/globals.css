@@ -323,20 +323,19 @@ input[type="number"] {
   font-weight: 500;
   color: hsl(var(--foreground));
 }
-.dark-band .chip, .stage .chip, .rays .chip { color: #fff; background: hsl(var(--h) / 0.16); border-color: hsl(var(--h) / 0.4); }
 
-/* Graphics after medialane.com.br */
+/* Graphics after medialane.com.br. All of them follow the light and dark themes. */
 
 .rays {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: #fff;
+  color: hsl(var(--foreground));
   background:
-    radial-gradient(60% 70% at 50% 42%, hsl(var(--brand-blue) / 0.3), transparent 72%),
-    radial-gradient(40% 55% at 14% 85%, hsl(var(--brand-purple) / 0.24), transparent 70%),
-    radial-gradient(40% 55% at 88% 18%, hsl(var(--brand-rose) / 0.18), transparent 70%),
-    hsl(229 51% 8%);
+    radial-gradient(60% 70% at 50% 42%, hsl(var(--brand-blue) / 0.16), transparent 72%),
+    radial-gradient(40% 55% at 14% 85%, hsl(var(--brand-purple) / 0.14), transparent 70%),
+    radial-gradient(40% 55% at 88% 18%, hsl(var(--brand-rose) / 0.1), transparent 70%),
+    hsl(var(--background));
 }
 .rays::before {
   content: "";
@@ -367,7 +366,7 @@ input[type="number"] {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(42% 38% at 50% 46%, hsl(229 51% 8% / 0.75), transparent 100%);
+  background: radial-gradient(42% 38% at 50% 46%, hsl(var(--background) / 0.8), transparent 100%);
 }
 @keyframes rays-sway {
   from { transform: rotate(-2.5deg); opacity: 0.85; }
@@ -381,24 +380,24 @@ input[type="number"] {
     radial-gradient(30% 50% at 30% 10%, hsl(var(--brand-blue) / 0.12), transparent 70%);
 }
 
-.dark-band {
-  color: #fff;
+.band {
+  color: hsl(var(--foreground));
+  border-block: 1px solid hsl(var(--border));
   background:
-    radial-gradient(70% 100% at 85% 0%, hsl(var(--h) / 0.32), transparent 70%),
-    radial-gradient(60% 90% at 0% 100%, hsl(var(--brand-purple) / 0.18), transparent 70%),
-    hsl(229 51% 8%);
+    radial-gradient(70% 100% at 85% 0%, hsl(var(--h) / 0.14), transparent 70%),
+    radial-gradient(60% 90% at 0% 100%, hsl(var(--brand-purple) / 0.08), transparent 70%),
+    hsl(var(--muted) / 0.45);
 }
-.dark .dark-band { box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.06), inset 0 -1px 0 hsl(0 0% 100% / 0.06); }
 
 .stage {
   position: relative;
   overflow: hidden;
   border-radius: 1.75rem;
-  color: #fff;
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--h) / 0.22);
   background:
-    radial-gradient(70% 100% at 50% 0%, hsl(var(--h) / 0.38), transparent 70%),
-    radial-gradient(60% 90% at 100% 100%, hsl(var(--brand-purple) / 0.16), transparent 70%),
-    hsl(230 45% 11%);
+    radial-gradient(70% 100% at 50% 0%, hsl(var(--h) / 0.12), transparent 70%),
+    linear-gradient(to bottom right, hsl(var(--muted) / 0.75), hsl(var(--muted) / 0.18));
 }
 
 .side-photo {
@@ -415,14 +414,12 @@ input[type="number"] {
 .record-card {
   border-radius: 1.75rem;
   padding: 1.75rem;
-  color: #fff;
-  background: rgba(9, 14, 38, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+  color: hsl(var(--foreground));
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 30px 70px -40px hsl(var(--foreground) / 0.3);
 }
-.record-card a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 4px; }
+.record-card a { color: hsl(var(--foreground)); text-decoration: underline; text-decoration-color: hsl(var(--foreground) / 0.3); text-underline-offset: 4px; }
 .record-badge {
   display: inline-flex;
   align-items: center;
@@ -432,15 +429,16 @@ input[type="number"] {
   padding: 0.3rem 0.75rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: hsl(152 70% 70%);
+  color: hsl(152 65% 32%);
 }
+.dark .record-badge { color: hsl(152 70% 70%); }
 .record-badge::before { content: ""; width: 7px; height: 7px; border-radius: 9999px; background: currentColor; }
 .policy {
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid hsl(var(--border));
   padding: 0.3rem 0.8rem;
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: hsl(var(--muted-foreground));
 }
 .policy-on { border-color: transparent; background: hsl(var(--h)); color: #fff; font-weight: 600; }
 
@@ -490,7 +488,8 @@ input[type="number"] {
 .flow-label {
   position: relative;
   border-radius: 9999px;
-  background: hsl(230 45% 11%);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
   padding: 0.15rem 0.6rem;
   font-size: 0.75rem;
   font-weight: 600;
@@ -511,30 +510,3 @@ input[type="number"] {
   .rays::before, .flow-icon { animation: none; }
 }
 
-.site-footer {
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(50% 60% at 50% 0%, hsl(var(--brand-purple) / 0.22), transparent 70%),
-    radial-gradient(40% 50% at 100% 100%, hsl(var(--brand-blue) / 0.18), transparent 70%),
-    hsl(229 51% 8%);
-}
-.site-footer::before {
-  content: "";
-  position: absolute;
-  inset: 0 -30% auto;
-  height: 32rem;
-  z-index: -1;
-  background: conic-gradient(
-    from 0deg at 50% -20%,
-    transparent 0deg 150deg,
-    hsl(var(--brand-rose) / 0.35) 153deg, transparent 156deg 166deg,
-    hsl(var(--brand-purple) / 0.45) 169deg, transparent 172deg 178deg,
-    hsl(var(--brand-blue) / 0.5) 180deg, transparent 183deg 190deg,
-    hsl(var(--brand-maeve) / 0.35) 193deg, transparent 196deg 206deg,
-    hsl(var(--brand-orange) / 0.3) 209deg, transparent 212deg 360deg
-  );
-  filter: blur(10px);
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
-  mask-image: linear-gradient(to bottom, #000, transparent);
-}

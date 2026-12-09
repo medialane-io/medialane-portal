@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Figures, Heading, Text } from "@/components/site/content";
-import { Chips, DarkBand, Flow, Page, Wide } from "@/components/site/visuals";
+import { Chips, Band, Flow, Page, Wide } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { BERNE_COUNTRIES } from "@/lib/site";
 
@@ -29,9 +29,9 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 export default function GlobalMarketsPage() {
   return (
     <Page>
-      <DarkBand heading="h1" hue="blue" title={title} description={<p>{description}</p>}>
-        <div className="space-y-6 rounded-[1.75rem] border border-white/10 bg-white/[0.03] px-6 py-10 sm:px-10">
-          <p className="text-center text-sm font-medium text-white/60">Funding from other networks</p>
+      <Band heading="h1" hue="blue" title={title} description={<p>{description}</p>}>
+        <div className="space-y-6 rounded-[1.75rem] border border-border bg-background/60 px-6 py-10 sm:px-10">
+          <p className="text-center text-sm font-medium text-muted-foreground">Funding from other networks</p>
           <Flow
             label="Funding from other networks"
             nodes={[
@@ -40,9 +40,9 @@ export default function GlobalMarketsPage() {
               { title: "Starknet", icon: "medialane", note: "Where Medialane runs", link: "STRK" },
             ]}
           />
-          <p className="mx-auto max-w-xl text-center text-[0.9375rem] text-white/70">Layerswap transfers funds from exchanges and from other networks.</p>
+          <p className="mx-auto max-w-xl text-center text-[0.9375rem] text-foreground/70">Layerswap transfers funds from exchanges and from other networks.</p>
         </div>
-      </DarkBand>
+      </Band>
 
       <Wide>
         <Figures

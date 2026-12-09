@@ -4,8 +4,8 @@ import { MedialaneLogoFull } from "@medialane/ui/brand-logo";
 import { PRIVACY_URL, TERMS_URL } from "@/lib/site";
 import { FEATURE_GROUPS, LINK_GROUPS } from "./footer-content";
 
-const SOFT = "text-white/70";
-const LINK_CLASS = "transition-colors hover:text-white";
+const SOFT = "text-muted-foreground";
+const LINK_CLASS = "transition-colors hover:text-foreground";
 
 function FooterLink({ href, label, className = LINK_CLASS }: { href: string; label: string; className?: string }) {
   return href.startsWith("/") ? (
@@ -21,13 +21,14 @@ function FooterLink({ href, label, className = LINK_CLASS }: { href: string; lab
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer relative mt-auto text-white">
+    <footer className="mt-auto border-t border-border">
       <div className="mx-auto w-full max-w-screen-xl px-4 pb-8 pt-16 sm:px-6 lg:pb-10 lg:pt-24">
         <section className="grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-          <h2 className="text-balance font-display text-[1.65rem] font-semibold leading-[1.14] sm:text-[1.875rem] xl:text-[2.5rem]">Medialane</h2>
+          <h2>
+            <MedialaneLogoFull width={231} height={40} />
+          </h2>
           <p className={`text-pretty text-[1.0625rem] leading-relaxed lg:pt-1 ${SOFT}`}>
-            Medialane provides tokenization, IP protection, content licensing and monetization for creative work and data. Every service is available through
-            the API, and the portal&apos;s Launchpad works from catalogs and lists of recipients.
+            Tokenization, IP protection, content licensing and monetization for creative work and data. Every service is available through the API.
           </p>
         </section>
 
@@ -63,7 +64,7 @@ export function SiteFooter() {
 
         <nav
           aria-label="Footer"
-          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-12 sm:grid-cols-3 lg:mt-20 lg:grid-cols-[repeat(5,auto)] lg:justify-between lg:pt-14"
+          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 sm:grid-cols-3 lg:mt-20 lg:grid-cols-[repeat(5,auto)] lg:justify-between lg:pt-14"
         >
           {LINK_GROUPS.map(({ title, links }) => (
             <div key={title} className="space-y-3">
@@ -80,7 +81,6 @@ export function SiteFooter() {
         </nav>
 
         <div className={`mt-14 flex flex-col gap-5 text-sm sm:flex-row sm:items-center sm:justify-between lg:mt-16 ${SOFT}`}>
-          <MedialaneLogoFull width={162} height={28} />
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <p>© {new Date().getFullYear()} Medialane DAO</p>
             <FooterLink href={TERMS_URL} label="Terms" />

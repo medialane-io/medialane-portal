@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Coins, Handshake, PackageOpen } from "lucide-react";
+import { Coins, Handshake, Layers, PackageOpen, Ticket, Users, type LucideIcon } from "lucide-react";
 import { Heading, Text } from "@/components/site/content";
-import { BigFigure, Chips, DotList, Flow, GlowHeader, IconCard, ImageCard, Page, Stage, Wide } from "@/components/site/visuals";
+import { BigFigure, Chips, DotList, Flow, GlowHeader, IconCard, Page, Photo, Stage, Wide, type Hue } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 
 const title = "Monetization";
@@ -36,6 +36,20 @@ const MARKETPLACE = [
   },
 ];
 
+const REVENUE_SERVICES: { icon: LucideIcon; hue: Hue; title: string; description: string }[] = [
+  { icon: Layers, hue: "blue", title: "Limited editions", description: "Releases a work in a set number of copies." },
+  {
+    icon: PackageOpen,
+    hue: "orange",
+    title: "Collection Drop",
+    description: "Sells a new collection at a fixed price or for free, within a sale window, with an optional allowlist.",
+  },
+  { icon: Users, hue: "purple", title: "IP Club", description: "Membership tiers, with cards that members own and can resell." },
+  { icon: Ticket, hue: "maeve", title: "IP Tickets", description: "Event tickets with their own supply and validity dates, which holders can resell." },
+  { icon: Handshake, hue: "rose", title: "IP Sponsorship", description: "Paid sponsorship licenses on existing works." },
+  { icon: Coins, hue: "blue", title: "Coin", description: "A fixed-supply coin launched with its liquidity locked permanently on Ekubo." },
+];
+
 export default function MonetizationPage() {
   return (
     <Page>
@@ -47,7 +61,7 @@ export default function MonetizationPage() {
         <Stage hue="orange" className="px-6 py-12 sm:px-12 lg:py-16">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="font-display text-[1.9rem] font-semibold leading-[1.1] sm:text-[2.4rem]">Settlement</h2>
-            <p className="mt-5 text-pretty text-[1.0625rem] leading-relaxed text-white/75">
+            <p className="mt-5 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">
               The asset and the payment change hands in the same transaction, from buyer to seller. If either transfer fails, the whole sale is reversed. Assets
               and funds move directly between the two parties.
             </p>
@@ -61,10 +75,13 @@ export default function MonetizationPage() {
             ]}
           />
         </Stage>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
-          <Heading title="Marketplace" />
-          <DotList items={MARKETPLACE} />
-        </div>
+        <section className="grid items-center gap-10 pt-6 lg:grid-cols-2 lg:gap-20">
+          <Photo image="/img/editions.webp" />
+          <div className="space-y-9">
+            <Heading title="Marketplace" />
+            <DotList items={MARKETPLACE} />
+          </div>
+        </section>
       </Wide>
 
       <Wide>
@@ -72,33 +89,24 @@ export default function MonetizationPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Revenue services">
-          These run on medialane.io and through the API. With them a community can fund a work and hold part of it, which Medialane calls creator capital markets.
-        </Heading>
-        <div className="grid gap-5 md:grid-cols-3">
-          <ImageCard image="/img/editions.webp" title="Limited editions" description="Releases a work in a set number of copies." />
-          <ImageCard image="/img/clubs.webp" title="IP Club" description="Membership tiers, with cards that members own and can resell." />
-          <ImageCard image="/img/tickets.webp" title="IP Tickets" description="Event tickets with their own supply and validity dates, which holders can resell." />
-        </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          <IconCard
-            icon={PackageOpen}
-            hue="orange"
-            title="Collection Drop"
-            description="Sells a new collection at a fixed price or for free, within a sale window, with an optional allowlist."
-          />
-          <IconCard icon={Handshake} hue="rose" title="IP Sponsorship" description="Paid sponsorship licenses on existing works." />
-          <IconCard icon={Coins} hue="maeve" title="Coin" description="A fixed-supply coin launched with its liquidity locked permanently on Ekubo." />
+        <Heading title="Revenue services">Each service is available on medialane.io and through the API.</Heading>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {REVENUE_SERVICES.map((service) => (
+            <IconCard key={service.title} {...service} />
+          ))}
         </div>
       </Wide>
 
       <Wide>
-        <div className="grid gap-6 border-t border-foreground/10 pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
-          <Heading title="Holder-only content" />
-          <Text>
-            <p>A collection can include a file, a video or a link that only holders of its assets can open.</p>
-          </Text>
-        </div>
+        <section className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+          <div className="space-y-6">
+            <Heading title="Exclusive content for owners" />
+            <Text>
+              <p>A digital asset created on the platform can also offer exclusive content, such as a file, a video or a link, visible only to its owners.</p>
+            </Text>
+          </div>
+          <Photo image="/img/clubs.webp" />
+        </section>
       </Wide>
     </Page>
   );

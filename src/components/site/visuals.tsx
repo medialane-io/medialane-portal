@@ -36,8 +36,8 @@ export function RaysHero({ title, description, compact = false, children }: { ti
   return (
     <header className="rays">
       <div className={`${WIDE} relative flex ${compact ? "min-h-[30rem] lg:min-h-[36rem]" : "min-h-[min(88svh,52rem)]"} flex-col items-center justify-center pb-20 pt-32 text-center lg:pt-40`}>
-        <h1 className={`${TITLE} max-w-4xl text-balance text-white`}>{title}</h1>
-        <p className={`${LEAD} mt-7 max-w-3xl text-white/80`}>{description}</p>
+        <h1 className={`${TITLE} max-w-4xl text-balance text-foreground`}>{title}</h1>
+        <p className={`${LEAD} mt-7 max-w-3xl text-foreground/70`}>{description}</p>
         {children ? <div className="mt-12 w-full">{children}</div> : null}
       </div>
     </header>
@@ -87,8 +87,8 @@ export function SimpleHeader({ title, description }: { title: string; descriptio
   );
 }
 
-/** A dark band across the page. With `aside`, the text sits left and the aside right. */
-export function DarkBand({
+/** A tinted band across the page. With `aside`, the text sits left and the aside right. */
+export function Band({
   title,
   description,
   hue = "blue",
@@ -106,12 +106,12 @@ export function DarkBand({
   const Heading = heading;
   const size = heading === "h1" ? TITLE : "font-display text-[1.9rem] font-semibold leading-[1.1] sm:text-[2.4rem] lg:text-5xl";
   return (
-    <section className="dark-band" style={hueVar(hue)}>
+    <section className="band" style={hueVar(hue)}>
       <div className={`${WIDE} ${heading === "h1" ? "pb-20 pt-36 lg:pb-28 lg:pt-48" : "py-20 lg:py-28"}`}>
         <div className={aside ? "grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20" : ""}>
           <div className="max-w-2xl">
-            <Heading className={`${size} text-balance text-white`}>{title}</Heading>
-            {description ? <div className="mt-6 space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-white/75 sm:text-lg [&_a]:text-white [&_a]:underline [&_a]:decoration-white/30 [&_a]:underline-offset-4">{description}</div> : null}
+            <Heading className={`${size} text-balance text-foreground`}>{title}</Heading>
+            {description ? <div className="mt-6 space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70 sm:text-lg [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/30 [&_a]:underline-offset-4">{description}</div> : null}
           </div>
           {aside ? <div className="flex justify-center lg:justify-end">{aside}</div> : null}
         </div>
@@ -121,15 +121,15 @@ export function DarkBand({
   );
 }
 
-/** A photo behind the title, darkened so the text stays readable. */
+/** A photo behind the title, faded into the page background so the text stays readable. */
 export function PhotoHero({ image, title, description, children }: { image: string; title: string; description: string; children?: ReactNode }) {
   return (
-    <header className="relative isolate overflow-hidden bg-[hsl(var(--brand-navy))] text-white">
-      <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-60" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[hsl(var(--brand-navy))] via-[hsl(var(--brand-navy)/0.55)] to-[hsl(var(--brand-navy)/0.2)]" />
+    <header className="relative isolate overflow-hidden bg-background text-foreground">
+      <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-70" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/70 to-background/10" />
       <div className={`${WIDE} flex min-h-[34rem] flex-col justify-end pb-16 pt-40 lg:min-h-[40rem] lg:pb-20`}>
         <h1 className={`${TITLE} max-w-3xl text-balance`}>{title}</h1>
-        <p className={`${LEAD} mt-6 max-w-2xl text-white/80`}>{description}</p>
+        <p className={`${LEAD} mt-6 max-w-2xl text-foreground/75`}>{description}</p>
         {children ? <div className="mt-10">{children}</div> : null}
       </div>
     </header>
@@ -176,6 +176,15 @@ export function IconCard({ icon, hue = "blue", title, description, href }: { ico
         <h3 className="font-display text-xl font-semibold text-foreground">{href ? <TextLink href={href}>{title}</TextLink> : title}</h3>
         <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{description}</p>
       </div>
+    </div>
+  );
+}
+
+/** A rounded photo for a section that sits beside text. */
+export function Photo({ image, className = "aspect-[4/3]" }: { image: string; className?: string }) {
+  return (
+    <div className={`relative overflow-hidden rounded-[1.75rem] ${className}`}>
+      <Image src={image} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
     </div>
   );
 }
@@ -242,25 +251,22 @@ export function RecordCard({ record, caption }: { record: AssetRecord; caption?:
   return (
     <figure aria-label={record.name} className="record-card w-full max-w-[34rem] text-left">
       <div className="flex items-center gap-4">
-        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-white/10">
+        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-muted">
           {record.image ? <Image src={record.image} alt="" fill sizes="64px" className="object-cover" /> : null}
         </div>
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-xl font-semibold">{record.name}</p>
-          <p className="text-sm text-white/60">Medialane record</p>
-        </div>
+        <p className="min-w-0 flex-1 truncate font-display text-xl font-semibold">{record.name}</p>
         <span className="record-badge">Verified</span>
       </div>
       <dl className="mt-5">
         {rows.map((row) => (
-          <div key={row.label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-t border-white/10 py-3 text-[0.9375rem]">
-            <dt className="text-white/60">{row.label}</dt>
+          <div key={row.label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-t border-border py-3 text-[0.9375rem]">
+            <dt className="text-muted-foreground">{row.label}</dt>
             <dd className="break-words font-medium">{row.value}</dd>
           </div>
         ))}
       </dl>
-      <div className="border-t border-white/10 pt-4">
-        <p className="mb-3 text-sm text-white/60">AI policy</p>
+      <div className="border-t border-border pt-4">
+        <p className="mb-3 text-sm text-muted-foreground">AI policy</p>
         <ul className="flex flex-wrap gap-2">
           {POLICIES.map((name) => {
             const on = policy === name.toLowerCase();
@@ -272,7 +278,7 @@ export function RecordCard({ record, caption }: { record: AssetRecord; caption?:
           })}
         </ul>
       </div>
-      <figcaption className="mt-5 text-sm text-white/60">{caption ?? <TextLink href={record.href}>View this asset on medialane.io</TextLink>}</figcaption>
+      <figcaption className="mt-5 text-sm text-muted-foreground">{caption ?? <TextLink href={record.href}>View this asset on medialane.io</TextLink>}</figcaption>
     </figure>
   );
 }
@@ -335,7 +341,7 @@ export function Flow({ label, nodes }: { label: string; nodes: readonly FlowNode
   );
 }
 
-/** A dark rounded panel for diagrams and cards inside light sections. */
+/** A rounded panel with a soft glow, for diagrams and the record card. */
 export function Stage({ hue = "blue", children, className = "" }: { hue?: Hue; children: ReactNode; className?: string }) {
   return (
     <div style={hueVar(hue)} className={`stage ${className}`}>
@@ -346,5 +352,5 @@ export function Stage({ hue = "blue", children, className = "" }: { hue?: Hue; c
 
 /** The page body: full-width bands and headers sit directly in it, other sections inside `Wide`. */
 export function Page({ children }: { children: ReactNode }) {
-  return <div className="space-y-24 pb-24 lg:space-y-32 lg:pb-32 [&>.dark-band:last-child]:-mb-24 lg:[&>.dark-band:last-child]:-mb-32">{children}</div>;
+  return <div className="space-y-24 pb-24 lg:space-y-32 lg:pb-32 [&>.band:last-child]:-mb-24 [&>.band:last-child]:border-b-0 lg:[&>.band:last-child]:-mb-32">{children}</div>;
 }

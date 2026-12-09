@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Heading } from "@/components/site/content";
 import { LookupForm } from "@/components/site/lookup-form";
-import { DarkBand, DotList, Page, RecordCard, Wide, type Hue } from "@/components/site/visuals";
+import { Band, DotList, Page, RecordCard, Wide, type Hue } from "@/components/site/visuals";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { assetRecord } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
@@ -26,8 +26,8 @@ const BERNE: { title: string; description: string; hue: Hue }[] = [
 
 const RECORD = [
   {
-    title: "A record outside Medialane's servers",
-    description: "The record is stored on Starknet and on IPFS. It stays valid and readable if Medialane stops operating.",
+    title: "A record on a public network",
+    description: "The record is stored on Starknet and on IPFS. It stays valid and readable if the platform stops operating.",
     hue: "blue" as const,
   },
   {
@@ -40,12 +40,12 @@ const RECORD = [
     title: "Evidence and the law",
     description: (
       <>
-        The record is evidence of who declared the work and when. Disputes are settled under the law of each country, as they are for copyright today. Medialane
+        The record is evidence of who declared the work and when. Disputes are settled under the law of each country, as they are for copyright today. The platform
         follows the Berne Convention and the WIPO Copyright Treaty, and runs a DMCA procedure for its own interface at{" "}
         <a href="mailto:dmca@medialane.io" className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4">
           dmca@medialane.io
         </a>
-        . Formal copyright registration and legal advice are outside Medialane&apos;s services.
+        . Formal copyright registration and legal advice are outside its services.
       </>
     ),
     hue: "rose" as const,
@@ -53,7 +53,7 @@ const RECORD = [
   {
     title: "Mediolano",
     description:
-      "Registration runs on Mediolano, an independent registration protocol aligned with the Berne Convention that charges no fee. Mediolano is separate from Medialane's commercial services.",
+      "Registration runs on Mediolano, an independent registration protocol aligned with the Berne Convention that charges no fee. Mediolano is separate from the platform's commercial services.",
     hue: "orange" as const,
   },
 ];
@@ -63,14 +63,14 @@ export default async function IpProtectionPage() {
 
   return (
     <Page>
-      <DarkBand
+      <Band
         heading="h1"
         hue="rose"
         title={title}
         description={
           <>
             <p>{description}</p>
-            <p>A Medialane record adds evidence of authorship to copyright: who created the work and when, timestamped when the asset is created.</p>
+            <p>The record adds evidence of authorship to copyright: who created the work and when, timestamped when the asset is created.</p>
           </>
         }
         aside={typeof record === "string" ? undefined : <RecordCard record={record} />}

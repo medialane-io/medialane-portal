@@ -62,14 +62,13 @@ describe("the record of an asset", () => {
     ...over,
   });
 
-  test("has its name, image, origin and terms", async () => {
+  test("has its name, image and terms", async () => {
     get.mockImplementationOnce(async () => token());
     const record = await assetRecord("0x1", "5");
     expect(record).toMatchObject({
       name: "NY #5",
       description: "New York, New York",
       terms: [
-        { label: "Created with", value: "Medialane" },
         { label: "Creator", value: "0x4a96...df37" },
         { label: "License", value: "CC BY-SA" },
         { label: "Commercial use", value: "Yes" },

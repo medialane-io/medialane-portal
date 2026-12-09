@@ -20,7 +20,7 @@ import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { DOCS_URL } from "@/lib/site";
 
 const title = "Open infrastructure";
-const description = "Medialane runs on Starknet with fixed, fee-free contracts and open-source code, governed by the Medialane DAO.";
+const description = "Medialane runs on Starknet with fixed, fee-free contracts and open-source code, governed by a DAO.";
 
 export const metadata: Metadata = {
   title,
@@ -42,9 +42,9 @@ const GROUPS: { title: string; hue: Hue; items: Item[] }[] = [
         description:
           "Each transaction on Starknet is proven with a STARK proof and verified on Ethereum. These proofs work without a trusted setup and rely on hash functions considered resistant to quantum computers.",
       },
-      { icon: DoorOpen, title: "Open access", description: "Anyone can create, list, buy or build on Medialane without asking permission." },
+      { icon: DoorOpen, title: "Open access", description: "Anyone can create, list, buy or build on the platform without asking permission." },
       { icon: Lock, title: "Fixed contracts", description: "The marketplace and factory contracts are fixed at deployment, with no administrator, so their rules stay as written." },
-      { icon: Percent, title: "Fee-free contracts", description: "Medialane's contracts charge no fees, and registration runs on Mediolano, which is also free." },
+      { icon: Percent, title: "Fee-free contracts", description: "The contracts charge no fees, and registration runs on Mediolano, which is also free." },
       { icon: ArrowLeftRight, title: "Direct transfers", description: "Assets and payments move directly between users." },
     ],
   },
@@ -52,11 +52,11 @@ const GROUPS: { title: string; hue: Hue; items: Item[] }[] = [
     title: "Records and code",
     hue: "purple",
     items: [
-      { icon: Database, title: "The chain as the record", description: "Medialane's database is built from the public chain and can be rebuilt from it at any time." },
+      { icon: Database, title: "The chain as the record", description: "The database is built from the public chain and can be rebuilt from it at any time." },
       {
         icon: EyeOff,
         title: "Public records, minimal data",
-        description: "Authorship, ownership and trade history are public because they prove ownership, and Medialane keeps as little personal data as it can.",
+        description: "Authorship, ownership and trade history are public because they prove ownership, and the platform keeps as little personal data as it can.",
       },
       { icon: Bot, title: "AI agents", description: "Agents use the same API, prices and contracts as people." },
       {
