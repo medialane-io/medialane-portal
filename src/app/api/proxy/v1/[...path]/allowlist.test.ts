@@ -41,6 +41,13 @@ test("a ticketing run executes through the run routes", () => {
   expect(isPathAllowed("GET", `${run}/metadata`)).toBe(false);
 });
 
+test("certificate and data runs reach every step they use", () => {
+  for (const step of ["certificate-metadata", "recipients", "recipients/resolve", "guests", "guests/resolve"]) {
+    expect(isPathAllowed("POST", `portal/runs/run1/${step}`), step).toBe(true);
+  }
+  expect(isPathAllowed("POST", "portal/runs/run1/recipients/anything")).toBe(false);
+});
+
 test("the old ticketing prefix is gone", () => {
   for (const path of ["wallets/resolve", "tier/build", "batches/0/confirm", "files/upload-url"]) {
     expect(isPathAllowed("POST", `portal/runs/run1/ticketing/${path}`)).toBe(false);
