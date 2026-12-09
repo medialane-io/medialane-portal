@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ContentPage, PageIntro, Stacked, Text, TextLink } from "@/components/site/content";
+import { Stacked, Text, TextLink } from "@/components/site/content";
+import { Page, SimpleHeader, Wide } from "@/components/site/visuals";
 import { AssetRecordView, LookupForm } from "@/components/site/lookup-form";
 import { parseAssetLink } from "@/lib/asset-link";
 import { assetRecord, type AssetRecord } from "@/lib/live-data";
@@ -41,12 +42,19 @@ export default async function LookupPage(props: Props) {
   const result = link ? await lookUp(link) : null;
 
   return (
-    <ContentPage>
-      <div className="space-y-10">
-        <PageIntro title={title} description={description} />
-        <LookupForm link={link} problem={typeof result === "string" ? result : null} />
-      </div>
-      {result !== null && typeof result !== "string" ? <AssetRecordView record={result} /> : null}
+    <Page>
+      <SimpleHeader title={title} description={description} />
+      <Wide narrow>
+        <div className="panel p-6 sm:p-10">
+          <LookupForm link={link} problem={typeof result === "string" ? result : null} />
+        </div>
+      </Wide>
+      {result !== null && typeof result !== "string" ? (
+        <Wide>
+          <AssetRecordView record={result} />
+        </Wide>
+      ) : null}
+      <Wide>
       <Stacked title="Reading the record">
         <Text>
           <p>
@@ -58,6 +66,7 @@ export default async function LookupPage(props: Props) {
           </p>
         </Text>
       </Stacked>
-    </ContentPage>
+      </Wide>
+    </Page>
   );
 }

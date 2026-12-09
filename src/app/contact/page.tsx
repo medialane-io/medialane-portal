@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
-import { ContentPage, PageIntro, Stacked } from "@/components/site/content";
+import { Stacked } from "@/components/site/content";
+import { Page, SimpleHeader, Wide } from "@/components/site/visuals";
 import { ProjectBrief } from "@/components/site/project-brief";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -16,11 +17,15 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <ContentPage>
-      <PageIntro title={title} description={description} />
-      <Stacked title="Project brief" description="Fill in what you know. The message opens in your mail app, ready to review and send.">
-        <ProjectBrief />
-      </Stacked>
-    </ContentPage>
+    <Page>
+      <SimpleHeader title={title} description={description} />
+      <Wide narrow>
+        <div className="panel p-6 sm:p-10 lg:p-14">
+          <Stacked title="Project brief" description="Fill in what you know. The message opens in your mail app, ready to review and send.">
+            <ProjectBrief />
+          </Stacked>
+        </div>
+      </Wide>
+    </Page>
   );
 }

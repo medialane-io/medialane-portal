@@ -4,7 +4,8 @@ import { tierRows } from "@/lib/mdln-tiers";
 import { livePricing } from "@/lib/live-data";
 import { creditsLabel, groupPricing, type PriceRow } from "@/lib/pricing-groups";
 import { CostCalculator } from "@/components/site/cost-calculator";
-import { ContentPage, Facts, PageIntro, Split, Stacked } from "@/components/site/content";
+import { Facts, Split, Stacked } from "@/components/site/content";
+import { Page, SimpleHeader, Wide } from "@/components/site/visuals";
 
 const title = "Pricing";
 const description =
@@ -25,14 +26,17 @@ export default async function PricingPage() {
   const { runs, api } = groupPricing(pricing?.pricing.rules);
 
   return (
-    <ContentPage>
-      <PageIntro title={title} description={description} />
+    <Page>
+      <SimpleHeader title={title} description={description} />
+      <Wide className="space-y-24 lg:space-y-32">
 
       {pricing && runs.length > 0 ? (
         <>
-          <Stacked title="Cost estimate" description="Choose a Launchpad service and its size to see what it costs.">
-            <CostCalculator rules={pricing.pricing.rules} />
-          </Stacked>
+          <div className="panel p-6 sm:p-10 lg:p-14">
+            <Stacked title="Cost estimate" description="Choose a Launchpad service and its size to see what it costs.">
+              <CostCalculator rules={pricing.pricing.rules} />
+            </Stacked>
+          </div>
           <Split title="Launchpad" description="The price of each action in a Launchpad service, with network costs included.">
             <Facts rows={priceRows(runs)} />
           </Split>
@@ -54,7 +58,7 @@ export default async function PricingPage() {
           <Facts rows={mdln.map((tier) => ({ label: tier.range, value: tier.rate }))} />
         </Split>
       ) : null}
-
-    </ContentPage>
+      </Wide>
+    </Page>
   );
 }

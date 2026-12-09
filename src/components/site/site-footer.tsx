@@ -4,8 +4,8 @@ import { MedialaneLogoFull } from "@medialane/ui/brand-logo";
 import { PRIVACY_URL, TERMS_URL } from "@/lib/site";
 import { FEATURE_GROUPS, LINK_GROUPS } from "./footer-content";
 
-const SOFT = "text-foreground/70";
-const LINK_CLASS = "transition-colors hover:text-primary";
+const SOFT = "text-white/70";
+const LINK_CLASS = "transition-colors hover:text-white";
 
 function FooterLink({ href, label, className = LINK_CLASS }: { href: string; label: string; className?: string }) {
   return href.startsWith("/") ? (
@@ -21,7 +21,7 @@ function FooterLink({ href, label, className = LINK_CLASS }: { href: string; lab
 
 export function SiteFooter() {
   return (
-    <footer className="relative mt-auto bg-secondary/55 text-foreground dark:bg-card/70">
+    <footer className="site-footer relative mt-auto text-white">
       <div className="mx-auto w-full max-w-screen-xl px-4 pb-8 pt-16 sm:px-6 lg:pb-10 lg:pt-24">
         <section className="grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <h2 className="text-balance font-display text-[1.65rem] font-semibold leading-[1.14] sm:text-[1.875rem] xl:text-[2.5rem]">Medialane</h2>
@@ -48,7 +48,7 @@ export function SiteFooter() {
                     <Icon
                       aria-hidden
                       strokeWidth={1.6}
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[color-mix(in_srgb,hsl(var(--hue))_78%,hsl(var(--foreground)))]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[hsl(var(--hue))]"
                     />
                     <div className="space-y-0.5">
                       <h4 className="text-[0.9375rem] font-medium">{name}</h4>
@@ -63,7 +63,7 @@ export function SiteFooter() {
 
         <nav
           aria-label="Footer"
-          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-foreground/10 pt-12 sm:grid-cols-3 lg:mt-20 lg:grid-cols-[repeat(5,auto)] lg:justify-between lg:pt-14"
+          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-12 sm:grid-cols-3 lg:mt-20 lg:grid-cols-[repeat(5,auto)] lg:justify-between lg:pt-14"
         >
           {LINK_GROUPS.map(({ title, links }) => (
             <div key={title} className="space-y-3">
