@@ -42,5 +42,5 @@ const sameFile = (a: File, b: File) =>
 export function collectionImageProblem(image: File | null, others: File[]): string | null {
   if (!image) return null;
   const clash = others.some((other) => other.name === image.name && !sameFile(other, image));
-  return clash ? `Another file in this run is also named ${image.name}. Rename the collection image and choose it again.` : null;
+  return clash ? `Another file in this service is also named ${image.name}. Rename the collection image and choose it again.` : null;
 }

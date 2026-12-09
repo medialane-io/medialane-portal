@@ -16,7 +16,7 @@ export class StillConfirmingError extends Error {
 
 export class RunAbortedError extends Error {
   constructor() {
-    super("This run was paused. Continue to pick up where it left off.");
+    super("This service was paused. Continue to pick up where it left off.");
   }
 }
 
@@ -77,7 +77,7 @@ export async function runEngine<R extends LaunchpadRun & { status: RunStatus; ne
     const handler = steps[next.kind as keyof typeof steps] as (n: N, id: string) => Promise<void>;
     await handler(next, runId);
   }
-  throw new Error("This run did not settle. Refresh to continue from where it stopped.");
+  throw new Error("This service did not settle. Refresh to continue from where it stopped.");
 }
 
 export interface WalletsStepOptions<T> {

@@ -77,7 +77,7 @@ export function CheckoutPanel({
     <section className="space-y-5 rounded-2xl bg-muted/40 p-6">
       <div>
         <h2 className="text-lg font-semibold">Checkout for {size}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">You pay once for the run. Credits it does not use come back to your balance.</p>
+        <p className="mt-1 text-sm text-muted-foreground">You pay once for the service. Credits it does not use come back to your balance.</p>
       </div>
 
       <dl className="space-y-2 text-sm">

@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { MedialaneApiError, assetHref, collectionHref, type Chain } from "@medialane/sdk";
+import { MedialaneApiError, assetHref } from "@medialane/sdk";
 import { ipfsToHttp } from "@medialane/ui/utils/ipfs";
 import { IPFS_GATEWAY, MEDIALANE_BACKEND_URL } from "@/lib/constants";
 import { getMedialaneClient } from "@/lib/medialane-client";
@@ -9,7 +9,6 @@ import { CONSUMER_APP_URL } from "@/lib/site";
 
 const REVALIDATE_SECONDS = 300;
 const TIMEOUT_MS = 5_000;
-const FEATURED_LIMIT = 50;
 const IMAGE_WIDTH = 800;
 
 export interface PricingResponse {
@@ -21,13 +20,6 @@ export interface PricingResponse {
 export interface LiveFigures {
   collections: number;
   assets: number;
-}
-
-export interface LiveCollection {
-  name: string;
-  image: string;
-  items: number;
-  href: string;
 }
 
 export interface AssetRecord {
@@ -75,28 +67,6 @@ export const liveFigures = live(
   },
   null,
 );
-
-const featuredCollections = live(
-  "collections",
-  async (): Promise<LiveCollection[]> => {
-    const { data } = await getMedialaneClient().api.collections.list({ isFeatured: true, page: 1, limit: FEATURED_LIMIT });
-    return data.flatMap((collection) => {
-      const image = cachedImage(collection.image);
-      if (!image || !collection.name) return [];
-      return [
-        {
-          name: collection.name,
-          image,
-          items: collection.totalSupply ?? 0,
-          href: `${CONSUMER_APP_URL}${collectionHref(collection.chain as Chain, collection.contractAddress)}`,
-        },
-      ];
-    });
-  },
-  [],
-);
-
-export const liveCollections = async (limit: number): Promise<LiveCollection[]> => (await featuredCollections()).slice(0, limit);
 
 const shortAddress = (value: string) => (/^0x[0-9a-f]{12,}$/i.test(value) ? `${value.slice(0, 6)}...${value.slice(-4)}` : value);
 

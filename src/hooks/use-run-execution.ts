@@ -60,13 +60,13 @@ export function useRunExecution<E>({ client, signer, address, describe, onRun, o
   const save = useCallback(
     async (action: () => Promise<LaunchpadRun>) => {
       setPhase("running");
-      setDetail("Saving your run");
+      setDetail("Saving your service");
       setError(null);
       try {
         onRun(await action());
         setPhase("idle");
       } catch (e) {
-        fail(e instanceof Error ? e.message : "Could not save this run.");
+        fail(e instanceof Error ? e.message : "Could not save this service.");
       } finally {
         setDetail(null);
       }
@@ -99,7 +99,7 @@ export function useRunExecution<E>({ client, signer, address, describe, onRun, o
           return;
         }
         if (e instanceof StillConfirmingError) fail(e.message, "waiting");
-        else fail(e instanceof Error ? e.message : "The run stopped. Continue to pick up where it left off.");
+        else fail(e instanceof Error ? e.message : "The service stopped. Continue to pick up where it left off.");
         const latest = await client.get(target.id).catch(() => target);
         if (!signal.aborted) onRun(latest);
       } finally {

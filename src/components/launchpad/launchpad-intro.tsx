@@ -1,7 +1,7 @@
 "use client";
 
 import { CostCalculator } from "@/components/site/cost-calculator";
-import { ContentPage, PageIntro, Split, Stacked, Steps } from "@/components/site/content";
+import { ContentPage, MoreLink, PageIntro, Split, Stacked, Steps } from "@/components/site/content";
 import { MissingKeyNotice, useMissingKey } from "@/components/wallet/missing-key-notice";
 import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
 import type { PricingRule } from "@/lib/pricing-groups";
@@ -21,17 +21,11 @@ export function LaunchpadIntro({ about: key, rules, returnTo }: { about: keyof t
 
   return (
     <ContentPage>
-      <div>
-        <PageIntro
-          title={about.service.label}
-          description={about.description}
-          image={about.image}
-          primary={missingKey ? undefined : { label: "Sign in to start", href: `/connect?redirect_url=${encodeURIComponent(back)}` }}
-          secondary={{ label: "All Launchpad services", href: "/launchpad" }}
-        />
-        {missingKey ? <MissingKeyNotice returnTo={back} /> : null}
+      <div className="space-y-8">
+        <PageIntro title={about.service.label} description={about.description} />
+        {missingKey ? <MissingKeyNotice returnTo={back} /> : <MoreLink label="Sign in to use this service" href={`/connect?redirect_url=${encodeURIComponent(back)}`} />}
       </div>
-      <Stacked title="How it works">
+      <Stacked title="Steps">
         <Steps steps={about.steps} />
       </Stacked>
       {about.estimate === "data-tokenization" ? (
@@ -48,7 +42,7 @@ export function LaunchpadIntro({ about: key, rules, returnTo }: { about: keyof t
         </Split>
       ) : null}
       {rules.length > 0 ? (
-        <Stacked title="Estimate the cost">
+        <Stacked title="Cost estimate">
           <CostCalculator rules={rules} service={about.estimate} />
         </Stacked>
       ) : null}

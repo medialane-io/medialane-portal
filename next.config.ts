@@ -47,6 +47,19 @@ const nextConfig: NextConfig = {
     return [
       { source: "/terms",          destination: "https://docs.medialane.io/guidelines/terms",          permanent: true },
       { source: "/privacy",        destination: "https://docs.medialane.io/guidelines/privacy",        permanent: true },
+      { source: "/platform", destination: "/", permanent: true },
+      { source: "/business", destination: "/", permanent: true },
+      { source: "/questions", destination: "/", permanent: true },
+      { source: "/partners", destination: "/developers", permanent: true },
+      { source: "/services/ip", destination: "/ip-protection", permanent: true },
+      { source: "/services/ai-data", destination: "/ai-data", permanent: true },
+      { source: "/services/data-tokenization", destination: "/services#data-tokenization-erc721", permanent: true },
+      { source: "/services/tickets", destination: "/services#ip-ticketing", permanent: true },
+      { source: "/services/certificates", destination: "/services#certificate-emission", permanent: true },
+      { source: "/services/tokenize", destination: "/services", permanent: true },
+      { source: "/services/nfteditions", destination: "/services#mip-erc1155", permanent: true },
+      { source: "/services/club", destination: "/services#ip-club", permanent: true },
+      { source: "/services/sponsorship", destination: "/services#ip-sponsorship", permanent: true },
     ];
   },
   async headers() {

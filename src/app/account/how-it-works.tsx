@@ -19,7 +19,7 @@ export function HowItWorks() {
   return (
     <section aria-labelledby="how-it-works" className="space-y-4 rounded-2xl border border-border/60 bg-card p-6">
       <h2 id="how-it-works" className="text-base font-bold">
-        How keys and credits work
+        API key and credits
       </h2>
       <ol className="space-y-3">
         {STEPS.map((step, index) => (

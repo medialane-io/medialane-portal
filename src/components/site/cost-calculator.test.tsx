@@ -35,7 +35,7 @@ describe("the cost calculator", () => {
     for (const value of ["", "501"]) {
       fireEvent.change(count(), { target: { value } });
       expect(total()).toBeUndefined();
-      expect(screen.getByText("A run can have 1 to 500. Larger lists can be split into several runs.")).toBeTruthy();
+      expect(screen.getByText("A service can have 1 to 500. Larger lists can be split across several.")).toBeTruthy();
     }
   });
 
@@ -54,7 +54,7 @@ describe("the cost calculator", () => {
     expect(total()).toBe("249 credits ($2.49)");
     fireEvent.change(screen.getByLabelText("Recipients (optional)"), { target: { value: "60" } });
     expect(total()).toBeUndefined();
-    expect(screen.getByText("A run can create up to 500 assets. This one would create 600.")).toBeTruthy();
+    expect(screen.getByText("A service can create up to 500 assets. This one would create 600.")).toBeTruthy();
   });
 
   test("offers every service when none is given", () => {

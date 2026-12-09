@@ -9,5 +9,5 @@ export function runSize(spec: unknown): number {
 
 export function runSizeProblem(items: number, recipients: number): string | null {
   const assets = assetsFor(items, recipients);
-  return assets > MAX_RUN_SIZE ? `A run can create up to ${MAX_RUN_SIZE} assets. This one would create ${assets.toLocaleString("en-US")}.` : null;
+  return assets > MAX_RUN_SIZE ? `A service can create up to ${MAX_RUN_SIZE} assets. This one would create ${assets.toLocaleString("en-US")}.` : null;
 }

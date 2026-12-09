@@ -53,7 +53,7 @@ export function useLaunchpadRun<E>({ service, describe, files, execute }: Option
     client
       .get(runParam)
       .then((loaded) => current && setRun(loaded))
-      .catch((e) => current && fail(messageOf(e, "Could not open this run."), "idle"));
+      .catch((e) => current && fail(messageOf(e, "Could not open this service."), "idle"));
     return () => {
       current = false;
     };
@@ -90,7 +90,7 @@ export function useLaunchpadRun<E>({ service, describe, files, execute }: Option
       setRun(await client.cancel(run.id));
       void refresh();
     } catch (e) {
-      fail(messageOf(e, "Could not cancel this run."), "idle");
+      fail(messageOf(e, "Could not cancel this service."), "idle");
     }
   }
 
