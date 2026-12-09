@@ -84,7 +84,6 @@ export default async function LookupPage(props: Props) {
       <ReadMore
         links={[
           { label: "What an asset records", href: "/platform" },
-          { label: "Examples", href: "/examples" },
           { label: "Read records through the API", href: "/developers" },
         ]}
       />

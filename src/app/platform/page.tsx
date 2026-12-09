@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { CollectionGallery } from "@/components/site/collection-gallery";
-import { ContentPage, Facts, Feature, MoreLink, PageIntro, Points, Questions, ReadMore, Rows, Split, Stacked, Steps, VideoFrame } from "@/components/site/content";
-import { liveCollections } from "@/lib/live-data";
+import { ContentPage, Facts, Feature, PageIntro, Points, Questions, ReadMore, Rows, Split, Stacked, Steps, VideoFrame } from "@/components/site/content";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { questions } from "@/lib/questions";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
@@ -109,9 +107,7 @@ const GUIDES = [
   { label: "Sponsorship", href: `${DOCS_URL}/learn/ip-sponsorship` },
 ];
 
-export default async function PlatformPage() {
-  const collections = await liveCollections(4);
-
+export default function PlatformPage() {
   return (
     <ContentPage>
       <PageIntro
@@ -150,12 +146,6 @@ export default async function PlatformPage() {
         />
       </Stacked>
 
-      {collections.length > 0 ? (
-        <Stacked title="Collections on Medialane">
-          <CollectionGallery collections={collections} columns={4} />
-          <MoreLink label="See more examples" href="/examples" />
-        </Stacked>
-      ) : null}
 
       <Split
         title="Creator capital markets"

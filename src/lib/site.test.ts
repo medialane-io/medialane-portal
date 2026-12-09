@@ -35,7 +35,7 @@ const PUBLIC_SOURCES = [
   ...filesIn(join(SRC, "components", "home")),
   ...filesIn(join(SRC, "components", "site")),
   ...filesIn(join(SRC, "components", "services")),
-  ...["platform", "business", "partners", "examples", "lookup", "questions", "services", "launchpad", "pricing", "developers", "agents", "infrastructure", "contact"].flatMap((dir) => filesIn(join(APP, dir))),
+  ...["platform", "business", "partners", "lookup", "questions", "services", "launchpad", "pricing", "developers", "agents", "infrastructure", "contact"].flatMap((dir) => filesIn(join(APP, dir))),
   join(APP, "page.tsx"),
   join(APP, "providers.tsx"),
   join(SRC, "lib", "nav-commands.ts"),

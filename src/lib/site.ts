@@ -10,7 +10,6 @@ export const PUBLIC_ROUTES = [
   "/platform",
   "/business",
   "/partners",
-  "/examples",
   "/lookup",
   "/questions",
   "/services",

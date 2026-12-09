@@ -1,6 +1,6 @@
 import { CodeSample } from "@/components/site/code-sample";
 import { CollectionGallery } from "@/components/site/collection-gallery";
-import { ContentPage, Facts, Feature, Figures, MoreLink, PageIntro, PhotoLinks, Questions, Split, Stacked, TextLink } from "@/components/site/content";
+import { ContentPage, Facts, Feature, Figures, PageIntro, PhotoLinks, Questions, Split, Stacked, TextLink } from "@/components/site/content";
 import { LIST_COLLECTIONS } from "@/lib/code-samples";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { liveCollections, liveFigures } from "@/lib/live-data";
@@ -67,7 +67,6 @@ export async function HomePage() {
             />
           ) : null}
           <CollectionGallery collections={collections} />
-          <MoreLink label="See more examples" href="/examples" />
         </Stacked>
       ) : null}
 
