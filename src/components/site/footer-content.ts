@@ -101,7 +101,6 @@ export const LINK_GROUPS: { title: string; links: { label: string; href: string 
     title: "Learn",
     links: [
       { label: "How it works", href: "/platform" },
-      { label: "Examples", href: "/examples" },
       { label: "Look up an asset", href: "/lookup" },
       { label: "Questions", href: "/questions" },
       { label: "Documentation", href: DOCS_URL },

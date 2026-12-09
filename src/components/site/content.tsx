@@ -132,7 +132,7 @@ export function Points({ items }: { items: TextItem[] }) {
   );
 }
 
-export function PhotoLinks({ items, columns }: { items: (TextItem & { href: string; image: string })[]; columns: 2 | 3 }) {
+export function PhotoLinks({ items, columns }: { items: (TextItem & { href: string; image: string; note?: string | null })[]; columns: 2 | 3 }) {
   return (
     <ul className={`grid gap-x-8 gap-y-12 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : "lg:gap-y-16"}`}>
       {items.map((item) => (
@@ -144,6 +144,7 @@ export function PhotoLinks({ items, columns }: { items: (TextItem & { href: stri
             <span className="block space-y-1.5">
               <span className="block font-display text-xl font-semibold">{item.title}</span>
               <span className={`block max-w-md text-pretty text-[0.9375rem] leading-relaxed ${SOFT}`}>{item.description}</span>
+              {item.note ? <span className="block text-[0.9375rem] font-medium">{item.note}</span> : null}
             </span>
           </TextLink>
         </li>

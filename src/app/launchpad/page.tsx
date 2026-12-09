@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Award, Database, Ticket } from "lucide-react";
+import { ContentPage, PageIntro, PhotoLinks, Questions, Stacked } from "@/components/site/content";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
+import { startingCost } from "@/lib/launchpad/example";
+import { livePricing } from "@/lib/live-data";
+import { questions } from "@/lib/questions";
+import { SERVICES, photoLinks } from "@/lib/services-content";
 import { RunsList } from "@/components/launchpad/runs-list";
 
 const title = "Launchpad";
@@ -15,66 +18,26 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane Launchpad" }),
 };
 
-export default function LaunchpadPage() {
+const SERVICE_PAGES = ["data-tokenization", "tickets", "certificates"] as const;
+
+export default async function LaunchpadPage() {
+  const rules = (await livePricing())?.pricing.rules ?? [];
+  const services = SERVICE_PAGES.map((slug) => {
+    const { title, summary, image, launchpad, estimate } = SERVICES[slug];
+    return { title, description: summary, image, href: launchpad!, note: startingCost(estimate!, rules) };
+  });
+
   return (
-    <div className="pb-20">
-      <section className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 text-center space-y-5">
-        <h1 className="font-display text-4xl md:text-6xl font-extrabold tracking-tight text-foreground">
-          {title}
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          {description}
-        </p>
-      </section>
-
-      <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-16 mt-16">
-        <RunsList />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Link
-            href="/launchpad/data-tokenization"
-            className="flex items-start gap-4 rounded-2xl border border-border p-6 transition-colors hover:border-foreground/20"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-              <Database className="h-5 w-5 text-primary" />
-            </span>
-            <div className="space-y-1.5">
-              <h2 className="font-semibold">Data Tokenization</h2>
-              <p className="text-sm text-muted-foreground">
-                Register a catalog in one run, with license terms recorded for each item.
-              </p>
-            </div>
-          </Link>
-          <Link
-            href="/launchpad/ip-ticketing"
-            className="flex items-start gap-4 rounded-2xl border border-border p-6 transition-colors hover:border-foreground/20"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-              <Ticket className="h-5 w-5 text-primary" />
-            </span>
-            <div className="space-y-1.5">
-              <h2 className="font-semibold">IP Ticketing</h2>
-              <p className="text-sm text-muted-foreground">
-                Create tickets with their own supply and validity dates, and send them to a list of recipients.
-              </p>
-            </div>
-          </Link>
-          <Link
-            href="/launchpad/certificate-emission"
-            className="flex items-start gap-4 rounded-2xl border border-border p-6 transition-colors hover:border-foreground/20"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-              <Award className="h-5 w-5 text-primary" />
-            </span>
-            <div className="space-y-1.5">
-              <h2 className="font-semibold">Certificate Emission</h2>
-              <p className="text-sm text-muted-foreground">
-                Issue non-transferable certificates to a list of recipients.
-              </p>
-            </div>
-          </Link>
-        </div>
-
-      </div>
-    </div>
+    <ContentPage>
+      <PageIntro title={title} description={description} image="/img/business.webp" primary={{ label: "See the services", href: "#services" }} secondary={{ label: "Pricing", href: "/pricing" }} />
+      <RunsList />
+      <Stacked id="services" title="Start a run" description="Each service shows its steps and lets you estimate the cost before you sign in.">
+        <PhotoLinks items={services} columns={3} />
+      </Stacked>
+      <Stacked title="On medialane.io" description="These are created on medialane.io, where they can be sold to an audience.">
+        <PhotoLinks items={photoLinks(["nfteditions", "club", "sponsorship"])} columns={3} />
+      </Stacked>
+      <Questions items={questions("cost", "unusedCredits", "pause", "recipientWallets", "approval")} />
+    </ContentPage>
   );
 }

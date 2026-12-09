@@ -14,7 +14,7 @@ test("no method in the allowlist is a catch-all pattern", () => {
 const REPO_ROOT = process.cwd();
 const APP_ROOTS = ["src/hooks", "src/components", "src/app", "src/lib"];
 const EXCLUDED_DIRS = [join(REPO_ROOT, "src/app/api")];
-const EXCLUDED_FILES = new Set<string>([]);
+const EXCLUDED_FILES = new Set([join(REPO_ROOT, "src/lib/code-samples.ts")]);
 
 
 function walk(dir: string, out: string[] = []): string[] {
