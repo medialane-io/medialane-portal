@@ -12,5 +12,5 @@ test("a run's size is its recipients, its items, or one of each item for every r
 test("a run above 500 assets is explained", () => {
   expect(runSizeProblem(100, 5)).toBeNull();
   expect(runSizeProblem(500, 0)).toBeNull();
-  expect(runSizeProblem(100, 6)).toBe("A run can create up to 500 assets. This one would create 600.");
+  expect(runSizeProblem(100, 6)).toBe("A service can create up to 500 assets. This one would create 600.");
 });

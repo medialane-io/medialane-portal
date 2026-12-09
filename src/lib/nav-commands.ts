@@ -4,39 +4,51 @@ import {
   KeyRound, Wallet, Settings, Smartphone, ShieldCheck,
   BookOpen, FileText, ScrollText, Tag, Mail,
   Globe, LayoutGrid, Code2, Bot, Server,
-  Building2, Handshake, Search, CircleHelp,
+  Search, Coins, Scale, Fingerprint, BrainCircuit, Boxes,
 } from "lucide-react";
 
 export const NAV_COMMANDS: NavCommandGroup[] = [
   {
     items: [
-      { id: "home",      label: "Medialane", icon: Home,      href: "/",          keywords: ["home", "start", "frontpage", "main"], description: "Start here" },
-      { id: "launchpad", label: "Launchpad", icon: Zap,       href: "/launchpad", keywords: ["issue", "mint", "create", "launch", "distribute"], description: "Issue to a list of people" },
-      { id: "account",   label: "Account",   icon: Briefcase, href: "/account",   keywords: ["credits", "keys", "spend", "balance", "usage"], description: "Credits and keys" },
-      { id: "pricing",   label: "Pricing",   icon: Tag,       href: "/pricing",   keywords: ["cost", "price", "credits", "rates"], description: "What things cost" },
+      { id: "home",      label: "Medialane", icon: Home,      href: "/",          keywords: ["home", "start", "programmable ip"], description: "Programmable IP provider" },
+      { id: "launchpad", label: "Launchpad", icon: Zap,       href: "/launchpad", keywords: ["catalog", "tickets", "certificates", "batch"], description: "Services for catalogs and lists" },
+      { id: "account",   label: "Account",   icon: Briefcase, href: "/account",   keywords: ["credits", "keys", "spend", "balance", "usage"], description: "Credits and API key" },
+      { id: "pricing",   label: "Pricing",   icon: Tag,       href: "/pricing",   keywords: ["cost", "price", "credits", "rates"], description: "Credits per action" },
+    ],
+  },
+  {
+    heading: "Services",
+    items: [
+      { id: "tokenization-nav",   label: "Tokenization",         icon: Boxes,        href: "/tokenization",   keywords: ["register", "asset", "mint", "catalog"], description: "Works registered as assets" },
+      { id: "ip-protection-nav",  label: "IP protection",        icon: Fingerprint,  href: "/ip-protection",  keywords: ["copyright", "berne", "authorship", "evidence"], description: "Evidence of authorship" },
+      { id: "licensing-nav",      label: "Content licensing",    icon: Scale,        href: "/licensing",      keywords: ["license", "creative commons", "remix", "sponsorship"], description: "License terms on every asset" },
+      { id: "ai-data-nav",        label: "Data for AI training", icon: BrainCircuit, href: "/ai-data",        keywords: ["ai", "dataset", "training", "policy"], description: "AI policy and data origin" },
+      { id: "monetization-nav",   label: "Monetization",         icon: Coins,        href: "/monetization",   keywords: ["marketplace", "sell", "royalties", "editions", "drops"], description: "Sales, royalties and revenue services" },
+      { id: "global-markets-nav", label: "Global markets",       icon: Globe,        href: "/global-markets", keywords: ["countries", "currencies", "cross-border", "near intents"], description: "Licenses and payments across borders" },
+      { id: "services-nav",       label: "All services",         icon: LayoutGrid,   href: "/services",       keywords: ["registry", "standard", "actions"], description: "Every Medialane service" },
     ],
   },
   {
     heading: "Launchpad",
     items: [
-      { id: "data-tokenization",   label: "Data Tokenization",   icon: Database, href: "/launchpad/data-tokenization",   keywords: ["catalog", "register", "license", "ip", "ai"], description: "Register a catalog" },
+      { id: "data-tokenization",   label: "Data Tokenization",   icon: Database, href: "/launchpad/data-tokenization",   keywords: ["catalog", "register", "license", "ip", "ai"], description: "Register a catalog or dataset" },
       { id: "ip-ticketing",        label: "IP Ticketing",        icon: Ticket,   href: "/launchpad/ip-ticketing",        keywords: ["event", "pass", "entry", "admission"], description: "Send tickets to a list of recipients" },
-      { id: "certificate-emission", label: "Certificate Emission", icon: Award,   href: "/launchpad/certificate-emission", keywords: ["credential", "diploma", "badge", "soulbound"], description: "Issue certificates to recipients" },
+      { id: "certificate-emission", label: "Certificate Emission", icon: Award,   href: "/launchpad/certificate-emission", keywords: ["credential", "diploma", "badge", "soulbound"], description: "Send certificates to a list of recipients" },
     ],
   },
   {
-    heading: "Platform",
+    heading: "Build",
     items: [
-      { id: "platform-nav",       label: "How it works",   icon: Globe,      href: "/platform",       keywords: ["architecture", "layers", "protocol"], description: "How Medialane works" },
-      { id: "services-nav",       label: "Services",       icon: LayoutGrid, href: "/services",       keywords: ["tickets", "certificates", "ip", "ai", "licensing"], description: "Everything you can issue" },
-      { id: "business-nav",       label: "Business",       icon: Building2,  href: "/business",       keywords: ["company", "school", "events", "organization", "sector"], description: "Examples and costs by sector" },
-      { id: "partners-nav",       label: "Partners",       icon: Handshake,  href: "/partners",       keywords: ["agency", "integration", "reseller", "clients"], description: "Ways to work together" },
-      { id: "lookup-nav",         label: "Look up an asset", icon: Search,   href: "/lookup",         keywords: ["verify", "check", "license", "record"], description: "See an asset's license and AI policy" },
-      { id: "developers-nav",     label: "Developers",     icon: Code2,      href: "/developers",     keywords: ["api", "sdk", "integration", "build"], description: "One API for the protocol" },
-      { id: "agents-nav",         label: "AI agents",      icon: Bot,        href: "/agents",         keywords: ["x402", "headless", "pay-per-call"], description: "Headless auth for AI agents" },
-      { id: "infrastructure-nav", label: "Infrastructure", icon: Server,     href: "/infrastructure", keywords: ["white-label", "build", "platform"], description: "Tokenization for your product" },
-      { id: "questions-nav",      label: "Questions",      icon: CircleHelp, href: "/questions",      keywords: ["faq", "help", "answers"], description: "Answers by topic" },
-      { id: "contact-nav",        label: "Contact",        icon: Mail,       href: "/contact",        keywords: ["talk", "sales", "enterprise", "email"], description: "Talk to us" },
+      { id: "developers-nav", label: "Developers", icon: Code2, href: "/developers", keywords: ["api", "sdk", "integration", "build"], description: "API and SDK" },
+      { id: "agents-nav",     label: "AI agents",  icon: Bot,   href: "/agents",     keywords: ["x402", "agent", "pay-per-call"], description: "Calls and payments for agents" },
+    ],
+  },
+  {
+    heading: "Medialane",
+    items: [
+      { id: "infrastructure-nav", label: "Open infrastructure", icon: Server, href: "/infrastructure", keywords: ["starknet", "contracts", "open source", "dao"], description: "Contracts, records and governance" },
+      { id: "lookup-nav",         label: "Look up an asset",    icon: Search, href: "/lookup",         keywords: ["verify", "check", "license", "record"], description: "An asset's license and AI policy" },
+      { id: "contact-nav",        label: "Contact",             icon: Mail,   href: "/contact",        keywords: ["talk", "partnership", "integration", "email"], description: "Write to Medialane" },
     ],
   },
   {

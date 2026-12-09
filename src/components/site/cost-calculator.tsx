@@ -41,7 +41,7 @@ export function CostCalculator({ rules, service: fixed }: { rules: PricingRule[]
   const recipients = catalog ? wholeNumber(catalogRecipients) || 0 : count;
   const newWallets = wallets === null ? recipients : Math.min(recipients, wholeNumber(wallets) || 0);
   const sizeProblem = !inRange
-    ? "A run can have 1 to 500. Larger lists can be split into several runs."
+    ? "A service can have 1 to 500. Larger lists can be split across several."
     : catalog
       ? runSizeProblem(count, recipients)
       : null;

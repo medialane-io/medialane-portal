@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -46,42 +45,11 @@ export function MoreLink({ label, href }: Action) {
   );
 }
 
-export function PageIntro({
-  title,
-  description,
-  image,
-  primary,
-  secondary,
-}: {
-  title: string;
-  description: string;
-  image?: string;
-  primary?: Action;
-  secondary?: Action;
-}) {
-  const text = (
-    <div className="max-w-3xl">
+export function PageIntro({ title, description }: { title: string; description: string }) {
+  return (
+    <header className="max-w-3xl">
       <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] text-foreground sm:text-6xl sm:leading-[1.02] lg:text-7xl lg:leading-[1.02]">{title}</h1>
       <p className={`mt-6 text-pretty text-lg leading-normal sm:text-xl ${SOFT}`}>{description}</p>
-      {primary || secondary ? (
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-[0.9375rem] font-medium">
-          {primary ? (
-            <TextLink href={primary.href} className="rounded-full bg-foreground px-6 py-3 text-background hover:!text-background hover:opacity-85">
-              {primary.label}
-            </TextLink>
-          ) : null}
-          {secondary ? <TextLink href={secondary.href}>{secondary.label}</TextLink> : null}
-        </div>
-      ) : null}
-    </div>
-  );
-  if (!image) return <header>{text}</header>;
-  return (
-    <header className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-      {text}
-      <div className="relative aspect-[3/2] overflow-hidden rounded-3xl">
-        <Image src={image} alt="" fill priority sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" className="object-cover" />
-      </div>
     </header>
   );
 }
@@ -104,9 +72,9 @@ export function Stacked({ id, title, description, children }: { id?: string; tit
   );
 }
 
-export function Split({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
+export function Split({ id, title, description, children }: { id?: string; title: string; description?: string; children: ReactNode }) {
   return (
-    <section className={SPLIT}>
+    <section id={id} className={`scroll-mt-24 ${SPLIT}`}>
       <Heading title={title}>{description}</Heading>
       <div>{children}</div>
     </section>
@@ -119,60 +87,6 @@ export function Point({ title, description }: TextItem) {
       <h3 className="font-display text-lg font-semibold text-foreground">{title}</h3>
       <p className={`text-pretty text-[0.9375rem] leading-relaxed ${SOFT}`}>{description}</p>
     </div>
-  );
-}
-
-export function Points({ items }: { items: TextItem[] }) {
-  return (
-    <div className="grid gap-8 sm:grid-cols-2 lg:gap-x-12 lg:gap-y-10 lg:pt-2">
-      {items.map((item) => (
-        <Point key={item.title} {...item} />
-      ))}
-    </div>
-  );
-}
-
-export function PhotoLinks({ items, columns }: { items: (TextItem & { href: string; image: string; note?: string | null })[]; columns: 2 | 3 }) {
-  return (
-    <ul className={`grid gap-x-8 gap-y-12 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : "lg:gap-y-16"}`}>
-      {items.map((item) => (
-        <li key={item.title}>
-          <TextLink href={item.href} className="group block space-y-5">
-            <span className="relative block aspect-[3/2] overflow-hidden rounded-3xl">
-              <Image src={item.image} alt="" fill sizes={`(min-width: 1024px) ${columns === 3 ? "33vw" : "50vw"}, (min-width: 640px) 50vw, 100vw`} className="object-cover" />
-            </span>
-            <span className="block space-y-1.5">
-              <span className="block font-display text-xl font-semibold">{item.title}</span>
-              <span className={`block max-w-md text-pretty text-[0.9375rem] leading-relaxed ${SOFT}`}>{item.description}</span>
-              {item.note ? <span className="block text-[0.9375rem] font-medium">{item.note}</span> : null}
-            </span>
-          </TextLink>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function Feature({
-  title,
-  description,
-  image,
-  alt = "",
-  imageSide,
-  action,
-  children,
-}: TextItem & { image: string; alt?: string; imageSide: "left" | "right"; action?: Action; children?: ReactNode }) {
-  return (
-    <section className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-      <div className={`relative aspect-[4/3] overflow-hidden rounded-3xl ${imageSide === "right" ? "lg:order-last" : ""}`}>
-        <Image src={image} alt={alt} fill sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" className="object-cover" />
-      </div>
-      <div className="space-y-7">
-        <Heading title={title}>{description}</Heading>
-        {children}
-        {action ? <MoreLink {...action} /> : null}
-      </div>
-    </section>
   );
 }
 
@@ -204,7 +118,7 @@ export function Steps({ steps }: { steps: readonly TextItem[] }) {
   );
 }
 
-export function Rows({ items }: { items: (TextItem & { href?: string; note?: ReactNode })[] }) {
+export function Rows({ items }: { items: { title: string; description: ReactNode; href?: string; note?: ReactNode }[] }) {
   const columns = items.some((item) => item.note) ? "lg:grid-cols-[13rem_1fr_20rem]" : "lg:grid-cols-[18rem_1fr]";
   return (
     <ul>
@@ -232,57 +146,41 @@ export function Facts({ rows }: { rows: { label: string; value: string }[] }) {
   );
 }
 
-export interface Question {
-  question: string;
-  answer: string;
+export function Text({ children }: { children: ReactNode }) {
+  return <div className={`max-w-3xl space-y-5 text-pretty text-[1.0625rem] leading-relaxed ${SOFT} [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4`}>{children}</div>;
 }
 
-export function Questions({ title = "Questions", items }: { title?: string; items: Question[] }) {
+export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
-    <Split title={title}>
-      {items.map((item) => (
-        <details key={item.question} className={`group ${RULE}`}>
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.0625rem] font-medium text-foreground [&::-webkit-details-marker]:hidden">
-            {item.question}
-            <span aria-hidden className={`text-2xl font-normal leading-none transition-transform group-open:rotate-45 ${SOFT}`}>
-              +
-            </span>
-          </summary>
-          <p className={`max-w-2xl text-pretty pb-5 pr-8 leading-relaxed ${SOFT}`}>{item.answer}</p>
-        </details>
-      ))}
-    </Split>
-  );
-}
-
-export function ReadMore({ description, links }: { description?: string; links: Action[] }) {
-  return (
-    <Split title="Read more" description={description}>
-      <ul className="font-medium text-foreground">
-        {links.map((link) => (
-          <li key={link.label} className={RULE}>
-            <TextLink href={link.href} className="block py-3.5">
-              {link.label}
-            </TextLink>
-          </li>
-        ))}
-      </ul>
-    </Split>
-  );
-}
-
-export function VideoFrame({ id, title }: { id: string; title: string }) {
-  return (
-    <div className="relative mx-auto aspect-video w-full max-w-4xl overflow-hidden rounded-3xl bg-[hsl(var(--brand-navy))]">
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${id}`}
-        title={title}
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-        allowFullScreen
-        className="absolute inset-0 h-full w-full border-0"
-      />
+    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <table className="w-full min-w-[36rem] border-collapse text-left text-[0.9375rem] leading-relaxed">
+        <thead>
+          <tr>
+            {head.map((cell) => (
+              <th key={cell} scope="col" className="pb-3 pr-6 align-bottom font-medium text-foreground">
+                {cell}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, index) => (
+            <tr key={index} className={RULE}>
+              {row.map((cell, column) =>
+                column === 0 ? (
+                  <th key={column} scope="row" className="py-3.5 pr-6 align-top font-medium text-foreground">
+                    {cell}
+                  </th>
+                ) : (
+                  <td key={column} className={`py-3.5 pr-6 align-top ${SOFT}`}>
+                    {cell}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

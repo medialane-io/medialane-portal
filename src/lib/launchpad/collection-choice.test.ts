@@ -58,7 +58,7 @@ describe("collectionImageProblem", () => {
 
   test("rejects a different file that has the same name as another file in the run", () => {
     expect(collectionImageProblem(cover, [new File(["other artwork"], "image.png", { type: "image/png", lastModified: 2 })])).toBe(
-      "Another file in this run is also named image.png. Rename the collection image and choose it again.",
+      "Another file in this service is also named image.png. Rename the collection image and choose it again.",
     );
   });
 });

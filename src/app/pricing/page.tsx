@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { questions } from "@/lib/questions";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 import { tierRows } from "@/lib/mdln-tiers";
 import { livePricing } from "@/lib/live-data";
 import { creditsLabel, groupPricing, type PriceRow } from "@/lib/pricing-groups";
 import { CostCalculator } from "@/components/site/cost-calculator";
-import { ContentPage, Facts, PageIntro, Questions, Split, Stacked } from "@/components/site/content";
+import { ContentPage, Facts, PageIntro, Split, Stacked } from "@/components/site/content";
 
 const title = "Pricing";
 const description =
-  "Services are paid with credits, which you buy with USDC. One credit is one cent, and holding MDLN lowers the rate.";
+  "Launchpad services and API calls are paid with credits, bought with USDC. One credit is $0.01, and wallets holding MDLN receive extra credits.";
 
 export const metadata: Metadata = {
   title,
@@ -27,14 +26,14 @@ export default async function PricingPage() {
 
   return (
     <ContentPage>
-      <PageIntro title={title} description={description} image="/img/payments.webp" primary={{ label: "Open the Launchpad", href: "/launchpad" }} secondary={{ label: "Your account", href: "/account" }} />
+      <PageIntro title={title} description={description} />
 
       {pricing && runs.length > 0 ? (
         <>
-          <Stacked title="Estimate a run" description="Choose a Launchpad service and its size to see what it costs.">
+          <Stacked title="Cost estimate" description="Choose a Launchpad service and its size to see what it costs.">
             <CostCalculator rules={pricing.pricing.rules} />
           </Stacked>
-          <Split title="Launchpad" description="The price of each action in a run, with network costs included.">
+          <Split title="Launchpad" description="The price of each action in a Launchpad service, with network costs included.">
             <Facts rows={priceRows(runs)} />
           </Split>
         </>
@@ -51,12 +50,11 @@ export default async function PricingPage() {
       ) : null}
 
       {mdln.length > 0 ? (
-        <Split title="MDLN discount" description="The rate depends on how much MDLN your wallet holds when you deposit.">
+        <Split title="MDLN" description="The rate depends on how much MDLN your wallet holds when you buy credits.">
           <Facts rows={mdln.map((tier) => ({ label: tier.range, value: tier.rate }))} />
         </Split>
       ) : null}
 
-      <Questions items={questions("cost", "recipientWallets", "unusedCredits", "agentPrices", "consumerCost")} />
     </ContentPage>
   );
 }

@@ -24,23 +24,11 @@ export function SiteFooter() {
     <footer className="relative mt-auto bg-secondary/55 text-foreground dark:bg-card/70">
       <div className="mx-auto w-full max-w-screen-xl px-4 pb-8 pt-16 sm:px-6 lg:pb-10 lg:pt-24">
         <section className="grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-          <h2 className="text-balance font-display text-[1.65rem] font-semibold leading-[1.14] sm:text-[1.875rem] xl:text-[2.5rem]">
-            Creator launchpad and NFT Marketplace powered with STARKs and <span className="whitespace-nowrap">Zero-Knowledge</span> Proofs
-          </h2>
-          <div className="space-y-7 lg:pt-1">
-            <p className={`text-pretty text-[1.0625rem] leading-relaxed ${SOFT}`}>
-              Tokenization turns something you own into a digital record you can license, trade and verify. Medialane keeps that record on Starknet, open to
-              creators, organizations, developers and AI agents.
-            </p>
-            <div className="flex items-center gap-6 text-[0.9375rem] font-medium">
-              <FooterLink
-                href="/contact"
-                label="Contact"
-                className="rounded-full bg-foreground px-6 py-3 text-background transition-opacity hover:opacity-85"
-              />
-              <FooterLink href="/platform" label="How it works" />
-            </div>
-          </div>
+          <h2 className="text-balance font-display text-[1.65rem] font-semibold leading-[1.14] sm:text-[1.875rem] xl:text-[2.5rem]">Medialane</h2>
+          <p className={`text-pretty text-[1.0625rem] leading-relaxed lg:pt-1 ${SOFT}`}>
+            Medialane provides tokenization, IP protection, content licensing and monetization for creative work and data. Every service is available through
+            the API, and the portal&apos;s Launchpad works from catalogs and lists of recipients.
+          </p>
         </section>
 
         <section
@@ -75,7 +63,7 @@ export function SiteFooter() {
 
         <nav
           aria-label="Footer"
-          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-foreground/10 pt-12 sm:grid-cols-3 lg:mt-20 lg:grid-cols-[repeat(6,auto)] lg:justify-between lg:pt-14"
+          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-foreground/10 pt-12 sm:grid-cols-3 lg:mt-20 lg:grid-cols-[repeat(5,auto)] lg:justify-between lg:pt-14"
         >
           {LINK_GROUPS.map(({ title, links }) => (
             <div key={title} className="space-y-3">

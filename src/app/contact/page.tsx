@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
-import { ContentPage, PageIntro, ReadMore, Stacked } from "@/components/site/content";
+import { ContentPage, PageIntro, Stacked } from "@/components/site/content";
 import { ProjectBrief } from "@/components/site/project-brief";
-import { CONTACT_EMAIL, DOCS_URL } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 const title = "Contact";
-const description = "Write to us about your project, and we can help you choose a service.";
+const description = `Write to ${CONTACT_EMAIL} about your project, an integration or a partnership.`;
 
 export const metadata: Metadata = {
   title,
@@ -17,18 +17,10 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <ContentPage>
-      <PageIntro title={title} description={description} image="/img/payments.webp" primary={{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }} secondary={{ label: "Questions", href: "/questions" }} />
-      <Stacked title="Describe your project" description="Fill in what you know. The button opens a message in your mail app, ready to review and send.">
+      <PageIntro title={title} description={description} />
+      <Stacked title="Project brief" description="Fill in what you know. The message opens in your mail app, ready to review and send.">
         <ProjectBrief />
       </Stacked>
-      <ReadMore
-        links={[
-          { label: "Documentation", href: DOCS_URL },
-          { label: "Support", href: `${DOCS_URL}/support` },
-          { label: "Services", href: "/services" },
-          { label: "Pricing", href: "/pricing" },
-        ]}
-      />
     </ContentPage>
   );
 }

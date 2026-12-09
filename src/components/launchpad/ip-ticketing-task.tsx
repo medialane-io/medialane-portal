@@ -52,7 +52,7 @@ function supplyNote(supply: string, recipients: number): { text: string; problem
   if (room.shortBy > 0) {
     return { text: `${room.shortBy.toLocaleString("en-US")} more ${room.shortBy === 1 ? "ticket is" : "tickets are"} needed to cover the list.`, problem: true };
   }
-  return { text: `${room.issuingNow.toLocaleString("en-US")} of ${room.exists.toLocaleString("en-US")} will be sent in this run.`, problem: false };
+  return { text: `${room.issuingNow.toLocaleString("en-US")} of ${room.exists.toLocaleString("en-US")} will be sent by this service.`, problem: false };
 }
 
 export function IpTicketingTask() {

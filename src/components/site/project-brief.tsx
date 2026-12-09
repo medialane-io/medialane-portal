@@ -2,11 +2,10 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { briefLink, type ProjectBrief as Brief } from "@/lib/project-brief";
-import { SERVICES } from "@/lib/services-content";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { CONTROL, TextLink } from "./content";
 
-const NEEDS = [...Object.values(SERVICES).map((service) => service.title), "API integration", "Partnership"];
+const NEEDS = ["Tokenization", "IP protection", "Content licensing", "Data for AI training", "Monetization", "Data Tokenization", "IP Ticketing", "Certificate Emission", "API integration", "Partnership"];
 
 function BriefField({ label, wide, children }: { label: string; wide?: boolean; children: (id: string) => ReactNode }) {
   const id = useId();
@@ -50,7 +49,7 @@ export function ProjectBrief() {
             onChange={set("details")}
             rows={5}
             maxLength={1200}
-            placeholder="What you would like to do, and where your organization and audience are"
+            placeholder="What you would like to do, and the countries where your organization and audience are"
             className={`${CONTROL} h-auto py-3`}
           />
         )}

@@ -88,7 +88,7 @@ export function LaunchpadForm({
             included={included}
             steps={steps.map((step) => step.title)}
             trustIcon={Coins}
-            trustLead="One payment for the run."
+            trustLead="One payment for the service."
             trust="Credits it does not use come back to your balance."
           />
         }
@@ -111,7 +111,7 @@ export function LaunchpadForm({
 
           {run && (status === "PAID" || status === "RUNNING") ? (
             <section className="space-y-4">
-              <h2 className="text-lg font-semibold">Your run is paid for</h2>
+              <h2 className="text-lg font-semibold">This service is paid for</h2>
               <p className="text-muted-foreground">{size}. You can continue at any time from where it stopped.</p>
               {missing.length > 0 ? <AttachFiles names={missing} onFiles={task.attach} disabled={busy} /> : null}
               <div className="flex flex-wrap gap-3">
@@ -129,7 +129,7 @@ export function LaunchpadForm({
           {run && (status === "COMPLETED" || status === "CANCELLED") ? (
             <section className="space-y-4">
               <h2 className="text-lg font-semibold">
-                {status === "COMPLETED" ? `${size} ${words.done}` : "This run was cancelled. The credits it did not use are back in your balance."}
+                {status === "COMPLETED" ? `${size} ${words.done}` : "This service was cancelled. The credits it did not use are back in your balance."}
               </h2>
               <Button
                 onClick={() => {
@@ -137,7 +137,7 @@ export function LaunchpadForm({
                   task.startOver();
                 }}
               >
-                Start another run
+                Start the service again
               </Button>
             </section>
           ) : null}
