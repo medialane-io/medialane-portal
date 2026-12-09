@@ -118,21 +118,6 @@ export function Steps({ steps }: { steps: readonly TextItem[] }) {
   );
 }
 
-export function Rows({ items }: { items: { title: string; description: ReactNode; href?: string; note?: ReactNode }[] }) {
-  const columns = items.some((item) => item.note) ? "lg:grid-cols-[13rem_1fr_20rem]" : "lg:grid-cols-[18rem_1fr]";
-  return (
-    <ul>
-      {items.map((item) => (
-        <li key={item.title} className={`grid gap-1.5 py-5 text-[0.9375rem] leading-relaxed lg:items-baseline lg:gap-12 ${columns} ${RULE}`}>
-          <h3 className="font-display text-lg font-semibold text-foreground">{item.href ? <TextLink href={item.href}>{item.title}</TextLink> : item.title}</h3>
-          <p className={`max-w-2xl text-pretty ${SOFT}`}>{item.description}</p>
-          {item.note ? <p className={`text-pretty ${SOFT}`}>{item.note}</p> : null}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function Facts({ rows }: { rows: { label: string; value: string }[] }) {
   return (
     <dl className="text-[0.9375rem]">

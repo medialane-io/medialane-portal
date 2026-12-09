@@ -40,6 +40,7 @@
     --brand-rose: 341 89% 67%;
     --brand-purple: 258 90% 66%;
     --brand-orange: 23 96% 63%;
+    --brand-maeve: 327 64% 67%;
   }
 
   .dark {
@@ -78,6 +79,7 @@
     --brand-rose: 341 89% 67%;
     --brand-purple: 258 90% 66%;
     --brand-orange: 23 96% 63%;
+    --brand-maeve: 327 64% 67%;
   }
 }
 
@@ -291,4 +293,248 @@ input[type="number"] {
 .card-exclusive-wrapper {
   padding: 2px;
   border-radius: calc(var(--radius) * 1.25 + 2px);
+}
+
+/* Medialane design system: panels, icon tiles, hue borders (after medialane-ui) */
+
+.panel {
+  border-radius: 1.5rem;
+  background-image: linear-gradient(to bottom right, hsl(var(--muted) / 0.75), hsl(var(--muted) / 0.18));
+}
+.hue-border { border: 1px solid hsl(var(--h) / 0.28); }
+.icon-tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30%;
+  color: #fff;
+  background: linear-gradient(135deg, hsl(var(--h)), hsl(var(--h) / 0.6));
+  box-shadow: 0 10px 26px -12px hsl(var(--h) / 0.9);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--h) / 0.3);
+  background: hsl(var(--h) / 0.08);
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+.dark-band .chip, .stage .chip, .rays .chip { color: #fff; background: hsl(var(--h) / 0.16); border-color: hsl(var(--h) / 0.4); }
+
+/* Graphics after medialane.com.br */
+
+.rays {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(60% 70% at 50% 42%, hsl(var(--brand-blue) / 0.3), transparent 72%),
+    radial-gradient(40% 55% at 14% 85%, hsl(var(--brand-purple) / 0.24), transparent 70%),
+    radial-gradient(40% 55% at 88% 18%, hsl(var(--brand-rose) / 0.18), transparent 70%),
+    hsl(229 51% 8%);
+}
+.rays::before {
+  content: "";
+  position: absolute;
+  inset: -20% -30% 0;
+  z-index: -1;
+  background: conic-gradient(
+    from 180deg at 50% 118%,
+    transparent 0deg 128deg,
+    hsl(var(--brand-orange) / 0.55) 131deg, transparent 134deg 141deg,
+    hsl(var(--brand-rose) / 0.6) 143deg, transparent 146deg 154deg,
+    hsl(var(--brand-maeve) / 0.5) 156deg, transparent 158deg 166deg,
+    hsl(var(--brand-purple) / 0.7) 169deg, transparent 172deg 177deg,
+    hsl(var(--brand-blue) / 0.8) 180deg, transparent 183deg 189deg,
+    hsl(var(--brand-blue) / 0.55) 191deg, transparent 193deg 200deg,
+    hsl(var(--brand-purple) / 0.6) 203deg, transparent 206deg 213deg,
+    hsl(var(--brand-maeve) / 0.5) 215deg, transparent 217deg 224deg,
+    hsl(var(--brand-rose) / 0.55) 227deg, transparent 230deg 360deg
+  );
+  filter: blur(10px);
+  -webkit-mask-image: radial-gradient(80% 75% at 50% 100%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(80% 75% at 50% 100%, #000 20%, transparent 80%);
+  transform-origin: 50% 100%;
+  animation: rays-sway 16s ease-in-out infinite alternate;
+}
+.rays::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(42% 38% at 50% 46%, hsl(229 51% 8% / 0.75), transparent 100%);
+}
+@keyframes rays-sway {
+  from { transform: rotate(-2.5deg); opacity: 0.85; }
+  to { transform: rotate(2.5deg); opacity: 1; }
+}
+
+.glow-head {
+  background:
+    radial-gradient(50% 70% at 50% 0%, hsl(var(--h) / 0.22), transparent 72%),
+    radial-gradient(30% 50% at 70% 10%, hsl(var(--brand-maeve) / 0.16), transparent 70%),
+    radial-gradient(30% 50% at 30% 10%, hsl(var(--brand-blue) / 0.12), transparent 70%);
+}
+
+.dark-band {
+  color: #fff;
+  background:
+    radial-gradient(70% 100% at 85% 0%, hsl(var(--h) / 0.32), transparent 70%),
+    radial-gradient(60% 90% at 0% 100%, hsl(var(--brand-purple) / 0.18), transparent 70%),
+    hsl(229 51% 8%);
+}
+.dark .dark-band { box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.06), inset 0 -1px 0 hsl(0 0% 100% / 0.06); }
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  color: #fff;
+  background:
+    radial-gradient(70% 100% at 50% 0%, hsl(var(--h) / 0.38), transparent 70%),
+    radial-gradient(60% 90% at 100% 100%, hsl(var(--brand-purple) / 0.16), transparent 70%),
+    hsl(230 45% 11%);
+}
+
+.side-photo {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
+}
+@media (min-width: 1024px) {
+  .side-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 50%);
+    mask-image: linear-gradient(to right, transparent 0, #000 50%);
+  }
+}
+
+.record-card {
+  border-radius: 1.75rem;
+  padding: 1.75rem;
+  color: #fff;
+  background: rgba(9, 14, 38, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+}
+.record-card a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 4px; }
+.record-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  background: hsl(152 60% 45% / 0.16);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: hsl(152 70% 70%);
+}
+.record-badge::before { content: ""; width: 7px; height: 7px; border-radius: 9999px; background: currentColor; }
+.policy {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+.policy-on { border-color: transparent; background: hsl(var(--h)); color: #fff; font-weight: 600; }
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.flow-node {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: 9.5rem;
+  text-align: center;
+}
+.flow-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 30%;
+  color: #fff;
+  background: linear-gradient(135deg, hsl(var(--h)), hsl(var(--h) / 0.55));
+  box-shadow: 0 10px 30px -10px hsl(var(--h) / 0.8);
+  animation: node-lit 9.6s ease-in-out infinite;
+  animation-delay: calc(var(--k, 0) * 1.2s);
+}
+.flow-icon svg { width: 1.75rem; height: 1.75rem; }
+.flow-title { font-size: 0.975rem; font-weight: 700; line-height: 1.25; }
+.flow-note { font-size: 0.8125rem; line-height: 1.35; opacity: 0.65; }
+.flow-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  width: 100%;
+}
+.flow-line {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 50%;
+  border-left: 2px dashed hsl(var(--brand-maeve) / 0.7);
+}
+.flow-label {
+  position: relative;
+  border-radius: 9999px;
+  background: hsl(230 45% 11%);
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(var(--brand-maeve));
+}
+@media (min-width: 768px) {
+  .flow { flex-direction: row; align-items: flex-start; justify-content: center; }
+  .flow-link { flex: 1 1 0; min-width: 3rem; max-width: 10rem; min-height: 0; height: 4rem; }
+  .flow-line { top: 50%; bottom: auto; left: 0.25rem; right: 0.25rem; border-left: 0; border-top: 2px dashed hsl(var(--brand-maeve) / 0.7); }
+  .flow-label { transform: translateY(-1.15rem); }
+}
+@keyframes node-lit {
+  0%, 12% { transform: translateY(-4px); box-shadow: 0 0 0 4px hsl(var(--h) / 0.35), 0 14px 40px -6px hsl(var(--h)); }
+  20%, 100% { transform: none; box-shadow: 0 10px 30px -10px hsl(var(--h) / 0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rays::before, .flow-icon { animation: none; }
+}
+
+.site-footer {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(50% 60% at 50% 0%, hsl(var(--brand-purple) / 0.22), transparent 70%),
+    radial-gradient(40% 50% at 100% 100%, hsl(var(--brand-blue) / 0.18), transparent 70%),
+    hsl(229 51% 8%);
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 -30% auto;
+  height: 32rem;
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg at 50% -20%,
+    transparent 0deg 150deg,
+    hsl(var(--brand-rose) / 0.35) 153deg, transparent 156deg 166deg,
+    hsl(var(--brand-purple) / 0.45) 169deg, transparent 172deg 178deg,
+    hsl(var(--brand-blue) / 0.5) 180deg, transparent 183deg 190deg,
+    hsl(var(--brand-maeve) / 0.35) 193deg, transparent 196deg 206deg,
+    hsl(var(--brand-orange) / 0.3) 209deg, transparent 212deg 360deg
+  );
+  filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
 }

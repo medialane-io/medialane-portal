@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { listServices } from "@medialane/sdk";
-import { ContentPage, PageIntro, Stacked, Table, TextLink } from "@/components/site/content";
+import { TextLink } from "@/components/site/content";
+import { Chips, CompactHeader, Page, Wide, type Hue } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { CONSUMER_APP_URL } from "@/lib/site";
 
@@ -33,43 +35,59 @@ const SERVICES: Record<string, { does: string; where: Where; href?: string }> = 
   "medialane-marketplace-erc1155": { does: "Listings, offers and purchases for editions, in any quantity", where: "io" },
 };
 
-const GROUPS = [
-  { title: "Tokenization", ids: ["mip-erc721", "ip-erc721", "data-tokenization-erc721", "mip-erc1155"] },
-  { title: "Monetization", ids: ["drop-collection", "ip-club", "ip-sponsorship", "creator-coin"] },
-  { title: "Tickets and certificates", ids: ["ip-tickets", "ip-ticketing", "pop-protocol", "certificate-emission"] },
-  { title: "Marketplace", ids: ["medialane-marketplace-erc721", "medialane-marketplace-erc1155"] },
+const GROUPS: { title: string; hue: Hue; ids: string[] }[] = [
+  { title: "Tokenization", hue: "blue", ids: ["mip-erc721", "ip-erc721", "data-tokenization-erc721", "mip-erc1155"] },
+  { title: "Monetization", hue: "orange", ids: ["drop-collection", "ip-club", "ip-sponsorship", "creator-coin"] },
+  { title: "Tickets and certificates", hue: "maeve", ids: ["ip-tickets", "ip-ticketing", "pop-protocol", "certificate-emission"] },
+  { title: "Marketplace", hue: "purple", ids: ["medialane-marketplace-erc721", "medialane-marketplace-erc1155"] },
 ];
 
 const ACTIONS: Record<string, string> = { make_offer: "offer", airdrop: "send to a list" };
 const REGISTRY = new Map(listServices().map((service) => [service.id, service]));
+const LISTED = GROUPS.flatMap((group) => group.ids).filter((id) => REGISTRY.has(id));
 
-function row(id: string) {
+function ServiceCard({ id }: { id: string }) {
   const service = REGISTRY.get(id)!;
   const { does, where, href } = SERVICES[id]!;
-  const name = (
-    <span id={id} className="scroll-mt-24">
-      {href ? <TextLink href={href}>{service.displayName}</TextLink> : service.displayName}
-    </span>
+  return (
+    <li id={id} className="scroll-mt-24 space-y-4 rounded-2xl bg-background/60 p-5 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="font-display text-lg font-semibold text-foreground">{href ? <TextLink href={href}>{service.displayName}</TextLink> : service.displayName}</h3>
+        <span className="text-sm font-medium text-foreground/60">{service.standard.replace("ERC", "ERC-")}</span>
+      </div>
+      <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{does}</p>
+      <Chips items={service.capabilities.map((action) => ACTIONS[action] ?? action)} hue="blue" label={`${service.displayName} actions`} />
+      <p className="text-sm text-foreground/60">
+        {where === "portal" ? <TextLink href="/launchpad">Portal Launchpad</TextLink> : <TextLink href={CONSUMER_APP_URL}>medialane.io</TextLink>}, API
+      </p>
+    </li>
   );
-  const place = where === "portal" ? <TextLink href="/launchpad">Portal Launchpad</TextLink> : <TextLink href={CONSUMER_APP_URL}>medialane.io</TextLink>;
-  return [
-    name,
-    does,
-    service.standard.replace("ERC", "ERC-"),
-    service.capabilities.map((action) => ACTIONS[action] ?? action).join(", "),
-    <span key="where">{place}, API</span>,
-  ];
 }
 
 export default function ServicesPage() {
+  const onPortal = LISTED.filter((id) => SERVICES[id]?.where === "portal").length;
   return (
-    <ContentPage>
-      <PageIntro title={title} description={description} />
-      {GROUPS.map((group) => (
-        <Stacked key={group.title} title={group.title}>
-          <Table head={["Service", "What it does", "Standard", "Actions", "Where it runs"]} rows={group.ids.filter((id) => REGISTRY.has(id)).map(row)} />
-        </Stacked>
-      ))}
-    </ContentPage>
+    <Page>
+      <CompactHeader title={title} description={description}>
+        <Chips items={[`${LISTED.length} services`, `${GROUPS.length} groups`, `${onPortal} on the portal Launchpad`]} hue="purple" label="Services in numbers" />
+      </CompactHeader>
+      <Wide className="space-y-8">
+        {GROUPS.map((group) => (
+          <section key={group.title} style={{ "--h": `var(--brand-${group.hue})` } as CSSProperties} className="panel hue-border space-y-6 p-4 sm:p-8">
+            <h2 className="flex items-center gap-3 font-display text-2xl font-semibold text-foreground sm:text-3xl">
+              <span aria-hidden className="h-3 w-3 rounded-full bg-[hsl(var(--h))]" />
+              {group.title}
+            </h2>
+            <ul className="grid gap-4 md:grid-cols-2">
+              {group.ids
+                .filter((id) => REGISTRY.has(id))
+                .map((id) => (
+                  <ServiceCard key={id} id={id} />
+                ))}
+            </ul>
+          </section>
+        ))}
+      </Wide>
+    </Page>
   );
 }

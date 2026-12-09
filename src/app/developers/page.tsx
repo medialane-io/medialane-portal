@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Blocks, Bot, Globe, MonitorSmartphone } from "lucide-react";
 import { CodeSample } from "@/components/site/code-sample";
-import { ContentPage, Facts, PageIntro, Rows, Split, Stacked, Text, TextLink } from "@/components/site/content";
+import { Heading, Split, Text, TextLink } from "@/components/site/content";
+import { Flow, IconCard, Page, SidePhotoHero, Stage, Wide } from "@/components/site/visuals";
 import { CREATE_LISTING, READ_ASSET } from "@/lib/code-samples";
 import { apiStatus } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
@@ -48,98 +50,144 @@ const AREAS = [
   { title: "Drops, coins and sponsorship", description: "The revenue services, with their sales, claims and offers." },
 ];
 
-const BUILT = [
-  { title: "medialane.io", description: "The Medialane app for creating and trading assets.", href: CONSUMER_APP_URL },
-  { title: "starknet.medialane.io", description: "The same services for people who use their own Starknet wallet.", href: "https://starknet.medialane.io" },
-  { title: "WordPress plugin", description: "Tokenizes the posts and pages of a WordPress site with a license and an AI policy, paid with a portal API key." },
-  {
-    title: "Cellular Automata Genesis",
-    description: "A generative collection created and minted by a program that pays for its calls with credits.",
-    href: "https://github.com/medialane-io/cellular-automata-genesis",
-  },
-];
-
 export default async function DevelopersPage() {
   const status = await apiStatus();
 
   return (
-    <ContentPage>
-      <PageIntro title={title} description={description} />
+    <Page>
+      <SidePhotoHero image="/img/developers.webp" title={title} description={description} />
 
-      <Split title="Service registry">
-        <div className="space-y-8">
-          <Text>
-            <p>
-              The SDK&apos;s service registry lists every Medialane service with its token standard and the actions it supports, in a form code and agents can
-              read. The full list is on <TextLink href="/services">Services</TextLink>.
-            </p>
-          </Text>
-          <CodeSample samples={REGISTRY} />
+      <Wide>
+        <Stage hue="blue" className="px-6 py-12 sm:px-10 lg:py-16">
+          <Flow
+            label="An action through the API"
+            nodes={[
+              { title: "Your product", icon: "app", note: "Sends the request with its API key" },
+              { title: "Medialane API", icon: "medialane", link: "Request", note: "Prepares the action" },
+              { title: "Owner's wallet", icon: "wallet", link: "Prepared", note: "Signs it" },
+              { title: "Starknet", icon: "network", link: "Signed", note: "Records the result" },
+            ]}
+          />
+        </Stage>
+      </Wide>
+
+      <Wide>
+        <Split title="Service registry">
+          <div className="space-y-8">
+            <Text>
+              <p>
+                The SDK&apos;s service registry lists every Medialane service with its token standard and the actions it supports, in a form code and agents can
+                read. The full list is on <TextLink href="/services">Services</TextLink>.
+              </p>
+            </Text>
+            <CodeSample samples={REGISTRY} />
+          </div>
+        </Split>
+      </Wide>
+
+      <Wide>
+        <Split title="Reading an asset">
+          <div className="space-y-8">
+            <Text>
+              <p>This call reads NY #5, a photograph on Medialane, with its license and AI policy. The response here is shortened.</p>
+            </Text>
+            <CodeSample samples={READ_ASSET} />
+          </div>
+        </Split>
+      </Wide>
+
+      <Wide>
+        <Split title="Actions signed by the owner">
+          <div className="space-y-8">
+            <Text>
+              <p>The API prepares each action and the owner&apos;s wallet signs it. Offers, purchases and mints follow the same steps as this listing.</p>
+            </Text>
+            <CodeSample samples={CREATE_LISTING} />
+          </div>
+        </Split>
+      </Wide>
+
+      <Wide className="space-y-10">
+        <Heading title="API areas" />
+        <dl className="panel grid gap-x-12 gap-y-7 p-6 sm:grid-cols-2 sm:p-10 lg:grid-cols-3">
+          {AREAS.map((area) => (
+            <div key={area.title} className="space-y-1">
+              <dt className="font-display text-lg font-semibold text-foreground">{area.title}</dt>
+              <dd className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{area.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </Wide>
+
+      <Wide>
+        <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
+          <div className="space-y-5">
+            <Heading title="API key and credits" />
+            <Text>
+              <p>
+                An API key is created in your <TextLink href="/account">account</TextLink> and sent in the <code>x-api-key</code> header. Each call costs credits.
+                One credit is $0.01, bought with USDC, and the <code>X-Credits-Remaining</code> header shows the balance.
+              </p>
+              <p>
+                Wallets holding MDLN receive extra credits with each purchase: 1.2× from 500 MDLN, 1.5× from 2,000 and 2× from 5,000. Prices per call are on{" "}
+                <TextLink href="/pricing">Pricing</TextLink>.
+              </p>
+            </Text>
+          </div>
+          <div className="space-y-5">
+            <Heading title="Medialane in your product" />
+            <Text>
+              <p>
+                Your product keeps its own screens and accounts, and the API handles the assets. Customers create and trade with their own wallet, and your
+                product reads ownership, sales and offers to show portfolios and galleries.
+              </p>
+              <p>
+                Agencies and platforms that offer these services to their own clients can write to us through <TextLink href="/contact">Contact</TextLink>.
+              </p>
+            </Text>
+          </div>
         </div>
-      </Split>
+      </Wide>
 
-      <Split title="Reading an asset">
-        <div className="space-y-8">
-          <Text>
-            <p>This call reads NY #5, a photograph on Medialane, with its license and AI policy. The response here is shortened.</p>
-          </Text>
-          <CodeSample samples={READ_ASSET} />
+      <Wide className="space-y-10">
+        <Heading title="Built on the API" />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <IconCard icon={MonitorSmartphone} hue="blue" title="medialane.io" href={CONSUMER_APP_URL} description="The Medialane app for creating and trading assets." />
+          <IconCard
+            icon={Globe}
+            hue="purple"
+            title="starknet.medialane.io"
+            href="https://starknet.medialane.io"
+            description="The same services for people who use their own Starknet wallet."
+          />
+          <IconCard
+            icon={Blocks}
+            hue="orange"
+            title="WordPress plugin"
+            description="Tokenizes the posts and pages of a WordPress site with a license and an AI policy, paid with a portal API key."
+          />
+          <IconCard
+            icon={Bot}
+            hue="maeve"
+            title="Cellular Automata Genesis"
+            href="https://github.com/medialane-io/cellular-automata-genesis"
+            description="A generative collection created and minted by a program that pays for its calls with credits."
+          />
         </div>
-      </Split>
+      </Wide>
 
-      <Split title="Actions signed by the owner">
-        <div className="space-y-8">
-          <Text>
-            <p>The API prepares each action and the owner&apos;s wallet signs it. Offers, purchases and mints follow the same steps as this listing.</p>
-          </Text>
-          <CodeSample samples={CREATE_LISTING} />
+      <Wide>
+        <div className="panel flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <p className="flex items-center gap-3 font-display text-lg font-semibold text-foreground">
+            <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${status === "ok" ? "bg-emerald-500" : "bg-destructive"}`} />
+            api.medialane.io: {status === "ok" ? "Working" : "Not responding"}
+          </p>
+          <p className="text-[0.9375rem] text-foreground/70 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4">
+            <TextLink href={`${DOCS_URL}/dev/api`}>API reference</TextLink>, <TextLink href={`${DOCS_URL}/dev/sdk`}>SDK</TextLink>,{" "}
+            <TextLink href="https://github.com/medialane-io/medialane-sdk">SDK on GitHub</TextLink>
+          </p>
         </div>
-      </Split>
-
-      <Stacked title="API areas">
-        <Rows items={AREAS} />
-      </Stacked>
-
-      <Split title="API key and credits">
-        <Text>
-          <p>
-            An API key is created in your <TextLink href="/account">account</TextLink> and sent in the <code>x-api-key</code> header. Each call costs credits.
-            One credit is $0.01, bought with USDC, and the <code>X-Credits-Remaining</code> header shows the balance.
-          </p>
-          <p>
-            Wallets holding MDLN receive extra credits with each purchase: 1.2× from 500 MDLN, 1.5× from 2,000 and 2× from 5,000. Prices per call are on{" "}
-            <TextLink href="/pricing">Pricing</TextLink>.
-          </p>
-        </Text>
-      </Split>
-
-      <Split title="Medialane in your product">
-        <Text>
-          <p>
-            Your product keeps its own screens and accounts, and the API handles the assets. Customers create and trade with their own wallet, and your product
-            reads ownership, sales and offers to show portfolios and galleries.
-          </p>
-          <p>
-            Agencies and platforms that offer these services to their own clients can write to us through <TextLink href="/contact">Contact</TextLink>.
-          </p>
-        </Text>
-      </Split>
-
-      <Stacked title="Built on the API">
-        <Rows items={BUILT} />
-      </Stacked>
-
-      <Split title="API status">
-        <div className="space-y-8">
-          <Facts rows={[{ label: "api.medialane.io", value: status === "ok" ? "Working" : "Not responding" }]} />
-          <Text>
-            <p>
-              <TextLink href={`${DOCS_URL}/dev/api`}>API reference</TextLink>, <TextLink href={`${DOCS_URL}/dev/sdk`}>SDK</TextLink>,{" "}
-              <TextLink href="https://github.com/medialane-io/medialane-sdk">SDK on GitHub</TextLink>
-            </p>
-          </Text>
-        </div>
-      </Split>
-    </ContentPage>
+      </Wide>
+    </Page>
   );
 }
