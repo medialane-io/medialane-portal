@@ -10,7 +10,7 @@ import type { TaskPhase } from "@/lib/launchpad/task-progress";
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-export interface RunDeps {
+interface RunDeps {
   signal: AbortSignal;
   wait(ms: number): Promise<void>;
   putFile(url: string, file: File): Promise<string>;

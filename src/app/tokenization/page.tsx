@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: title }),
 };
 
-const FILE_TYPES = ["Images", "Audio", "Video", "Documents", "Software", "3D models", "Datasets"];
+const FILE_TYPES = ["Images", "Audio", "Video", "Documents"];
 
 export default async function TokenizationPage() {
   const record = await assetRecord(EXAMPLE_ASSET.contract, EXAMPLE_ASSET.tokenId);
@@ -32,10 +32,10 @@ export default async function TokenizationPage() {
         <section className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <Photo image="/img/organizations.webp" />
           <div className="space-y-6">
-            <Heading title="Works of every type" />
+            <Heading title="Single works and catalogs" />
             <Text>
               <p>
-                Any file can be tokenized. An asset can stand alone or belong to a collection, and a work can be released as a limited edition with a set number
+                An asset can stand alone or belong to a collection, and a work can be released as a limited edition with a set number
                 of copies.
               </p>
               <p>A catalog or a dataset is registered in batches of up to 500 items, each item with a record of its own.</p>

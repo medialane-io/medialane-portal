@@ -20,7 +20,7 @@ export interface ManifestItem {
   traits: { traitType: string; value: string }[];
 }
 
-export interface ManifestProblem {
+interface ManifestProblem {
   row: number | null;
   message: string;
 }

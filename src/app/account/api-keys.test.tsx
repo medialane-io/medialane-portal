@@ -13,7 +13,7 @@ const portal = {
   deleteApiKey: mock<(id: string, confirmation: object) => Promise<object>>(async () => ({})),
 };
 const api = { portal };
-const confirmReplace = mock((message?: unknown) => typeof message === "string");
+const confirmReplace = mock<typeof globalThis.confirm>(() => true);
 
 const real = {
   account: await import("@/hooks/use-portal-account"),
@@ -35,8 +35,8 @@ beforeEach(() => {
   portal.createApiKey.mockClear();
   portal.deleteApiKey.mockClear();
   confirmReplace.mockClear();
-  confirmReplace.mockImplementation((message?: unknown) => typeof message === "string");
-  globalThis.confirm = confirmReplace as unknown as typeof globalThis.confirm;
+  confirmReplace.mockImplementation(() => true);
+  globalThis.confirm = confirmReplace;
 });
 afterEach(cleanup);
 
@@ -94,7 +94,7 @@ describe("replacing the key", () => {
 
   test("changes nothing when the warning is declined", async () => {
     keys = [key(1)];
-    confirmReplace.mockImplementation((message?: unknown) => typeof message !== "string");
+    confirmReplace.mockImplementation(() => false);
     render(<ApiKeys />);
     fireEvent.click(screen.getByRole("button", { name: "Replace key" }));
     await waitFor(() => expect(confirmReplace).toHaveBeenCalled());

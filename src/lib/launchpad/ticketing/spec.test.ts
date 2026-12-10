@@ -68,7 +68,9 @@ describe("the run spec for a ticketing run", () => {
   });
 
   test("an existing group is named by its address alone", () => {
-    expect(existingChoice({ collectionId: "7", contractAddress: "0xabc" })).toEqual({ kind: "existing", contractAddress: "0xabc" });
-    expect(existingChoice({ collectionId: null, contractAddress: "0xabc" })).toEqual({ kind: "existing", contractAddress: "0xabc" });
+    const indexed = { collectionId: "7", contractAddress: "0xabc", name: "Spring tour" };
+    const pending = { collectionId: null, contractAddress: "0xabc", name: null };
+    expect(existingChoice(indexed)).toEqual({ kind: "existing", contractAddress: "0xabc" });
+    expect(existingChoice(pending)).toEqual({ kind: "existing", contractAddress: "0xabc" });
   });
 });

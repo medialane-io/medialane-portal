@@ -8,7 +8,7 @@ import { useRunExecution, type RunContext } from "@/hooks/use-run-execution";
 import { useRunsClient } from "@/hooks/use-runs-client";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 
-export interface LaunchpadRunContext<E> extends RunContext<E> {
+interface LaunchpadRunContext<E> extends RunContext<E> {
   client: LaunchpadRunsClient;
   userAddress: string;
   files: Map<string, File>;

@@ -24,6 +24,7 @@ function harness(queue: NextStep[]) {
     "wait-collection": async () => void (seen.push("wait-collection"), i++),
     upload: async () => void (seen.push("upload"), i++),
     metadata: async () => void (seen.push("metadata"), i++),
+    wallets: async () => void (seen.push("wallets"), i++),
     batch: async (next) => void (seen.push(`batch:${next.index}`), i++),
     wait: async (next) => void (seen.push(`wait:${next.index}`), i++),
   } satisfies StepTable<NextStep>;
@@ -40,13 +41,13 @@ function harness(queue: NextStep[]) {
 describe("runEngine", () => {
   test("dispatches whatever the backend asks for, in order, until it is done", async () => {
     const { seen, options } = harness([{ kind: "collection" }, { kind: "batch", index: 2 }, { kind: "wait", index: 2 }, { kind: "done" }]);
-    await runEngine(options);
+    await runEngine<DataTokenizationRun, NextStep>(options);
     expect(seen).toEqual(["collection", "batch:2", "wait:2", "done"]);
   });
 
   test("a completed run needs no further step", async () => {
     const { seen, options } = harness([]);
-    await runEngine({ ...options, load: async () => run({ kind: "collection" }, "COMPLETED") });
+    await runEngine<DataTokenizationRun, NextStep>({ ...options, load: async () => run({ kind: "collection" }, "COMPLETED") });
     expect(seen).toEqual(["done"]);
   });
 
@@ -54,7 +55,7 @@ describe("runEngine", () => {
     const { seen, options } = harness([{ kind: "collection" }, { kind: "batch", index: 0 }, { kind: "done" }]);
     const controller = new AbortController();
     const steps = { ...options.steps, collection: async () => void (seen.push("collection"), controller.abort()) };
-    const error = await runEngine({ ...options, steps, signal: controller.signal }).catch((e) => e);
+    const error = await runEngine<DataTokenizationRun, NextStep>({ ...options, steps, signal: controller.signal }).catch((e) => e);
     expect(error).toBeInstanceOf(RunAbortedError);
     expect(seen).toEqual(["collection"]);
   });

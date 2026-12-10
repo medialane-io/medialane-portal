@@ -16,7 +16,7 @@ export interface Estimate {
 }
 
 export const MAX_RUN_SIZE = 500;
-export const RUN_BATCH_SIZE = 25;
+const RUN_BATCH_SIZE = 25;
 
 export const assetsFor = (items: number, recipients: number) => items * Math.max(1, recipients);
 
