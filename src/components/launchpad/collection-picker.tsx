@@ -62,7 +62,7 @@ export function CollectionPicker({
       <div className="space-y-2">
         <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 space-y-3">
           <p className="text-destructive">Could not load these.</p>
-          <Button size="sm" variant="outline" onClick={() => mutate()}>
+          <Button size="sm" variant="soft" onClick={() => mutate()}>
             Try again
           </Button>
         </div>

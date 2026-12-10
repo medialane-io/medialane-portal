@@ -26,7 +26,7 @@ function OptionButton({
   const id = useId();
   return (
     <Button
-      variant={primary ? "default" : "outline"}
+      variant={primary ? "default" : "soft"}
       className="h-auto w-full justify-start whitespace-normal px-4 py-3 text-left"
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
@@ -94,7 +94,7 @@ export function NewBrowserWallet({
           <p className="text-sm font-medium">Start a new wallet?</p>
           <p className="text-sm text-muted-foreground">Items in the current wallet stay there.</p>
         </div>
-        <Button variant="outline" className="h-auto w-full whitespace-normal py-3" onClick={onStartNew}>
+        <Button variant="soft" className="h-auto w-full whitespace-normal py-3" onClick={onStartNew}>
           Start a new wallet
         </Button>
         <Button variant="ghost" className="w-full" onClick={back}>

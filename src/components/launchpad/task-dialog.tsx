@@ -57,7 +57,7 @@ export function TaskDialog({
               <DialogTitle>{phase === "waiting" ? "Still confirming" : `${title} did not finish`}</DialogTitle>
               {error ? <DialogDescription>{error}</DialogDescription> : null}
             </DialogHeader>
-            <Button size="sm" variant="outline" className="w-fit" onClick={onClose}>
+            <Button size="sm" variant="soft" className="w-fit" onClick={onClose}>
               Close
             </Button>
           </>

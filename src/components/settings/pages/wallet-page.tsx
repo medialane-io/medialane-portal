@@ -18,8 +18,6 @@ export default function WalletSettingsPage() {
       <SettingsPage title="Wallet" subtitle="Where your account's assets live.">
         <AccountSection
           icon={Wallet}
-          iconColor="text-violet-600 dark:text-violet-400"
-          iconBg="bg-violet-500/10"
           title="Wallet"
           description="Only you control this wallet. Medialane sponsors your transactions but never holds your keys."
         >
@@ -30,11 +28,11 @@ export default function WalletSettingsPage() {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     {isDeployed === false ? (
-                      <Badge variant="outline" className="cursor-default gap-1 border-yellow-500/40 bg-yellow-500/10 text-[10px] text-yellow-700 dark:text-yellow-400">
+                      <Badge variant="soft" className="cursor-default gap-1 border-yellow-500/40 bg-yellow-500/10 text-[10px] text-yellow-700 dark:text-yellow-400">
                         <ShieldAlert className="h-3 w-3" /> Deploying
                       </Badge>
                     ) : (
-                      <Badge variant="outline" className="cursor-default gap-1 border-emerald-500/40 bg-emerald-500/10 text-[10px] text-emerald-600 dark:text-emerald-400">
+                      <Badge variant="soft" className="cursor-default gap-1 border-emerald-500/40 bg-emerald-500/10 text-[10px] text-emerald-600 dark:text-emerald-400">
                         <ShieldCheck className="h-3 w-3" /> Deployed
                       </Badge>
                     )}
@@ -47,7 +45,7 @@ export default function WalletSettingsPage() {
                 </Tooltip>
               </div>
               <div className="flex flex-wrap items-center gap-4">
-                <Button onClick={() => openWalletPanel()} variant="outline" size="sm">
+                <Button onClick={() => openWalletPanel()} variant="soft" size="sm">
                   <Wallet className="mr-1.5 h-3.5 w-3.5" />
                   Open wallet
                 </Button>

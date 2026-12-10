@@ -17,8 +17,6 @@ export default function RecoverySettingsPage() {
       <SettingsPage title="Recovery" subtitle="How to get back in if you lose every device.">
         <AccountSection
           icon={KeyRound}
-          iconColor="text-destructive"
-          iconBg="bg-destructive/10"
           title="Recovery key"
           description="A copy of the key that controls this account. Store it somewhere safe and offline. Anyone holding it holds the account."
         >

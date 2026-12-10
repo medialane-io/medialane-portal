@@ -10,45 +10,45 @@ import {
 export const NAV_COMMANDS: NavCommandGroup[] = [
   {
     items: [
-      { id: "home",      label: "Medialane", icon: Home,      href: "/",          keywords: ["home", "start", "programmable ip"], description: "Programmable IP provider" },
-      { id: "launchpad", label: "Launchpad", icon: Zap,       href: "/launchpad", keywords: ["catalog", "tickets", "certificates", "batch"], description: "Services for catalogs and lists" },
-      { id: "account",   label: "Account",   icon: Briefcase, href: "/account",   keywords: ["credits", "keys", "spend", "balance", "usage"], description: "Credits and API key" },
-      { id: "pricing",   label: "Pricing",   icon: Tag,       href: "/pricing",   keywords: ["cost", "price", "credits", "rates"], description: "Credits per action" },
+      { id: "home",      label: "Medialane", icon: Home,      href: "/",          keywords: ["home", "start", "programmable ip"] },
+      { id: "launchpad", label: "Launchpad", icon: Zap,       href: "/launchpad", keywords: ["catalog", "tickets", "certificates", "batch"] },
+      { id: "account",   label: "Account",   icon: Briefcase, href: "/account",   keywords: ["credits", "keys", "spend", "balance", "usage"] },
+      { id: "pricing",   label: "Pricing",   icon: Tag,       href: "/pricing",   keywords: ["cost", "price", "credits", "rates"] },
     ],
   },
   {
     heading: "Services",
     items: [
-      { id: "tokenization-nav",   label: "Tokenization",         icon: Boxes,        href: "/tokenization",   keywords: ["register", "asset", "mint", "catalog"], description: "Works registered as assets" },
-      { id: "ip-protection-nav",  label: "IP protection",        icon: Fingerprint,  href: "/ip-protection",  keywords: ["copyright", "berne", "authorship", "evidence"], description: "Evidence of authorship" },
-      { id: "licensing-nav",      label: "Content licensing",    icon: Scale,        href: "/licensing",      keywords: ["license", "creative commons", "remix", "sponsorship"], description: "License terms on every asset" },
-      { id: "ai-data-nav",        label: "Data for AI training", icon: BrainCircuit, href: "/ai-data",        keywords: ["ai", "dataset", "training", "policy"], description: "AI policy and data origin" },
-      { id: "monetization-nav",   label: "Monetization",         icon: Coins,        href: "/monetization",   keywords: ["marketplace", "sell", "royalties", "editions", "drops"], description: "Sales, royalties and revenue services" },
-      { id: "global-markets-nav", label: "Global markets",       icon: Globe,        href: "/global-markets", keywords: ["countries", "currencies", "cross-border", "near intents"], description: "Licenses and payments across borders" },
-      { id: "services-nav",       label: "All services",         icon: LayoutGrid,   href: "/services",       keywords: ["registry", "standard", "actions"], description: "Every Medialane service" },
+      { id: "tokenization-nav",   label: "Tokenization",         icon: Boxes,        href: "/tokenization",   keywords: ["register", "asset", "mint", "catalog"] },
+      { id: "ip-protection-nav",  label: "IP protection",        icon: Fingerprint,  href: "/ip-protection",  keywords: ["copyright", "berne", "authorship", "evidence"] },
+      { id: "licensing-nav",      label: "Content licensing",    icon: Scale,        href: "/licensing",      keywords: ["license", "creative commons", "remix", "sponsorship"] },
+      { id: "ai-data-nav",        label: "Data for AI training", icon: BrainCircuit, href: "/ai-data",        keywords: ["ai", "dataset", "training", "policy"] },
+      { id: "monetization-nav",   label: "Monetization",         icon: Coins,        href: "/monetization",   keywords: ["marketplace", "sell", "royalties", "editions", "drops"] },
+      { id: "global-markets-nav", label: "Global markets",       icon: Globe,        href: "/global-markets", keywords: ["countries", "currencies", "cross-border", "near intents"] },
+      { id: "services-nav",       label: "All services",         icon: LayoutGrid,   href: "/services",       keywords: ["registry", "standard", "actions"] },
     ],
   },
   {
     heading: "Launchpad",
     items: [
-      { id: "data-tokenization",   label: "Data Tokenization",   icon: Database, href: "/launchpad/data-tokenization",   keywords: ["catalog", "register", "license", "ip", "ai"], description: "Register a catalog or dataset" },
-      { id: "ip-ticketing",        label: "IP Ticketing",        icon: Ticket,   href: "/launchpad/ip-ticketing",        keywords: ["event", "pass", "entry", "admission"], description: "Send tickets to a list of recipients" },
-      { id: "certificate-emission", label: "Certificate Emission", icon: Award,   href: "/launchpad/certificate-emission", keywords: ["credential", "diploma", "badge", "soulbound"], description: "Send certificates to a list of recipients" },
+      { id: "data-tokenization",   label: "Data Tokenization",   icon: Database, href: "/launchpad/data-tokenization",   keywords: ["catalog", "register", "license", "ip", "ai"] },
+      { id: "ip-ticketing",        label: "IP Ticketing",        icon: Ticket,   href: "/launchpad/ip-ticketing",        keywords: ["event", "pass", "entry", "admission"] },
+      { id: "certificate-emission", label: "Certificate Emission", icon: Award,   href: "/launchpad/certificate-emission", keywords: ["credential", "diploma", "badge", "soulbound"] },
     ],
   },
   {
     heading: "Build",
     items: [
-      { id: "developers-nav", label: "Developers", icon: Code2, href: "/developers", keywords: ["api", "sdk", "integration", "build"], description: "API and SDK" },
-      { id: "agents-nav",     label: "AI agents",  icon: Bot,   href: "/agents",     keywords: ["x402", "agent", "pay-per-call"], description: "Calls and payments for agents" },
+      { id: "developers-nav", label: "Developers", icon: Code2, href: "/developers", keywords: ["api", "sdk", "integration", "build"] },
+      { id: "agents-nav",     label: "AI agents",  icon: Bot,   href: "/agents",     keywords: ["x402", "agent", "pay-per-call"] },
     ],
   },
   {
     heading: "Medialane",
     items: [
-      { id: "infrastructure-nav", label: "Open infrastructure", icon: Server, href: "/infrastructure", keywords: ["starknet", "contracts", "open source", "dao"], description: "Contracts, records and governance" },
-      { id: "lookup-nav",         label: "Look up an asset",    icon: Search, href: "/lookup",         keywords: ["verify", "check", "license", "record"], description: "An asset's license and AI policy" },
-      { id: "contact-nav",        label: "Contact",             icon: Mail,   href: "/contact",        keywords: ["talk", "partnership", "integration", "email"], description: "Write to Medialane" },
+      { id: "infrastructure-nav", label: "Open infrastructure", icon: Server, href: "/infrastructure", keywords: ["starknet", "contracts", "open source", "dao"] },
+      { id: "lookup-nav",         label: "Look up an asset",    icon: Search, href: "/lookup",         keywords: ["verify", "check", "license", "record"] },
+      { id: "contact-nav",        label: "Contact",             icon: Mail,   href: "/contact",        keywords: ["talk", "partnership", "integration", "email"] },
     ],
   },
   {

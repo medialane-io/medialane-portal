@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ClaimRail, ServiceFormShell } from "@medialane/ui";
-import { ArrowLeft, Coins, Loader2, Upload, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Loader2, Upload, type LucideIcon } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import type { LaunchpadTask } from "@/hooks/use-launchpad-run";
 import { runSize } from "@/lib/launchpad/run-size";
@@ -87,9 +87,6 @@ export function LaunchpadForm({
           <ClaimRail
             included={included}
             steps={steps.map((step) => step.title)}
-            trustIcon={Coins}
-            trustLead="One payment for the service."
-            trust="Credits it does not use come back to your balance."
           />
         }
       >

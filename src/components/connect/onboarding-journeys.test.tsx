@@ -195,7 +195,7 @@ describe("when the passkey step fails", () => {
     });
     await enterEmail("closed@example.com");
     await enterCode();
-    await waitFor(() => expect(screen.getByText(/The passkey prompt was closed|Passkeys aren't available/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/The passkey prompt was closed|regular browser window/)).toBeTruthy());
     expect(done).toEqual([]);
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(done).toEqual([{ celebrated: true }]));

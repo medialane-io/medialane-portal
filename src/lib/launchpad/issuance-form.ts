@@ -1,7 +1,7 @@
-import { uploadError } from "@medialane/ui/utils/upload-limits";
+import { uploadProblem } from "@/lib/upload-problem";
 
 export function imageRejectionReason(file: File): string | null {
-  return uploadError(file, "image");
+  return uploadProblem(file, "image");
 }
 
 export function maxSupplyFor(recipients: number, entered: string): string | null {

@@ -21,7 +21,7 @@ describe("parseCsv", () => {
 describe("placement follows the IP templates", () => {
   test("types with a document upload keep their file as a document", () => {
     expect(placementFor("Documents")).toBe("document");
-    expect(placementFor("Patents")).toBe("document");
+    expect(placementFor("Publications")).toBe("document");
   });
 
   test("audio and video are media, everything else is an image", () => {

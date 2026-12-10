@@ -54,10 +54,10 @@ export function GroupSection({
     <section className="space-y-4">
       <h2 className="text-lg font-semibold">{heading}</h2>
       <div className="flex gap-2">
-        <Button variant={group.mode === "existing" ? "default" : "outline"} size="sm" onClick={() => group.setMode("existing")} disabled={disabled}>
+        <Button variant={group.mode === "existing" ? "default" : "soft"} size="sm" onClick={() => group.setMode("existing")} disabled={disabled}>
           {words.existing}
         </Button>
-        <Button variant={group.mode === "new" ? "default" : "outline"} size="sm" onClick={() => group.setMode("new")} disabled={disabled}>
+        <Button variant={group.mode === "new" ? "default" : "soft"} size="sm" onClick={() => group.setMode("new")} disabled={disabled}>
           {words.fresh}
         </Button>
       </div>

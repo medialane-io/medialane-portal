@@ -49,8 +49,6 @@ export default function EmailSettingsPage() {
       <SettingsPage title="Email" subtitle="Used for account notices and signing back in.">
         <AccountSection
           icon={Mail}
-          iconColor="text-blue-600 dark:text-blue-400"
-          iconBg="bg-blue-500/10"
           title="Email"
           description="This is how you sign in on a new device."
         >
@@ -87,11 +85,11 @@ export default function EmailSettingsPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="min-w-0 truncate text-sm text-foreground">{status.email}</span>
                 {status.verified ? (
-                  <Badge variant="outline" className="gap-1 border-emerald-500/40 bg-emerald-500/10 text-[10px] text-emerald-600 dark:text-emerald-400">
+                  <Badge variant="soft" className="gap-1 border-emerald-500/40 bg-emerald-500/10 text-[10px] text-emerald-600 dark:text-emerald-400">
                     <CheckCircle2 className="h-3 w-3" /> Verified
                   </Badge>
                 ) : (
-                  <Badge variant="outline" className="gap-1 border-yellow-500/40 bg-yellow-500/10 text-[10px] text-yellow-700 dark:text-yellow-400">
+                  <Badge variant="soft" className="gap-1 border-yellow-500/40 bg-yellow-500/10 text-[10px] text-yellow-700 dark:text-yellow-400">
                     <Clock className="h-3 w-3" /> Not verified
                   </Badge>
                 )}
@@ -99,7 +97,7 @@ export default function EmailSettingsPage() {
               <div className="flex flex-wrap gap-2">
                 {!status.verified ? (
                   <Button
-                    variant="outline"
+                    variant="soft"
                     onClick={() => {
                       setCodeAlreadySent(false);
                       setDialogOpen(true);

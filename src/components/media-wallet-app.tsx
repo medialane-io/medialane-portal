@@ -10,7 +10,6 @@ import { resolveTokenImage } from "@/lib/utils";
 import { EXPLORER_URL } from "@/lib/constants";
 
 const EMAIL_BANNER = { href: "/settings/email", text: () => "Validate to access all the platform features" };
-const EXTERNAL_WALLET = { href: "https://starknet.medialane.io", label: "Use another Starknet wallet" };
 
 function useAccountEmail(): string | null {
   return useSession().session?.email ?? null;
@@ -23,7 +22,6 @@ export function MediaWalletApp() {
       resolveImage={resolveTokenImage}
       explorerUrl={EXPLORER_URL}
       emailBanner={EMAIL_BANNER}
-      externalWallet={EXTERNAL_WALLET}
       useWalletSession={useWalletNativeSession}
       useWriteAction={useWalletWriteAction}
       useEmailStatus={useEmailVerificationStatus}
