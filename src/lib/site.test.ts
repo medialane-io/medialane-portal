@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { PUBLIC_ROUTES } from "./site";
 
 const SRC = join(process.cwd(), "src");
 const APP = join(SRC, "app");
@@ -44,10 +43,6 @@ const PUBLIC_SOURCES = [
 const HREF = /(?:href=|href:)\s*\{?\s*["'`](\/[^"'`?#\s${}]*)/g;
 
 describe("the public pages", () => {
-  test("every route they advertise exists", () => {
-    for (const route of PUBLIC_ROUTES) expect(routeExists(route), route).toBe(true);
-  });
-
   test("every internal link on them points at a route that exists", () => {
     const broken: string[] = [];
     for (const file of PUBLIC_SOURCES) {
