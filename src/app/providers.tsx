@@ -16,7 +16,7 @@ import { HeaderWalletTrigger } from "@/components/nav-wallet-trigger";
 import { MediaWalletApp } from "@/components/media-wallet-app";
 import { walletConsent } from "@/lib/wallet/client";
 import { SiteFooter } from "@medialane/ui/site-footer";
-import { MEDIALANE_PORTAL_URL } from "@medialane/ui/data/site-footer";
+import { PORTAL_FOOTER_LINK_GROUPS } from "@medialane/ui/data/site-footer";
 
 const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 
@@ -58,7 +58,7 @@ function MainShell({ children }: { children: React.ReactNode }) {
           <HeaderWalletTrigger />
         </div>
         <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
-        <SiteFooter siteUrl={MEDIALANE_PORTAL_URL} />
+        <SiteFooter linkGroups={PORTAL_FOOTER_LINK_GROUPS} />
       </div>
     </>
   );
