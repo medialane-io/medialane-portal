@@ -40,7 +40,7 @@ export default function AiDataPage() {
                 <li
                   key={policy.name}
                   style={{ background: `hsl(var(${policy.hue}))` }}
-                  className="rounded-full px-6 py-3 text-center font-display text-lg font-semibold text-white shadow-[0_14px_40px_-14px_rgba(0,0,0,0.7)]"
+                  className="rounded-full px-6 py-3 text-center font-display text-lg font-semibold text-white"
                 >
                   {policy.name}
                 </li>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Coins, Handshake, Layers, PackageOpen, Ticket, Users, type LucideIcon } from "lucide-react";
 import { Heading, Text } from "@/components/site/content";
-import { BigFigure, Chips, DotList, Flow, GlowHeader, IconCard, Page, Photo, Stage, Wide, type Hue } from "@/components/site/visuals";
+import { BigFigure, Chips, DotList, Flow, CenteredHeader, IconCard, Page, Photo, Stage, Wide, type Hue } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 
 const title = "Monetization";
@@ -53,9 +53,9 @@ const REVENUE_SERVICES: { icon: LucideIcon; hue: Hue; title: string; description
 export default function MonetizationPage() {
   return (
     <Page>
-      <GlowHeader title={title} description={description} hue="orange">
+      <CenteredHeader title={title} description={description}>
         <Chips items={CURRENCIES} hue="orange" label="Currencies" />
-      </GlowHeader>
+      </CenteredHeader>
 
       <Wide className="space-y-14">
         <Stage hue="orange" className="px-6 py-12 sm:px-12 lg:py-16">

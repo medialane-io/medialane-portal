@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Heading } from "@/components/site/content";
-import { IconCard, Page, RaysHero, Wide, type Hue } from "@/components/site/visuals";
+import { IconCard, Page, CenteredHero, Wide, type Hue } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { DOCS_URL } from "@/lib/site";
 
@@ -90,7 +90,7 @@ const GROUPS: { title: string; hue: Hue; items: Item[] }[] = [
 export default function InfrastructurePage() {
   return (
     <Page>
-      <RaysHero title={title} description={description} compact />
+      <CenteredHero title={title} description={description} compact />
       {GROUPS.map((group) => (
         <Wide key={group.title} className="space-y-10">
           <Heading title={group.title} />

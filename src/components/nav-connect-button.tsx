@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useNavCommandMenu } from "@medialane/ui";
+import { useNavCommandMenu, ActionButton } from "@medialane/ui";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { useMediaWallet } from "@medialane/ui";
 import { UserShieldIcon } from "@/components/icons/user-shield-icon";
@@ -14,16 +14,12 @@ export function NavConnectButton() {
   if (!hasWallet) {
     return (
       <span className="flex shrink-0 items-center gap-2 text-[10px] text-muted-foreground/50">
-        <div className="btn-border-animated rounded-lg p-[1px]">
-          <Link
-            href="/connect"
-            onClick={closeMenu}
-            className="flex items-center gap-1.5 rounded-[7px] bg-transparent px-2.5 py-1 text-[11px] font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98]"
-          >
-            <UserShieldIcon className="h-3 w-3" />
+        <ActionButton solid small asChild>
+          <Link href="/connect" onClick={closeMenu}>
+            <UserShieldIcon className="h-3.5 w-3.5" />
             Connect
           </Link>
-        </div>
+        </ActionButton>
         <Kbd />
       </span>
     );

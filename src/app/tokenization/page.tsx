@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Code, FileText, Layers, MonitorSmartphone } from "lucide-react";
 import { Heading, Text, TextLink } from "@/components/site/content";
-import { Chips, GlowHeader, IconCard, Page, Photo, RecordCard, Stage, Wide } from "@/components/site/visuals";
+import { Chips, CenteredHeader, IconCard, Page, Photo, RecordCard, Stage, Wide } from "@/components/site/visuals";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { assetRecord } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
@@ -24,9 +24,9 @@ export default async function TokenizationPage() {
 
   return (
     <Page>
-      <GlowHeader title={title} description={description} hue="blue">
+      <CenteredHeader title={title} description={description}>
         <Chips items={FILE_TYPES} hue="blue" label="Files that can be tokenized" />
-      </GlowHeader>
+      </CenteredHeader>
 
       <Wide>
         <section className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">

@@ -2,7 +2,7 @@ import { Bot, CircleDollarSign, FileText, Globe, Rocket, Scale, ShieldCheck, typ
 import { CodeSample } from "@/components/site/code-sample";
 import type { ReactNode } from "react";
 import { Heading, Text, TextLink } from "@/components/site/content";
-import { Band, Chips, Flow, IconCard, Page, Photo, RaysHero, RecordCard, Stage, Wide, type Hue } from "@/components/site/visuals";
+import { Band, Chips, Flow, IconCard, Page, Photo, CenteredHero, RecordCard, Stage, Wide, type Hue } from "@/components/site/visuals";
 import { LIST_COLLECTIONS } from "@/lib/code-samples";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { assetRecord, liveFigures } from "@/lib/live-data";
@@ -82,11 +82,11 @@ export async function HomePage() {
 
   return (
     <Page>
-      <RaysHero title={HOME_TITLE} description={HOME_DESCRIPTION}>
+      <CenteredHero title={HOME_TITLE} description={HOME_DESCRIPTION}>
         <div className="flex justify-center">
           <Chips items={totals} hue="purple" label="Medialane today" />
         </div>
-      </RaysHero>
+      </CenteredHero>
 
       <Wide>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
