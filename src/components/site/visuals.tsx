@@ -37,10 +37,10 @@ const LEAD = "text-pretty text-lg leading-normal sm:text-xl";
 
 /* Headers. Each page uses one of these, and no two neighbouring subjects share one. */
 
-export function RaysHero({ title, description, compact = false, children }: { title: string; description: string; compact?: boolean; children?: ReactNode }) {
+export function CenteredHero({ title, description, compact = false, children }: { title: string; description: string; compact?: boolean; children?: ReactNode }) {
   return (
-    <header className="rays">
-      <div className={`${WIDE} relative flex ${compact ? "min-h-[30rem] lg:min-h-[36rem]" : "min-h-[min(88svh,52rem)]"} flex-col items-center justify-center pb-20 pt-32 text-center lg:pt-40`}>
+    <header>
+      <div className={`${WIDE} flex ${compact ? "min-h-[30rem] lg:min-h-[36rem]" : "min-h-[min(88svh,52rem)]"} flex-col items-center justify-center pb-20 pt-32 text-center lg:pt-40`}>
         <h1 className={`${TITLE} max-w-4xl text-balance text-foreground`}>{title}</h1>
         <p className={`${LEAD} mt-7 max-w-3xl text-foreground/70`}>{description}</p>
         {children ? <div className="mt-12 w-full">{children}</div> : null}
@@ -49,9 +49,9 @@ export function RaysHero({ title, description, compact = false, children }: { ti
   );
 }
 
-export function GlowHeader({ title, description, hue = "purple", children }: { title: string; description: string; hue?: Hue; children?: ReactNode }) {
+export function CenteredHeader({ title, description, children }: { title: string; description: string; children?: ReactNode }) {
   return (
-    <header className="glow-head" style={hueVar(hue)}>
+    <header>
       <div className={`${WIDE} flex flex-col items-center pb-16 pt-36 text-center lg:pb-24 lg:pt-48`}>
         <h1 className={`${TITLE} max-w-4xl text-balance text-foreground`}>{title}</h1>
         <p className={`${LEAD} mt-6 max-w-2xl text-foreground/70`}>{description}</p>
@@ -241,7 +241,7 @@ export function DotList({ items }: { items: readonly { title: string; descriptio
     <ul className="space-y-7">
       {items.map((item) => (
         <li key={item.title} style={hueVar(item.hue)} className="grid grid-cols-[0.75rem_1fr] gap-x-4">
-          <span aria-hidden className="mt-2 h-2.5 w-2.5 rounded-full bg-[hsl(var(--h))] shadow-[0_0_0_4px_hsl(var(--h)/0.18)]" />
+          <span aria-hidden className="mt-2 h-2.5 w-2.5 rounded-full bg-[hsl(var(--h))]" />
           <div className="space-y-1">
             <h3 className="font-display text-lg font-semibold text-foreground">{item.href ? <TextLink href={item.href}>{item.title}</TextLink> : item.title}</h3>
             <p className="max-w-2xl text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{item.description}</p>
@@ -277,7 +277,7 @@ export function Steps({ steps }: { steps: readonly { title: string; description:
 export function BigFigure({ value, children }: { value: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-10">
-      <p className="gradient-text-full font-display text-[6rem] font-semibold leading-none tabular-nums sm:text-[9rem]">{value}</p>
+      <p className="font-display text-primary text-[6rem] font-semibold leading-none tabular-nums sm:text-[9rem]">{value}</p>
       <p className="max-w-md text-pretty pb-3 text-[1.0625rem] leading-relaxed text-foreground/70">{children}</p>
     </div>
   );
@@ -382,10 +382,10 @@ export function Flow({ label, nodes }: { label: string; nodes: readonly FlowNode
   );
 }
 
-/** A rounded panel with a soft glow, for diagrams and the record card. */
+/** A rounded panel with a brand-colored border, for diagrams and the record card. */
 export function Stage({ hue = "blue", children, className = "" }: { hue?: Hue; children: ReactNode; className?: string }) {
   return (
-    <div style={hueVar(hue)} className={`stage ${className}`}>
+    <div style={hueVar(hue)} className={`panel hue-border relative overflow-hidden ${className}`}>
       {children}
     </div>
   );
