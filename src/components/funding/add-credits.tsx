@@ -172,7 +172,7 @@ export function AddCredits({ balance, onCredited }: { balance: number | undefine
               role="radio"
               aria-checked={symbol === token}
               size="sm"
-              variant={symbol === token ? "default" : "outline"}
+              variant={symbol === token ? "default" : "soft"}
               disabled={busy}
               onClick={() => { setToken(symbol); setShortAtPayment(null); }}
             >

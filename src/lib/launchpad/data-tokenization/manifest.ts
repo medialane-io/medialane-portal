@@ -1,7 +1,8 @@
 import { IP_TYPES, type IPType } from "@medialane/ui/data/ip";
 import { IP_TEMPLATES } from "@medialane/ui/data/ip-templates";
 import { MAX_UPLOAD_BYTES, RESERVED_TRAITS, formatFileSize } from "@medialane/sdk";
-import { UPLOAD_LIMITS, uploadError } from "@medialane/ui/utils/upload-limits";
+import { UPLOAD_LIMITS } from "@medialane/ui/utils/upload-limits";
+import { uploadProblem } from "@/lib/upload-problem";
 
 const MAX_ITEMS = 500;
 const MAX_TRAITS = 20;
@@ -84,7 +85,7 @@ export function parseCsv(text: string): string[][] {
 function fileProblem(file: File, placement: Placement): string | null {
   if (file.size > MAX_UPLOAD_BYTES) return `${file.name} is larger than ${formatFileSize(MAX_UPLOAD_BYTES)}`;
   if (placement === "animation") return ANIMATION_TYPES.includes(file.type) ? null : `${file.name} needs to be an audio or video file`;
-  const problem = uploadError(file, placement);
+  const problem = uploadProblem(file, placement);
   return problem ? `${file.name}: ${problem}` : null;
 }
 

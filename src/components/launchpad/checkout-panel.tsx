@@ -102,7 +102,7 @@ export function CheckoutPanel({
           {busy === "credits" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
           Pay with credits
         </Button>
-        <Button variant="outline" onClick={payFromWallet} disabled={busy !== null || !signer}>
+        <Button variant="soft" onClick={payFromWallet} disabled={busy !== null || !signer}>
           {busy === "wallet" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
           {shortfall > 0 ? "Pay the difference from your wallet" : "Pay from your wallet"}
         </Button>

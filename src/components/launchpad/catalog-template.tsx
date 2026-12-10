@@ -20,7 +20,7 @@ function downloadTemplate() {
 
 export function CatalogTemplateButton() {
   return (
-    <Button variant="outline" size="sm" onClick={downloadTemplate}>
+    <Button variant="soft" size="sm" onClick={downloadTemplate}>
       <Download className="mr-2 h-4 w-4" />
       Download the template
     </Button>

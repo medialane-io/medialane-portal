@@ -100,7 +100,7 @@ export function LinkDeviceContent() {
                 <div className="rounded-xl bg-muted/50 p-3">
                   <p className="break-all font-mono text-xs text-muted-foreground">{code}</p>
                 </div>
-                <Button variant="outline" size="sm" className="mt-2" onClick={copy}>
+                <Button variant="soft" size="sm" className="mt-2" onClick={copy}>
                   {copied ? <Check className="h-4 w-4 mr-1" /> : <Copy className="h-4 w-4 mr-1" />}
                   {copied ? "Copied" : "Copy code"}
                 </Button>

@@ -331,7 +331,7 @@ function GuardianFlow({ onBack }: { onBack: () => void }) {
       {err && <p className="text-xs text-destructive">{err}</p>}
 
       {!escape && (
-        <Button onClick={checkStatus} disabled={!targetAddress.trim()} variant="outline" className="w-full">
+        <Button onClick={checkStatus} disabled={!targetAddress.trim()} variant="soft" className="w-full">
           Check status
         </Button>
       )}

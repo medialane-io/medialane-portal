@@ -22,7 +22,7 @@ export function MissingKeyNotice({ returnTo }: { returnTo: string }) {
         <Button asChild>
           <Link href={`/link-device?redirect_url=${encodeURIComponent(returnTo)}`}>Approve this device</Link>
         </Button>
-        <Button asChild variant="outline">
+        <Button asChild variant="soft">
           <Link href="/recover">Use a recovery key</Link>
         </Button>
       </div>

@@ -86,7 +86,7 @@ export function ApiKeys() {
             </code>
             <Button
               size="sm"
-              variant="outline"
+              variant="soft"
               onClick={() => {
                 navigator.clipboard.writeText(plaintext);
                 toast.success("Copied");
