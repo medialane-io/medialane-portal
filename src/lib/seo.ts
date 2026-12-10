@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://portal.medialane.io").replace(/\/$/, "");
 
-export function absoluteUrl(path = "/"): string {
+function absoluteUrl(path = "/"): string {
   if (/^https?:\/\//i.test(path)) return path;
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return `${APP_URL}${normalized}`;

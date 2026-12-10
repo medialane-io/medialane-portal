@@ -1,0 +1,12 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /settings
+Disallow: /link-device
+Disallow: /recover
+Disallow: /connect
+Disallow: /wallet-onboarding
+Disallow: /verify
+Disallow: /account
+
+Sitemap: https://portal.medialane.io/sitemap.xml
