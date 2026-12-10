@@ -10,7 +10,7 @@ export interface SessionWallet {
   walletAddress: string;
 }
 
-export const isEmailAddress = (value: string): boolean => z.string().email().safeParse(value).success;
+export const isEmailAddress = (value: string): boolean => z.email().safeParse(value).success;
 
 const sameAddress = (a: string, b: string): boolean => normalizeWalletAddress(a) === normalizeWalletAddress(b);
 

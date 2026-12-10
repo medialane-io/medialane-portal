@@ -19,7 +19,7 @@ const SERVICES: { icon: LucideIcon; hue: Hue; title: string; href: string; descr
     title: "Tokenization",
     href: "/tokenization",
     description:
-      "Any file can be registered as an asset: images, audio, video, documents, software, 3D models and datasets. The asset records its name, file, author, date, license and AI policy when it is created, and it follows the ERC-721 or ERC-1155 standard, so other marketplaces and wallets display it.",
+      "Images, audio, video and documents can be registered as assets. Each asset records its name, file, author, date, license and AI policy when it is created, and it follows the ERC-721 or ERC-1155 standard, so other marketplaces and wallets display it.",
   },
   {
     icon: ShieldCheck,

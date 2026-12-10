@@ -1,7 +1,7 @@
 import type { ConfirmResult } from "@medialane/sdk";
 import { MissingFilesError, throwIfAborted, untilConfirmed, type PollDeps } from "./engine";
 
-export type SharedEvent = { kind: "collection" } | { kind: "batch"; index: number } | { kind: "confirming" };
+type SharedEvent = { kind: "collection" } | { kind: "batch"; index: number } | { kind: "confirming" };
 
 export interface SharedStepOptions {
   deps: PollDeps & { sponsored(base: string): Promise<string> };

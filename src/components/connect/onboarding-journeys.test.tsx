@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from "bun:test";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MedialaneApiError } from "@medialane/sdk";
+import { MedialaneApiError, type WalletRecovery } from "@medialane/sdk";
 
 const WALLET = "0x01575d29b83d7828cd1d833ef785083b809adeb187b6ac14aab21db568f2bf02";
 
 const api = { account: { emailExists: mock<(email: string) => Promise<boolean>>(async () => false), requestEmailCode: mock<(email: string) => Promise<object>>(async () => ({})), verifyEmailCode: mock<(email: string, code: string) => Promise<object>>(async () => ({})), upsertMyWallet: mock<(token: string, body: object) => Promise<object>>(async () => ({})), sessionWallet: () => getSessionWallet(), walletRecovery: mock(async () => recoveryStatus), contactSupport: mock(async () => ({})) } };
-const NO_RECOVERY = { enabled: false, state: "none", readyAt: null, securityPeriod: null, newOwnerGuid: null, guardianPubkey: null };
-let recoveryStatus: typeof NO_RECOVERY & { enabled: boolean; securityPeriod: number | null } = NO_RECOVERY;
+const NO_RECOVERY: WalletRecovery = { enabled: false, state: "none", readyAt: null, securityPeriod: null, newOwnerGuid: null, guardianPubkey: null };
+let recoveryStatus: WalletRecovery = NO_RECOVERY;
 const completeDeployment = mock<(onStep: (s: string) => void, opts?: { replace?: boolean }) => Promise<{ sealed: object }>>(async () => ({ sealed: {} }));
 const getSessionWallet = mock<() => Promise<{ walletAddress: string; needsKeySetup: boolean } | null>>(async () => null);
 let localAddress: string | null = null;
