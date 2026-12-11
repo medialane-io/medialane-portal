@@ -130,10 +130,6 @@ export default async function LicensingPage() {
       <AsideHeader
         title={title}
         description={description}
-        actions={[
-          { label: "Create an asset", href: CONSUMER_APP_URL },
-          { label: "Look up an asset", href: "/lookup" },
-        ]}
         aside={<RecordCard record={record} />}
       />
 

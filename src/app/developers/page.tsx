@@ -69,10 +69,6 @@ export default async function DevelopersPage() {
       <AsideHeader
         title={title}
         description={description}
-        actions={[
-          { label: "Create an API key", href: "/account" },
-          { label: "API reference", href: `${DOCS_URL}/dev/api` },
-        ]}
         aside={
           <div className="w-full max-w-[36rem]">
             <CodeSample samples={LIST_COLLECTIONS} />

@@ -177,13 +177,6 @@ export default function ServicesPage() {
           <div>
             <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.025em] text-foreground sm:text-6xl lg:text-7xl">{title}</h1>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-normal text-foreground/70 sm:text-xl">{description}</p>
-            <Actions
-              className="mt-9"
-              items={[
-                { label: "Open the Launchpad", href: "/launchpad" },
-                { label: "Use the API", href: "/developers" },
-              ]}
-            />
           </div>
           <nav aria-label="Service groups" className="surface p-3">
             <ul>

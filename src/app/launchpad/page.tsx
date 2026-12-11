@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Building2, Layers, PauseCircle, UserPlus } from "lucide-react";
 import { Heading, TextLink } from "@/components/site/content";
 import { RunsList } from "@/components/launchpad/runs-list";
-import { Actions, IconCard, ImageCard, LeftHeader, NextStep, Page, PlainTerms, Wide } from "@/components/site/visuals";
+import { IconCard, ImageCard, LeftHeader, NextStep, Page, PlainTerms, Wide } from "@/components/site/visuals";
 import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { CONSUMER_APP_URL } from "@/lib/site";
@@ -23,14 +23,7 @@ const KEYS = Object.keys(LAUNCHPAD_ABOUT) as (keyof typeof LAUNCHPAD_ABOUT)[];
 export default function LaunchpadPage() {
   return (
     <Page>
-      <LeftHeader title={title} description={description}>
-        <Actions
-          items={[
-            { label: "Register a catalog", href: LAUNCHPAD_ABOUT.dataTokenization.service.href },
-            { label: "Contact the team", href: "/contact" },
-          ]}
-        />
-      </LeftHeader>
+      <LeftHeader title={title} description={description} />
 
       <Wide>
         <RunsList />

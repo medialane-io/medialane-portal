@@ -95,10 +95,6 @@ export default async function TokenizationPage() {
       <AsideHeader
         title={title}
         description={description}
-        actions={[
-          { label: "Register a work", href: CONSUMER_APP_URL },
-          { label: "Register a catalog", href: "/launchpad/data-tokenization" },
-        ]}
         aside={
           typeof record === "string" ? (
             <IconCard icon={Layers} hue="blue" title="A permanent record" description="Title, file, creator, date, license and AI policy, fixed at creation." />

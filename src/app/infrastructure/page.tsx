@@ -103,10 +103,6 @@ export default function InfrastructurePage() {
       <AsideHeader
         title={title}
         description={description}
-        actions={[
-          { label: "Build with the API", href: "/developers" },
-          { label: "Explore services", href: "/services" },
-        ]}
         aside={
           <ol aria-label="The Medialane stack" className="w-full max-w-[32rem] space-y-2.5">
             {LAYERS.map((layer) => {

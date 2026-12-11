@@ -136,10 +136,6 @@ export default function AiDataPage() {
       <AsideHeader
         title={title}
         description={description}
-        actions={[
-          { label: "Register a dataset", href: "/launchpad/data-tokenization" },
-          { label: "For AI agents", href: "/agents" },
-        ]}
         aside={
           <div className="scene-hero on-dark w-full max-w-[32rem] rounded-[1.75rem] p-7 sm:p-9">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">Record of one item</p>

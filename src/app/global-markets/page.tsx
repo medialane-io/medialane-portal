@@ -3,7 +3,6 @@ import { ArrowLeftRight, Bot, Clock, Coins, DoorOpen, Globe, Image as ImageIcon,
 import { Heading } from "@/components/site/content";
 import { AsideHeader, Band, IconCard, Page, Steps, Wide } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Global markets";
 const description =
@@ -48,10 +47,6 @@ export default function GlobalMarketsPage() {
       <AsideHeader
         title={title}
         description={description}
-        actions={[
-          { label: "Explore the marketplace", href: CONSUMER_APP_URL },
-          { label: "Monetization", href: "/monetization" },
-        ]}
         aside={
           <ul className="scene-hero on-dark grid w-full max-w-[34rem] gap-6 rounded-[2rem] p-8 sm:grid-cols-2 sm:p-10">
             {ALWAYS_ON.map(({ icon: Icon, title: name, text }) => (

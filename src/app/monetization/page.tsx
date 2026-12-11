@@ -105,10 +105,6 @@ export default function MonetizationPage() {
       <AsideHeader
         title={title}
         description={description}
-        actions={[
-          { label: "Start selling", href: CONSUMER_APP_URL },
-          { label: "Talk to us", href: "/contact" },
-        ]}
         aside={
           <div className="scene-hero on-dark w-full max-w-[32rem] rounded-[1.75rem] p-7 sm:p-9">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">Every sale</p>

@@ -160,10 +160,6 @@ export async function HomePage() {
       <SceneHero
         title={HOME_TITLE}
         description={HOME_LEAD}
-        actions={[
-          { label: "Start creating", href: CONSUMER_APP_URL },
-          { label: "Build with the API", href: "/developers" },
-        ]}
       >
         {totals.length ? (
           <dl aria-label="Medialane today" className="flex justify-center gap-12 sm:gap-20">
