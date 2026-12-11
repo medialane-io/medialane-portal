@@ -4,7 +4,7 @@ import {
   KeyRound, Wallet, Settings, Smartphone, ShieldCheck,
   BookOpen, FileText, ScrollText, Tag, Mail,
   Globe, LayoutGrid, Code2, Bot, Server,
-  Search, Coins, Scale, Fingerprint, BrainCircuit, Boxes,
+  Search, Coins, Scale, Fingerprint, BrainCircuit, Boxes, BookA,
 } from "lucide-react";
 
 export const NAV_COMMANDS: NavCommandGroup[] = [
@@ -24,7 +24,7 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
       { id: "licensing-nav",      label: "Content licensing",    icon: Scale,        href: "/licensing",      keywords: ["license", "creative commons", "remix", "sponsorship"] },
       { id: "ai-data-nav",        label: "Data for AI training", icon: BrainCircuit, href: "/ai-data",        keywords: ["ai", "dataset", "training", "policy"] },
       { id: "monetization-nav",   label: "Monetization",         icon: Coins,        href: "/monetization",   keywords: ["marketplace", "sell", "royalties", "editions", "drops"] },
-      { id: "global-markets-nav", label: "Global markets",       icon: Globe,        href: "/global-markets", keywords: ["countries", "currencies", "cross-border", "near intents"] },
+      { id: "global-markets-nav", label: "Global markets",       icon: Globe,        href: "/global-markets", keywords: ["onchain", "digital assets", "marketplace", "trade", "censorship resistant"] },
       { id: "services-nav",       label: "All services",         icon: LayoutGrid,   href: "/services",       keywords: ["registry", "standard", "actions"] },
     ],
   },
@@ -46,7 +46,7 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
   {
     heading: "Medialane",
     items: [
-      { id: "infrastructure-nav", label: "Open infrastructure", icon: Server, href: "/infrastructure", keywords: ["starknet", "contracts", "open source", "dao"] },
+      { id: "infrastructure-nav", label: "Open infrastructure", icon: Server, href: "/infrastructure", keywords: ["services", "api", "protocols", "open source", "dao"] },
       { id: "lookup-nav",         label: "Look up an asset",    icon: Search, href: "/lookup",         keywords: ["verify", "check", "license", "record"] },
       { id: "contact-nav",        label: "Contact",             icon: Mail,   href: "/contact",        keywords: ["talk", "partnership", "integration", "email"] },
     ],
@@ -64,6 +64,7 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
   {
     heading: "Learn",
     items: [
+      { id: "glossary", label: "Glossary", icon: BookA,     href: "/glossary", keywords: ["terms", "definitions", "what is", "meaning"] },
       { id: "docs",    label: "Docs",    icon: BookOpen,   href: "https://docs.medialane.io", keywords: ["documentation", "guide", "api", "reference"] },
       { id: "terms",   label: "Terms",   icon: FileText,   href: "https://docs.medialane.io/guidelines/terms",   keywords: ["legal", "conditions"] },
       { id: "privacy", label: "Privacy", icon: ScrollText, href: "https://docs.medialane.io/guidelines/privacy", keywords: ["legal", "data"] },

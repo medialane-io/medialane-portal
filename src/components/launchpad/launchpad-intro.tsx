@@ -1,11 +1,9 @@
 "use client";
 
-import { CostCalculator } from "@/components/site/cost-calculator";
 import { Heading, MoreLink } from "@/components/site/content";
 import { MediaHeader, Page, Steps, Wide } from "@/components/site/visuals";
 import { MissingKeyNotice, useMissingKey } from "@/components/wallet/missing-key-notice";
 import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
-import type { PricingRule } from "@/lib/pricing-groups";
 import { CatalogTemplateButton } from "./catalog-template";
 
 const CATALOG_COLUMNS = [
@@ -15,7 +13,7 @@ const CATALOG_COLUMNS = [
   { title: "image", description: "The name of a cover image, for items that are not images." },
 ];
 
-export function LaunchpadIntro({ about: key, rules, returnTo }: { about: keyof typeof LAUNCHPAD_ABOUT; rules: PricingRule[]; returnTo?: string }) {
+export function LaunchpadIntro({ about: key, returnTo }: { about: keyof typeof LAUNCHPAD_ABOUT; returnTo?: string }) {
   const about = LAUNCHPAD_ABOUT[key];
   const missingKey = useMissingKey();
   const back = returnTo ?? about.service.href;
@@ -37,8 +35,8 @@ export function LaunchpadIntro({ about: key, rules, returnTo }: { about: keyof t
       </Wide>
       {about.estimate === "data-tokenization" ? (
         <Wide>
-          <section className="panel grid gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-20">
-            <Heading title="Prepare your catalog">
+          <section className="surface grid gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-20">
+            <Heading title="Prepare the catalog">
               The catalog is a CSV file with one row per item. Other columns, such as Author, are recorded as details of the item.
             </Heading>
             <div>
@@ -52,14 +50,6 @@ export function LaunchpadIntro({ about: key, rules, returnTo }: { about: keyof t
               </dl>
               <CatalogTemplateButton />
             </div>
-          </section>
-        </Wide>
-      ) : null}
-      {rules.length > 0 ? (
-        <Wide>
-          <section className="panel space-y-8 p-6 sm:p-10">
-            <Heading title="Cost estimate" />
-            <CostCalculator rules={rules} service={about.estimate} />
           </section>
         </Wide>
       ) : null}

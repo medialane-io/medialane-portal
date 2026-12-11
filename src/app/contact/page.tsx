@@ -6,7 +6,7 @@ import { ProjectBrief } from "@/components/site/project-brief";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 const title = "Contact";
-const description = `Write to ${CONTACT_EMAIL} about your project, an integration or a partnership.`;
+const description = `Write to ${CONTACT_EMAIL} about a project, an integration or a partnership.`;
 
 export const metadata: Metadata = {
   title,
@@ -20,8 +20,8 @@ export default function ContactPage() {
     <Page>
       <SimpleHeader title={title} description={description} />
       <Wide narrow>
-        <div className="panel p-6 sm:p-10 lg:p-14">
-          <Stacked title="Project brief" description="Fill in what you know. The message opens in your mail app, ready to review and send.">
+        <div className="surface p-6 sm:p-10 lg:p-14">
+          <Stacked title="Project brief" description="The brief opens as an email in the default mail app, ready to review and send.">
             <ProjectBrief />
           </Stacked>
         </div>

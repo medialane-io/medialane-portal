@@ -3,7 +3,6 @@ import { MedialaneApiError, assetHref } from "@medialane/sdk";
 import { ipfsToHttp } from "@medialane/ui/utils/ipfs";
 import { IPFS_GATEWAY, MEDIALANE_BACKEND_URL } from "@/lib/constants";
 import { getMedialaneClient } from "@/lib/medialane-client";
-import type { MdlnTier } from "@/lib/mdln-tiers";
 import type { PricingRule } from "@/lib/pricing-groups";
 import { CONSUMER_APP_URL } from "@/lib/site";
 
@@ -13,7 +12,6 @@ const IMAGE_WIDTH = 800;
 
 export interface PricingResponse {
   creditsPerUsdc: number;
-  mdln?: { tiers: MdlnTier[] };
   pricing: { default: number; rules: PricingRule[] };
 }
 

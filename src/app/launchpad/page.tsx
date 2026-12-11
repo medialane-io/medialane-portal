@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import { Building2, Layers, PauseCircle, UserPlus } from "lucide-react";
 import { Heading, TextLink } from "@/components/site/content";
 import { RunsList } from "@/components/launchpad/runs-list";
-import { DotList, ImageCard, LeftHeader, Page, Wide } from "@/components/site/visuals";
+import { Actions, IconCard, ImageCard, LeftHeader, NextStep, Page, PlainTerms, Wide } from "@/components/site/visuals";
 import { LAUNCHPAD_ABOUT } from "@/lib/launchpad/about";
-import { startingCost } from "@/lib/launchpad/example";
-import { livePricing } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Launchpad";
-const description = "The portal's Launchpad offers Data Tokenization, IP Ticketing and Certificate Emission.";
+const description =
+  "Tools for organizations that create digital assets at volume: whole catalogs and datasets, event tickets and certificates, from one portal account and without writing code.";
 
 export const metadata: Metadata = {
   title,
@@ -18,41 +18,39 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane Launchpad" }),
 };
 
-const NOTES = [
-  { title: "Recipients", description: "Recipients who have no wallet get one along with their ticket or certificate.", hue: "maeve" as const },
-  {
-    title: "Cost and progress",
-    description: (
-      <>
-        The cost appears in credits before payment, and the <TextLink href="/pricing">pricing</TextLink> lists each action. Progress is saved, so a service can
-        be paused and resumed, and more items or recipients can be added to the same collection later.
-      </>
-    ),
-    hue: "orange" as const,
-  },
-  { title: "Collections", description: "Each collection is a contract owned by its creator, and anyone can create one.", hue: "blue" as const },
-  {
-    title: "Launchpad on medialane.io",
-    description: (
-      <>
-        The Launchpad on <TextLink href={CONSUMER_APP_URL}>medialane.io</TextLink> offers single works, limited editions, remixes, collections, drops, coins, POP
-        certificates, tickets, clubs and sponsorship.
-      </>
-    ),
-    hue: "purple" as const,
-  },
-];
+const KEYS = Object.keys(LAUNCHPAD_ABOUT) as (keyof typeof LAUNCHPAD_ABOUT)[];
 
-export default async function LaunchpadPage() {
-  const rules = (await livePricing())?.pricing.rules ?? [];
-
+export default function LaunchpadPage() {
   return (
     <Page>
-      <LeftHeader title={title} description={description} />
-      <Wide className="space-y-16">
+      <LeftHeader title={title} description={description}>
+        <Actions
+          items={[
+            { label: "Register a catalog", href: LAUNCHPAD_ABOUT.dataTokenization.service.href },
+            { label: "Contact the team", href: "/contact" },
+          ]}
+        />
+      </LeftHeader>
+
+      <Wide>
         <RunsList />
+      </Wide>
+
+      <PlainTerms title="What the Launchpad does">
+        <p>
+          Creating one digital asset is simple. Creating thousands, or sending one to every attendee of an event, is a project. The Launchpad turns that
+          project into a guided process: upload the material, set the terms once, review, and approve.
+        </p>
+        <p>
+          <strong>Every asset belongs to the organization or to its recipients, never to Medialane.</strong> Each one carries its own permanent record, and
+          the work is paid with credits, with the total shown before anything is created.
+        </p>
+      </PlainTerms>
+
+      <Wide className="space-y-10">
+        <Heading title="Three services" />
         <div className="grid gap-5 lg:grid-cols-3">
-          {(Object.keys(LAUNCHPAD_ABOUT) as (keyof typeof LAUNCHPAD_ABOUT)[]).map((key) => {
+          {KEYS.map((key) => {
             const about = LAUNCHPAD_ABOUT[key];
             return (
               <ImageCard
@@ -61,17 +59,18 @@ export default async function LaunchpadPage() {
                 title={about.service.label}
                 href={about.service.href}
                 description={
-                  <div className="space-y-4">
+                  <div className="space-y-5">
                     <p>{about.description}</p>
-                    <dl className="space-y-3">
+                    <dl className="space-y-4">
                       {[
-                        { label: "You provide", value: about.provide },
-                        { label: "Created", value: about.created },
-                        { label: "Cost", value: startingCost(about.estimate, rules) ?? "Shown before payment" },
+                        { label: "For", value: about.audience },
+                        { label: "Example", value: about.example },
+                        { label: "Input", value: about.provide },
+                        { label: "Result", value: about.created },
                       ].map((row) => (
-                        <div key={row.label} className="border-t border-foreground/10 pt-3">
-                          <dt className="text-sm text-foreground/60">{row.label}</dt>
-                          <dd className="font-medium text-foreground">{row.value}</dd>
+                        <div key={row.label}>
+                          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--brand-blue))]">{row.label}</dt>
+                          <dd className="mt-1 text-[0.9375rem] leading-relaxed text-foreground/80">{row.value}</dd>
                         </div>
                       ))}
                     </dl>
@@ -82,12 +81,49 @@ export default async function LaunchpadPage() {
           })}
         </div>
       </Wide>
-      <Wide>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
-          <Heading title="Running a service" />
-          <DotList items={NOTES} />
+
+      <Wide className="space-y-10">
+        <Heading title="Running a service" />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <IconCard
+            icon={UserPlus}
+            hue="maeve"
+            title="Recipients without a wallet"
+            description="Recipients who have no wallet get one automatically, along with their ticket or certificate."
+          />
+          <IconCard
+            icon={PauseCircle}
+            hue="orange"
+            title="Pause and resume"
+            description="Progress is saved, so a service can be paused and resumed, and more items or recipients added to the same collection later."
+          />
+          <IconCard
+            icon={Building2}
+            hue="blue"
+            title="Owned collections"
+            description="Each collection is a smart contract owned by the organization that created it, not by Medialane."
+          />
+          <IconCard
+            icon={Layers}
+            hue="purple"
+            title="More on medialane.io"
+            href={CONSUMER_APP_URL}
+            description="Single works, limited editions, remixes, drops, coins, clubs and sponsorship are created on medialane.io."
+          />
         </div>
+        <p className="text-[0.9375rem] text-foreground/65">
+          Prices per action are listed on <TextLink href="/pricing">Pricing</TextLink>.
+        </p>
       </Wide>
+
+      <NextStep
+        title="Plan a launch with the team"
+        description="Catalogs, events and programs of any size. The team can help prepare the material and choose the right service."
+        actions={[
+          { label: "Contact the team", href: "/contact" },
+          { label: "Register a catalog", href: LAUNCHPAD_ABOUT.dataTokenization.service.href },
+        ]}
+      />
     </Page>
   );
 }

@@ -65,19 +65,6 @@ export function Split({ id, title, description, children }: { id?: string; title
   );
 }
 
-export function Figures({ items }: { items: { value: string; label: string }[] }) {
-  return (
-    <dl className="flex flex-wrap gap-x-16 gap-y-6">
-      {items.map((item) => (
-        <div key={item.label} className="flex flex-col-reverse gap-1">
-          <dt className={`text-[0.9375rem] ${SOFT}`}>{item.label}</dt>
-          <dd className="font-display text-4xl font-semibold tabular-nums text-foreground sm:text-5xl">{item.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 export function Facts({ rows }: { rows: { label: string; value: string }[] }) {
   return (
     <dl className="text-[0.9375rem]">

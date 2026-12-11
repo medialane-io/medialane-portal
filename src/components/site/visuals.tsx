@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import {
   ArrowLeftRight,
@@ -20,7 +21,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { AssetRecord } from "@/lib/live-data";
-import { TextLink } from "./content";
+import { TextLink, type Action } from "./content";
+import { SceneCanvas } from "./scene-canvas";
 
 /* Page sections and graphics: headers, bands, cards, diagrams. Text pieces are in content.tsx. */
 
@@ -31,11 +33,46 @@ const hueVar = (hue: Hue) => ({ "--h": `var(--brand-${hue})` }) as CSSProperties
 /** The order brand colors take in sequences: diagram nodes and steps. */
 const SEQUENCE_HUES: Hue[] = ["blue", "purple", "maeve", "rose", "orange"];
 
-const WIDE = "mx-auto w-full max-w-screen-xl px-4 sm:px-6";
-const TITLE = "font-display text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl sm:leading-[1.02] lg:text-7xl lg:leading-[1.02]";
+const WIDE = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+const TITLE = "font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.025em] sm:text-6xl sm:leading-[1.02] lg:text-7xl lg:leading-[1.02]";
 const LEAD = "text-pretty text-lg leading-normal sm:text-xl";
 
 /* Headers. Each page uses one of these, and no two neighbouring subjects share one. */
+
+/** Links styled as buttons: the first is the primary action. */
+export function Actions({ items, className = "" }: { items: readonly Action[]; className?: string }) {
+  return (
+    <div className={`flex flex-wrap gap-3 ${className}`}>
+      {items.map((item, index) => {
+        const className = `btn ${index === 0 ? "btn-primary" : "btn-ghost"}`;
+        return item.href.startsWith("/") ? (
+          <Link key={item.href} href={item.href} className={className}>
+            {item.label}
+          </Link>
+        ) : (
+          <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
+            {item.label}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+/** The home page's opening: light streaks on navy, after medialane.com.br. */
+export function SceneHero({ title, description, actions, children }: { title: string; description: string; actions?: readonly Action[]; children?: ReactNode }) {
+  return (
+    <header className="scene-hero on-dark">
+      <SceneCanvas />
+      <div className={`${WIDE} flex min-h-[min(92svh,54rem)] flex-col items-center justify-center pb-16 pt-32 text-center lg:pt-36`}>
+        <h1 className={`${TITLE} max-w-4xl text-balance`}>{title}</h1>
+        <p className={`${LEAD} mt-6 max-w-2xl text-white/80`}>{description}</p>
+        {actions?.length ? <Actions items={actions} className="mt-10 justify-center" /> : null}
+        {children ? <div className="mt-14 w-full">{children}</div> : null}
+      </div>
+    </header>
+  );
+}
 
 export function CenteredHero({ title, description, compact = false, children }: { title: string; description: string; compact?: boolean; children?: ReactNode }) {
   return (
@@ -157,6 +194,22 @@ export function MediaHeader({ image, title, description, children }: { image: st
   );
 }
 
+/** Title, text and actions on the left, any illustration (a record card, a diagram) on the right. */
+export function AsideHeader({ title, description, actions, aside }: { title: string; description: string; actions?: readonly Action[]; aside: ReactNode }) {
+  return (
+    <header className={`${WIDE} pt-32 lg:pt-40`}>
+      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <h1 className={`${TITLE} text-balance text-foreground`}>{title}</h1>
+          <p className={`${LEAD} mt-6 max-w-xl text-foreground/70`}>{description}</p>
+          {actions?.length ? <Actions items={actions} className="mt-9" /> : null}
+        </div>
+        <div className="flex justify-center lg:justify-end">{aside}</div>
+      </div>
+    </header>
+  );
+}
+
 /** Text on the left, the photo fading in from the right. */
 export function SidePhotoHero({ image, title, description }: { image: string; title: string; description: string }) {
   return (
@@ -171,6 +224,86 @@ export function SidePhotoHero({ image, title, description }: { image: string; ti
         </div>
       </div>
     </header>
+  );
+}
+
+/* Explaining blocks, used in the same order on every service page: in plain terms, use cases, questions, next step. */
+
+/** What a concept means, without jargon. */
+export function PlainTerms({ title, label = "In plain terms", children }: { title: string; label?: string; children: ReactNode }) {
+  return (
+    <section className={`${WIDE}`}>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div>
+          <p className="text-sm font-semibold text-[hsl(var(--brand-blue))]">{label}</p>
+          <h2 className="mt-3 font-display text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[2.4rem]">{title}</h2>
+        </div>
+        <div className="space-y-5 text-pretty text-lg leading-relaxed text-foreground/75 lg:pt-8 [&_strong]:font-semibold [&_strong]:text-foreground [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4">
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export interface UseCase {
+  icon: LucideIcon;
+  hue?: Hue;
+  title: string;
+  description: ReactNode;
+}
+
+/** Who uses a service and for what, with an example each. */
+export function UseCases({ title = "Who it is for", description, items }: { title?: string; description?: ReactNode; items: readonly UseCase[] }) {
+  return (
+    <section className={`${WIDE} space-y-10`}>
+      <div className="max-w-2xl space-y-3.5">
+        <h2 className="font-display text-[1.7rem] font-semibold leading-[1.12] text-foreground sm:text-[2rem] lg:text-[2.5rem]">{title}</h2>
+        {description ? <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">{description}</p> : null}
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => (
+          <IconCard key={item.title} icon={item.icon} hue={item.hue ?? "blue"} title={item.title} description={item.description} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Short answers to what a buyer asks before starting. */
+export function Questions({ title = "Questions", items }: { title?: string; items: readonly { question: string; answer: ReactNode }[] }) {
+  return (
+    <section className={`${WIDE} grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}>
+      <h2 className="font-display text-[1.7rem] font-semibold leading-[1.12] text-foreground sm:text-[2rem] lg:text-[2.5rem]">{title}</h2>
+      <div className="space-y-3">
+        {items.map((item) => (
+          <details key={item.question} className="surface group px-6 py-5 sm:px-7 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-lg font-semibold text-foreground">
+              {item.question}
+              <span aria-hidden className="text-2xl font-normal leading-none text-foreground/40 transition-transform group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <div className="mt-3 space-y-3 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4">
+              {item.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** The closing call to action of a page. */
+export function NextStep({ title, description, actions }: { title: string; description: string; actions: readonly Action[] }) {
+  return (
+    <section className={WIDE}>
+      <div className="scene-hero on-dark rounded-[2rem] px-7 py-12 text-center sm:px-12 sm:py-16">
+        <h2 className="mx-auto max-w-2xl text-balance font-display text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.6rem]">{title}</h2>
+        <p className="mx-auto mt-4 max-w-xl text-pretty text-[1.0625rem] leading-relaxed text-white/75">{description}</p>
+        <Actions items={actions} className="mt-8 justify-center" />
+      </div>
+    </section>
   );
 }
 
@@ -191,7 +324,7 @@ function IconTile({ icon: Icon, hue = "blue", size = "md" }: { icon: LucideIcon;
 
 export function IconCard({ icon, hue = "blue", title, description, href }: { icon: LucideIcon; hue?: Hue; title: string; description: ReactNode; href?: string }) {
   return (
-    <div style={hueVar(hue)} className="panel hue-border flex h-full flex-col gap-5 p-6 sm:p-7">
+    <div style={hueVar(hue)} className="surface flex h-full flex-col gap-5 p-7 sm:p-8">
       <IconTile icon={icon} hue={hue} />
       <div className="space-y-2">
         <h3 className="font-display text-xl font-semibold text-foreground">{href ? <TextLink href={href}>{title}</TextLink> : title}</h3>
@@ -212,7 +345,7 @@ export function Photo({ image, className = "aspect-[4/3]" }: { image: string; cl
 
 export function ImageCard({ image, title, description, href, tall = false }: { image: string; title: string; description: ReactNode; href?: string; tall?: boolean }) {
   return (
-    <div className="group panel flex flex-col overflow-hidden">
+    <div className="group surface flex flex-col overflow-hidden">
       <div className={`relative overflow-hidden ${tall ? "aspect-[4/3]" : "aspect-[16/9]"}`}>
         <Image src={image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="card-media object-cover" />
       </div>
@@ -259,7 +392,7 @@ export function Steps({ steps }: { steps: readonly { title: string; description:
       {steps.map((step, index) => {
         const hue = SEQUENCE_HUES[index % SEQUENCE_HUES.length]!;
         return (
-          <li key={step.title} style={hueVar(hue)} className="panel hue-border flex flex-col gap-5 p-6">
+          <li key={step.title} style={hueVar(hue)} className="surface flex flex-col gap-5 p-6 sm:p-7">
             <span aria-hidden className="icon-tile h-10 w-10 font-display text-lg font-semibold">
               {index + 1}
             </span>
@@ -302,13 +435,13 @@ export function RecordCard({ record, caption }: { record: AssetRecord; caption?:
       </div>
       <dl className="mt-5">
         {rows.map((row) => (
-          <div key={row.label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-t border-border py-3 text-[0.9375rem]">
+          <div key={row.label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-t border-foreground/[0.07] py-3 text-[0.9375rem]">
             <dt className="text-muted-foreground">{row.label}</dt>
             <dd className="break-words font-medium">{row.value}</dd>
           </div>
         ))}
       </dl>
-      <div className="border-t border-border pt-4">
+      <div className="border-t border-foreground/[0.07] pt-4">
         <p className="mb-3 text-sm text-muted-foreground">AI policy</p>
         <ul className="flex flex-wrap gap-2">
           {POLICIES.map((name) => {
@@ -382,10 +515,10 @@ export function Flow({ label, nodes }: { label: string; nodes: readonly FlowNode
   );
 }
 
-/** A rounded panel with a brand-colored border, for diagrams and the record card. */
+/** A tinted block for diagrams and the record card. */
 export function Stage({ hue = "blue", children, className = "" }: { hue?: Hue; children: ReactNode; className?: string }) {
   return (
-    <div style={hueVar(hue)} className={`panel hue-border relative overflow-hidden ${className}`}>
+    <div style={hueVar(hue)} className={`surface relative overflow-hidden ${className}`}>
       {children}
     </div>
   );
@@ -393,5 +526,5 @@ export function Stage({ hue = "blue", children, className = "" }: { hue?: Hue; c
 
 /** The page body: full-width bands and headers sit directly in it, other sections inside `Wide`. */
 export function Page({ children }: { children: ReactNode }) {
-  return <div className="space-y-24 pb-24 lg:space-y-32 lg:pb-32 [&>.band:last-child]:-mb-24 [&>.band:last-child]:border-b-0 lg:[&>.band:last-child]:-mb-32">{children}</div>;
+  return <div className="space-y-20 pb-20 lg:space-y-28 lg:pb-28 [&>.band:last-child]:-mb-20 lg:[&>.band:last-child]:-mb-28 [&>.scene-hero:first-child+*]:!mt-16 lg:[&>.scene-hero:first-child+*]:!mt-20">{children}</div>;
 }

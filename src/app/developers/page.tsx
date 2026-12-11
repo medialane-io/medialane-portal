@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { Blocks, Bot, Globe, MonitorSmartphone } from "lucide-react";
+import { Blocks, Bot, BrainCircuit, Globe, LayoutDashboard, MonitorSmartphone, Newspaper, Store, Ticket, Wrench } from "lucide-react";
+import { Architecture } from "@/components/site/architecture";
 import { CodeSample } from "@/components/site/code-sample";
 import { Heading, Split, Text, TextLink } from "@/components/site/content";
-import { Flow, IconCard, Page, SidePhotoHero, Stage, Wide } from "@/components/site/visuals";
-import { CREATE_LISTING, READ_ASSET } from "@/lib/code-samples";
+import { AsideHeader, IconCard, NextStep, Page, UseCases, Wide } from "@/components/site/visuals";
+import { CREATE_LISTING, LIST_COLLECTIONS, READ_ASSET } from "@/lib/code-samples";
 import { apiStatus } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
+import { CONSUMER_APP_URL, DAPP_URL, DOCS_URL } from "@/lib/site";
 
 const title = "Developers";
-const description = "Every Medialane service is available through the public API at api.medialane.io and the open-source TypeScript SDK, @medialane/sdk.";
+const description =
+  "Add registration, licensing and sales of creative work to any product with one public API and the open-source TypeScript SDK. No smart contracts to write, deploy or run.";
 
 export const metadata: Metadata = {
   title,
@@ -37,6 +39,15 @@ const services = listServices();`,
   },
 ];
 
+const BUILDS = [
+  { icon: Newspaper, hue: "blue" as const, title: "Content management", description: "Register articles, media and documents with their license as they are published, from a CMS or a digital asset manager." },
+  { icon: Store, hue: "purple" as const, title: "Marketplaces and storefronts", description: "List, sell and resell works and editions inside an existing store, with settlement and royalties handled by the marketplace." },
+  { icon: LayoutDashboard, hue: "maeve" as const, title: "Licensing portals", description: "Show the terms of every work in a catalog and accept license requests and sponsorships from buyers." },
+  { icon: Ticket, hue: "orange" as const, title: "Ticketing and credentials", description: "Issue tickets and certificates to lists of recipients, and check ownership at the door or in an app." },
+  { icon: BrainCircuit, hue: "rose" as const, title: "AI data pipelines", description: "Filter training data by license and AI policy, and keep the provenance of every item." },
+  { icon: Wrench, hue: "blue" as const, title: "Agent tools", description: "Give AI agents the ability to read terms, pay per call and buy licenses on their own." },
+];
+
 const AREAS = [
   { title: "Assets", description: "Each asset with its metadata, license, AI policy and owner, and whether a wallet holds it." },
   { title: "Collections", description: "Collections with their supply, owner and the service that created them." },
@@ -55,20 +66,28 @@ export default async function DevelopersPage() {
 
   return (
     <Page>
-      <SidePhotoHero image="/img/developers.webp" title={title} description={description} />
+      <AsideHeader
+        title={title}
+        description={description}
+        actions={[
+          { label: "Create an API key", href: "/account" },
+          { label: "API reference", href: `${DOCS_URL}/dev/api` },
+        ]}
+        aside={
+          <div className="w-full max-w-[36rem]">
+            <CodeSample samples={LIST_COLLECTIONS} />
+          </div>
+        }
+      />
 
-      <Wide>
-        <Stage hue="blue" className="px-6 py-12 sm:px-10 lg:py-16">
-          <Flow
-            label="An action through the API"
-            nodes={[
-              { title: "Your product", icon: "app", note: "Sends the request with its API key" },
-              { title: "Medialane API", icon: "medialane", link: "Request", note: "Prepares the action" },
-              { title: "Owner's wallet", icon: "wallet", link: "Prepared", note: "Signs it" },
-              { title: "Starknet", icon: "network", link: "Signed", note: "Records the result" },
-            ]}
-          />
-        </Stage>
+      <UseCases title="What teams build" description="The same API powers Medialane's own apps, so anything they do is available to any product." items={BUILDS} />
+
+      <Wide className="space-y-10">
+        <Heading title="How it fits together">
+          Products and agents call the API. The owner&apos;s wallet signs each action, smart contracts and decentralized storage keep the record, and the API
+          reads every change back from the chain.
+        </Heading>
+        <Architecture />
       </Wide>
 
       <Wide>
@@ -109,7 +128,7 @@ export default async function DevelopersPage() {
 
       <Wide className="space-y-10">
         <Heading title="API areas" />
-        <dl className="panel grid gap-x-12 gap-y-7 p-6 sm:grid-cols-2 sm:p-10 lg:grid-cols-3">
+        <dl className="surface grid gap-x-12 gap-y-7 p-6 sm:grid-cols-2 sm:p-10 lg:grid-cols-3">
           {AREAS.map((area) => (
             <div key={area.title} className="space-y-1">
               <dt className="font-display text-lg font-semibold text-foreground">{area.title}</dt>
@@ -125,24 +144,24 @@ export default async function DevelopersPage() {
             <Heading title="API key and credits" />
             <Text>
               <p>
-                An API key is created in your <TextLink href="/account">account</TextLink> and sent in the <code>x-api-key</code> header. Each call costs credits.
+                An API key is created in the portal <TextLink href="/account">account</TextLink> and sent in the <code>x-api-key</code> header. Each call costs credits.
                 One credit is $0.01, bought with USDC, and the <code>X-Credits-Remaining</code> header shows the balance.
               </p>
               <p>
-                Wallets holding MDLN receive extra credits with each purchase: 1.2× from 500 MDLN, 1.5× from 2,000 and 2× from 5,000. Prices per call are on{" "}
+                Prices per call are on{" "}
                 <TextLink href="/pricing">Pricing</TextLink>.
               </p>
             </Text>
           </div>
           <div className="space-y-5">
-            <Heading title="Medialane in your product" />
+            <Heading title="Integration model" />
             <Text>
               <p>
-                Your product keeps its own screens and accounts, and the API handles the assets. Customers create and trade with their own wallet, and your
-                product reads ownership, sales and offers to show portfolios and galleries.
+                The product keeps its own screens and accounts, and the API handles the assets. Customers create and trade with their own wallet, and the product
+                reads ownership, sales and offers to show portfolios and galleries.
               </p>
               <p>
-                Agencies and platforms that offer these services to their own clients can write to us through <TextLink href="/contact">Contact</TextLink>.
+                Agencies and platforms that offer these services to their own clients can reach the team through <TextLink href="/contact">Contact</TextLink>.
               </p>
             </Text>
           </div>
@@ -156,15 +175,15 @@ export default async function DevelopersPage() {
           <IconCard
             icon={Globe}
             hue="purple"
-            title="starknet.medialane.io"
-            href="https://starknet.medialane.io"
-            description="The same services for people who use their own Starknet wallet."
+            title="Medialane Dapp"
+            href={DAPP_URL}
+            description="The permissionless Web3 app, for people who connect a wallet they already use."
           />
           <IconCard
             icon={Blocks}
             hue="orange"
-            title="WordPress plugin"
-            description="Tokenizes the posts and pages of a WordPress site with a license and an AI policy, paid with a portal API key."
+            title="Tokenize & Protect for WordPress"
+            description="Tokenize & Protect registers every published post as a digital asset owned by its author, with its title, date, categories, license and AI policy on record."
           />
           <IconCard
             icon={Bot}
@@ -177,7 +196,7 @@ export default async function DevelopersPage() {
       </Wide>
 
       <Wide>
-        <div className="panel flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="surface flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <p className="flex items-center gap-3 font-display text-lg font-semibold text-foreground">
             <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${status === "ok" ? "bg-emerald-500" : "bg-destructive"}`} />
             api.medialane.io: {status === "ok" ? "Working" : "Not responding"}
@@ -188,6 +207,15 @@ export default async function DevelopersPage() {
           </p>
         </div>
       </Wide>
+
+      <NextStep
+        title="Start building"
+        description="Create an API key in minutes and make the first call. Credits are bought with USDC and charged per call."
+        actions={[
+          { label: "Create an API key", href: "/account" },
+          { label: "Contact the team", href: "/contact" },
+        ]}
+      />
     </Page>
   );
 }
