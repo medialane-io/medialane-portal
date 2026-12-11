@@ -133,7 +133,7 @@ export default async function LicensingPage() {
         aside={<RecordCard record={record} />}
       />
 
-      <PlainTerms title="What a license on a work means">
+      <PlainTerms title="Licenses on creative work">
         <p>
           A license is the permission an owner gives others to use a work: whether they may make money with it, change it, or must credit the creator, and
           where. Usually it sits in a contract or a line of small print that software cannot read.
@@ -171,7 +171,7 @@ export default async function LicensingPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Choose a license">
+        <Heading title="License presets">
           Each asset carries one of these presets, or custom terms. CC BY-SA is selected by default. Marketplaces, wallets and AI agents read the choice
           directly from the asset.
         </Heading>
@@ -196,7 +196,7 @@ export default async function LicensingPage() {
       </Wide>
 
       <Band
-        title="What every license states"
+        title="License terms"
         hue="purple"
         description={<p>Beyond the preset, each asset records the terms below, so a buyer or an AI agent knows exactly what the owner granted.</p>}
         aside={

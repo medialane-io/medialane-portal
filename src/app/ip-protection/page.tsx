@@ -145,7 +145,7 @@ export default async function IpProtectionPage() {
       <Wide>
         <section className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
           <div className="space-y-6">
-            <Heading title="What the Berne Convention is" />
+            <Heading title="The Berne Convention" />
             <Text>
               <p>
                 The Berne Convention for the Protection of Literary and Artistic Works is the international treaty behind copyright in most of the world.
@@ -169,7 +169,7 @@ export default async function IpProtectionPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Its three principles" />
+        <Heading title="Core principles" />
         <div className="grid gap-5 md:grid-cols-3">
           {BERNE_PRINCIPLES.map((item) => (
             <IconCard key={item.title} {...item} />
@@ -178,7 +178,7 @@ export default async function IpProtectionPage() {
       </Wide>
 
       <Band
-        title="Why a record still matters"
+        title="The value of a record"
         hue="blue"
         description={
           <>
@@ -198,7 +198,7 @@ export default async function IpProtectionPage() {
         }
       />
 
-      <UseCases title="When a record helps" description="Anyone who creates, commissions or holds creative work and data." items={USES} />
+      <UseCases title="Use cases" description="Anyone who creates, commissions or holds creative work and data." items={USES} />
 
       <Wide className="space-y-10">
         <Heading title="The record and the law" />

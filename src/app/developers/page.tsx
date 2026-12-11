@@ -76,10 +76,10 @@ export default async function DevelopersPage() {
         }
       />
 
-      <UseCases title="What teams build" description="The same API powers Medialane's own apps, so anything they do is available to any product." items={BUILDS} />
+      <UseCases title="Use cases" description="The same API powers Medialane's own apps, so anything they do is available to any product." items={BUILDS} />
 
       <Wide className="space-y-10">
-        <Heading title="How it fits together">
+        <Heading title="Architecture">
           Products and agents call the API. The owner&apos;s wallet signs each action, smart contracts and decentralized storage keep the record, and the API
           reads every change back from the chain.
         </Heading>

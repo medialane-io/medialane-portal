@@ -104,7 +104,7 @@ export default async function TokenizationPage() {
         }
       />
 
-      <PlainTerms title="What tokenization means">
+      <PlainTerms title="Tokenization">
         <p>
           Tokenizing a work means creating a <strong>digital asset</strong> for it: an entry on a public blockchain that records the work&apos;s title, file,
           creator, date and license. It works like a title deed for creative work.
@@ -115,17 +115,17 @@ export default async function TokenizationPage() {
         </p>
       </PlainTerms>
 
-      <UseCases title="What people register" items={USES} />
+      <UseCases title="Use cases" items={USES} />
 
       <Wide className="space-y-10">
-        <Heading title="How it works">The same four steps on medialane.io, on the Launchpad and through the API.</Heading>
+        <Heading title="Process">The same four steps on medialane.io, on the Launchpad and through the API.</Heading>
         <Steps steps={STEPS} />
       </Wide>
 
       <Wide>
         <section className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
           <div className="space-y-5">
-            <Heading title="What the record holds" />
+            <Heading title="The record" />
             <Text>
               <p>
                 Every asset carries the same record, written once at creation.
@@ -146,7 +146,7 @@ export default async function TokenizationPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Ways to register">Each route suits a different volume and workflow.</Heading>
+        <Heading title="Registration options">Each route suits a different volume and workflow.</Heading>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <IconCard icon={MonitorSmartphone} hue="blue" title="medialane.io" href={CONSUMER_APP_URL} description="Single works, collections, limited editions and remixes, from a browser." />
           <IconCard

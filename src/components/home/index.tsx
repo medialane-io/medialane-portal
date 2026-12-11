@@ -1,5 +1,4 @@
 import {
-  Award,
   Bot,
   CircleDollarSign,
   Code,
@@ -9,6 +8,7 @@ import {
   Landmark,
   Music,
   Newspaper,
+  Palette,
   Rocket,
   Scale,
   ShieldCheck,
@@ -56,6 +56,12 @@ const OUTCOMES: { icon: LucideIcon; hue: Hue; title: string; href: string; descr
 
 const INDUSTRIES = [
   {
+    icon: Palette,
+    hue: "orange" as const,
+    title: "Creators and artists",
+    description: "Artists, photographers, musicians, writers and filmmakers prove authorship, set the license of each work and sell it directly, with no technical knowledge required.",
+  },
+  {
     icon: Newspaper,
     hue: "blue" as const,
     title: "Media and publishing",
@@ -64,26 +70,20 @@ const INDUSTRIES = [
   {
     icon: Music,
     hue: "purple" as const,
-    title: "Music and entertainment",
-    description: "Release limited editions, sell memberships to fans and receive a royalty each time a work is resold.",
+    title: "Music, events and entertainment",
+    description: "Release limited editions, sell memberships and event tickets, and receive a royalty each time a work is resold.",
   },
   {
     icon: Landmark,
     hue: "maeve" as const,
-    title: "Archives and cultural institutions",
-    description: "Register entire collections at once, each object with its author, date and terms on record.",
+    title: "Institutions and education",
+    description: "Register archives and collections with each object's author, date and terms, and issue certificates anyone can verify.",
   },
   {
     icon: Bot,
     hue: "rose" as const,
     title: "AI and data companies",
     description: "Source training data whose origin and AI permissions are documented item by item, or license proprietary datasets.",
-  },
-  {
-    icon: Award,
-    hue: "orange" as const,
-    title: "Events and education",
-    description: "Send tickets and certificates to whole lists of people at once. Anyone can verify them, and recipients need no prior account.",
   },
   {
     icon: Code,
@@ -173,7 +173,7 @@ export async function HomePage() {
         ) : null}
       </SceneHero>
 
-      <PlainTerms title="What programmable IP means">
+      <PlainTerms title="Programmable IP">
         <p>
           Today the rights to a photo, a song or a dataset live in contracts, emails and spreadsheets. Software cannot read them, so works get copied without
           credit and licensing takes weeks.
@@ -196,8 +196,8 @@ export async function HomePage() {
       </Wide>
 
       <UseCases
-        title="Who uses Medialane"
-        description="Any organization that creates, owns or licenses content or data, and any product that wants to work with it."
+        title="Use cases"
+        description="Independent creators, companies, institutions, developers and AI agents."
         items={INDUSTRIES}
       />
 

@@ -142,7 +142,7 @@ export default function InfrastructurePage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Who builds on it" />
+        <Heading title="Ecosystem" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BUILDERS.map((builder) => (
             <IconCard key={builder.title} {...builder} />

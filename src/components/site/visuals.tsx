@@ -228,7 +228,7 @@ export function SidePhotoHero({ image, title, description }: { image: string; ti
 /* Explaining blocks, used in the same order on every service page: in plain terms, use cases, questions, next step. */
 
 /** What a concept means, without jargon. */
-export function PlainTerms({ title, label = "In plain terms", children }: { title: string; label?: string; children: ReactNode }) {
+export function PlainTerms({ title, label = "Overview", children }: { title: string; label?: string; children: ReactNode }) {
   return (
     <section className={`${WIDE}`}>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -252,7 +252,7 @@ export interface UseCase {
 }
 
 /** Who uses a service and for what, with an example each. */
-export function UseCases({ title = "Who it is for", description, items }: { title?: string; description?: ReactNode; items: readonly UseCase[] }) {
+export function UseCases({ title = "Use cases", description, items }: { title?: string; description?: ReactNode; items: readonly UseCase[] }) {
   return (
     <section className={`${WIDE} space-y-10`}>
       <div className="max-w-2xl space-y-3.5">

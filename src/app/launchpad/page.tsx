@@ -9,7 +9,7 @@ import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Launchpad";
 const description =
-  "Tools for organizations that create digital assets at volume: whole catalogs and datasets, event tickets and certificates, from one portal account and without writing code.";
+  "Tools for creating digital assets at volume: whole catalogs and datasets, event tickets and certificates, from one portal account and without writing code.";
 
 export const metadata: Metadata = {
   title,
@@ -29,13 +29,13 @@ export default function LaunchpadPage() {
         <RunsList />
       </Wide>
 
-      <PlainTerms title="What the Launchpad does">
+      <PlainTerms title="The Launchpad">
         <p>
           Creating one digital asset is simple. Creating thousands, or sending one to every attendee of an event, is a project. The Launchpad turns that
           project into a guided process: upload the material, set the terms once, review, and approve.
         </p>
         <p>
-          <strong>Every asset belongs to the organization or to its recipients, never to Medialane.</strong> Each one carries its own permanent record, and
+          <strong>Every asset belongs to its owner or its recipients, never to Medialane.</strong> Each one carries its own permanent record, and
           the work is paid with credits, with the total shown before anything is created.
         </p>
       </PlainTerms>
@@ -76,7 +76,7 @@ export default function LaunchpadPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Running a service" />
+        <Heading title="Operation" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <IconCard
             icon={UserPlus}
@@ -94,7 +94,7 @@ export default function LaunchpadPage() {
             icon={Building2}
             hue="blue"
             title="Owned collections"
-            description="Each collection is a smart contract owned by the organization that created it, not by Medialane."
+            description="Each collection is a smart contract owned by its creator, not by Medialane."
           />
           <IconCard
             icon={Layers}

@@ -103,7 +103,7 @@ const ENTRY_POINTS: { icon: LucideIcon; hue: Hue; title: string; href: string; d
     hue: "maeve",
     title: "Portal Launchpad",
     href: "/launchpad",
-    description: "For organizations working at volume: whole catalogs and datasets, event tickets and certificates sent to lists of recipients.",
+    description: "For work at volume: whole catalogs and datasets, event tickets and certificates sent to lists of recipients.",
   },
   {
     icon: Code,
@@ -204,7 +204,7 @@ export default function ServicesPage() {
       </header>
 
       <Wide className="space-y-10">
-        <Heading title="How a service works">The same four steps apply on the Launchpad, on medialane.io and through the API.</Heading>
+        <Heading title="Service process">The same four steps apply on the Launchpad, on medialane.io and through the API.</Heading>
         <Steps steps={STEPS} />
       </Wide>
 
@@ -251,7 +251,7 @@ export default function ServicesPage() {
             </ul>
           </div>
           <div className="space-y-8">
-            <Heading title="What the actions mean" />
+            <Heading title="Actions" />
             <dl className="surface grid gap-x-10 gap-y-5 p-7 sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
               {ACTIONS.map((action) => (
                 <div key={action.key}>
@@ -262,7 +262,7 @@ export default function ServicesPage() {
             </dl>
           </div>
           <div className="space-y-8">
-            <Heading title="Where assets are created">
+            <Heading title="Apps and access">
               The same services, contracts and records behind four entry points. An asset created in one is visible and tradable in all of them.
             </Heading>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

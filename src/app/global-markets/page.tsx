@@ -68,7 +68,7 @@ export default function GlobalMarketsPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="What trades on the market">Every kind of asset Medialane creates can be listed, bought and sold.</Heading>
+        <Heading title="Assets on the market">Every kind of asset Medialane creates can be listed, bought and sold.</Heading>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {TRADED.map((item, index) => (
             <div key={item.title} className={index === 0 ? "lg:col-span-2" : undefined}>

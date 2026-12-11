@@ -127,7 +127,7 @@ export default function MonetizationPage() {
         }
       />
 
-      <PlainTerms title="How creative work earns onchain">
+      <PlainTerms title="Onchain monetization">
         <p>
           Once a work is registered, its ownership and license are on public record, so it can be sold like any other property. Software on the blockchain,
           called a smart contract, transfers the asset and the payment together, so neither side has to trust the other.
@@ -138,15 +138,15 @@ export default function MonetizationPage() {
         </p>
       </PlainTerms>
 
-      <UseCases title="Ways to earn" description="Every one of these is available on medialane.io and through the API." items={WAYS} />
+      <UseCases title="Revenue models" description="Every one of these is available on medialane.io and through the API." items={WAYS} />
 
       <Wide className="space-y-10">
-        <Heading title="How a sale works" />
+        <Heading title="Sale process" />
         <Steps steps={SALE_STEPS} />
       </Wide>
 
       <Band
-        title="Clear, low fees"
+        title="Fees"
         hue="orange"
         description={
           <>

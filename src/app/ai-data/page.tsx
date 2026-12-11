@@ -159,7 +159,7 @@ export default function AiDataPage() {
         }
       />
 
-      <PlainTerms title="Why AI needs licensed data">
+      <PlainTerms title="Licensed data for AI">
         <p>
           AI models learn from enormous amounts of text, images, audio and video, usually collected without knowing who made each item or whether its use was
           allowed. Rights holders lose control of their work, and AI companies carry the legal and reputational risk.
@@ -187,7 +187,7 @@ export default function AiDataPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Value on both sides">The same record serves the people who own the data and the people who train on it.</Heading>
+        <Heading title="Rights holders and AI teams">The same record serves the people who own the data and the people who train on it.</Heading>
         <div className="grid gap-5 md:grid-cols-2">
           {SIDES.map((side) => (
             <section key={side.title} style={hueVar(side.hue)} className="surface p-7 sm:p-9">
@@ -206,7 +206,7 @@ export default function AiDataPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="What every item records">
+        <Heading title="Item records">
           Anyone assembling training data can check these fields for each item, on the <TextLink href="/lookup">asset lookup</TextLink> or through the API.
         </Heading>
         <dl className="surface grid gap-x-12 gap-y-7 p-7 sm:grid-cols-2 sm:p-10 lg:grid-cols-3">
@@ -219,15 +219,15 @@ export default function AiDataPage() {
         </dl>
       </Wide>
 
-      <UseCases title="Who uses it" items={USES} />
+      <UseCases title="Use cases" items={USES} />
 
       <Wide className="space-y-10">
-        <Heading title="How it works" />
+        <Heading title="Process" />
         <Steps steps={STEPS} />
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Ways to offer and read data" />
+        <Heading title="Data access" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <IconCard
             icon={Layers}
