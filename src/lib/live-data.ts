@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { MedialaneApiError, assetHref } from "@medialane/sdk";
+import { LICENSE_TYPES } from "@medialane/ui/data/ip";
 import { ipfsToHttp } from "@medialane/ui/utils/ipfs";
 import { IPFS_GATEWAY, MEDIALANE_BACKEND_URL } from "@/lib/constants";
 import { getMedialaneClient } from "@/lib/medialane-client";
@@ -82,7 +83,8 @@ const cachedAsset = unstable_cache(
         ...(creator ? [{ label: "Creator", value: shortAddress(creator) }] : []),
         ...TERMS.flatMap(({ trait, label }) => {
           const value = traits.get(trait);
-          return value ? [{ label, value }] : [];
+          if (!value) return [];
+          return [{ label, value: trait === "License" ? (LICENSE_TYPES.find((license) => license.value === value)?.label ?? value) : value }];
         }),
       ],
       href: `${CONSUMER_APP_URL}${assetHref("STARKNET", contract, tokenId)}`,

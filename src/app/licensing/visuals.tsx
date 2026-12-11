@@ -14,7 +14,7 @@ export function TermSheet() {
     <figure aria-label="License terms and their options" className="w-full max-w-[37rem] rounded-[1.75rem] bg-background p-7 shadow-[0_30px_80px_-40px_hsl(var(--brand-purple)/0.6)] sm:p-9">
       <div className="flex items-baseline justify-between gap-4">
         <p className="font-display text-2xl font-semibold text-foreground">License terms</p>
-        <p className="text-sm text-foreground/55">Default: CC BY-SA</p>
+        <p className="text-sm text-foreground/55">Default: Creative Commons Attribution-ShareAlike (CC BY-SA)</p>
       </div>
       <dl className="mt-7 space-y-5">
         {SHEET.map((row) => (
