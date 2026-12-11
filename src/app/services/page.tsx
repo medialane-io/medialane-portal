@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { CircleDollarSign, Code, FileText, MonitorSmartphone, Rocket, Store, Ticket, Wallet, type LucideIcon } from "lucide-react";
+import { Boxes, CircleDollarSign, Code, FileText, Layers, MonitorSmartphone, Rocket, Store, Ticket, Wallet, Zap, type LucideIcon } from "lucide-react";
 import { listServices } from "@medialane/sdk";
 import { Heading, TextLink } from "@/components/site/content";
-import { Actions, IconCard, Page, Steps, Wide, type Hue } from "@/components/site/visuals";
+import { Actions, Page, Wide, type Hue } from "@/components/site/visuals";
+import { ServiceNesting, StandardGlyph } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL, DAPP_URL } from "@/lib/site";
+import { DAPP_URL } from "@/lib/site";
 
 const title = "Services";
 const description =
@@ -76,11 +77,31 @@ const GROUPS: { id: string; title: string; hue: Hue; icon: LucideIcon; summary: 
   },
 ];
 
-const STEPS = [
-  { title: "Choose a service", description: "Pick the kind of asset required: a single work, editions, a drop, tickets or a coin." },
-  { title: "Set the terms", description: "Add the file and details, then the license, AI policy, royalty, and the price or supply where they apply." },
-  { title: "Create the assets", description: "The assets are created in the owner's wallet, with their record on a public blockchain and their metadata on decentralized storage." },
-  { title: "Use and trade them", description: "Owners and buyers can do what the service allows, such as list, buy, transfer or redeem." },
+const ANATOMY: { icon: LucideIcon; hue: Hue; title: string; description: string }[] = [
+  {
+    icon: FileText,
+    hue: "blue",
+    title: "Contract template",
+    description: "Open-source smart contract code that defines one kind of asset: unique works, editions, drops, tickets, memberships or coins.",
+  },
+  {
+    icon: Boxes,
+    hue: "purple",
+    title: "Collection",
+    description: "A contract created from the template and owned by its creator. Medialane holds no control over it.",
+  },
+  {
+    icon: Layers,
+    hue: "maeve",
+    title: "Assets",
+    description: "Created inside the collection, with their record on a public blockchain and their metadata on decentralized storage.",
+  },
+  {
+    icon: Zap,
+    hue: "rose",
+    title: "Actions",
+    description: "The operations a service allows on its assets, such as list, buy, transfer, claim or redeem, described below.",
+  },
 ];
 
 const ENTRY_POINTS: { icon: LucideIcon; hue: Hue; title: string; href: string; description: string }[] = [
@@ -88,7 +109,7 @@ const ENTRY_POINTS: { icon: LucideIcon; hue: Hue; title: string; href: string; d
     icon: MonitorSmartphone,
     hue: "blue",
     title: "medialane.io",
-    href: CONSUMER_APP_URL,
+    href: "",
     description: "Frictionless by design for people new to blockchain: sign-in with email or a social account, a wallet created automatically, and no network fees to pay.",
   },
   {
@@ -103,7 +124,7 @@ const ENTRY_POINTS: { icon: LucideIcon; hue: Hue; title: string; href: string; d
     hue: "maeve",
     title: "Portal Launchpad",
     href: "/launchpad",
-    description: "For organizations working at volume: whole catalogs and datasets, event tickets and certificates sent to lists of recipients.",
+    description: "For work at volume: whole catalogs and datasets, event tickets and certificates sent to lists of recipients.",
   },
   {
     icon: Code,
@@ -162,7 +183,7 @@ function ServiceCard({ id }: { id: string }) {
       </p>
       {href ? (
         <TextLink href={href} className="text-[0.9375rem] font-medium text-[hsl(var(--brand-blue))]">
-          Open in the Launchpad →
+          Open in the Launchpad
         </TextLink>
       ) : null}
     </li>
@@ -177,13 +198,6 @@ export default function ServicesPage() {
           <div>
             <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.025em] text-foreground sm:text-6xl lg:text-7xl">{title}</h1>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-normal text-foreground/70 sm:text-xl">{description}</p>
-            <Actions
-              className="mt-9"
-              items={[
-                { label: "Open the Launchpad", href: "/launchpad" },
-                { label: "Use the API", href: "/developers" },
-              ]}
-            />
           </div>
           <nav aria-label="Service groups" className="surface p-3">
             <ul>
@@ -211,8 +225,20 @@ export default function ServicesPage() {
       </header>
 
       <Wide className="space-y-10">
-        <Heading title="How a service works">The same four steps apply on the Launchpad, on medialane.io and through the API.</Heading>
-        <Steps steps={STEPS} />
+        <Heading title="Structure of a service">
+          Every service combines a contract template, a collection owned by its creator, the assets inside it and the actions those assets allow.
+        </Heading>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <ServiceNesting />
+          <dl className="space-y-6">
+            {ANATOMY.map((part) => (
+              <div key={part.title}>
+                <dt className="font-display text-xl font-semibold text-foreground">{part.title}</dt>
+                <dd className="mt-1 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{part.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Wide>
 
       {GROUPS.map((group) => (
@@ -247,10 +273,11 @@ export default function ServicesPage() {
         <div className="mx-auto w-full max-w-6xl space-y-14 px-5 py-20 sm:px-8 lg:py-28">
           <div className="space-y-8">
             <Heading title="Token standards">Each service creates assets in one of three open formats, so other marketplaces and wallets can display them.</Heading>
-            <ul className="grid gap-4 md:grid-cols-3">
-              {STANDARDS.map((standard) => (
-                <li key={standard.name} className="surface space-y-2 p-6 sm:p-7">
-                  <p className="text-sm font-medium text-foreground/55">{standard.name}</p>
+            <ul className="grid gap-10 md:grid-cols-3">
+              {STANDARDS.map((standard, index) => (
+                <li key={standard.name} className="space-y-3">
+                  <StandardGlyph kind={(["unique", "edition", "coin"] as const)[index]!} />
+                  <p className="pt-2 text-sm font-medium text-foreground/55">{standard.name}</p>
                   <h3 className="font-display text-xl font-semibold text-foreground">{standard.kind}</h3>
                   <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{standard.description}</p>
                 </li>
@@ -258,7 +285,7 @@ export default function ServicesPage() {
             </ul>
           </div>
           <div className="space-y-8">
-            <Heading title="What the actions mean" />
+            <Heading title="Actions" />
             <dl className="surface grid gap-x-10 gap-y-5 p-7 sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
               {ACTIONS.map((action) => (
                 <div key={action.key}>
@@ -269,14 +296,22 @@ export default function ServicesPage() {
             </dl>
           </div>
           <div className="space-y-8">
-            <Heading title="Where assets are created">
+            <Heading title="Apps and access">
               The same services, contracts and records behind four entry points. An asset created in one is visible and tradable in all of them.
             </Heading>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="space-y-2">
               {ENTRY_POINTS.map((entry) => (
-                <IconCard key={entry.title} icon={entry.icon} hue={entry.hue} title={entry.title} href={entry.href} description={entry.description} />
+                <li key={entry.title} style={hueVar(entry.hue)} className="grid gap-3 rounded-[1.5rem] bg-background px-6 py-5 md:grid-cols-[3rem_14rem_minmax(0,1fr)] md:items-center md:gap-6">
+                  <span aria-hidden className="icon-tile h-11 w-11 [&_svg]:h-5 [&_svg]:w-5">
+                    <entry.icon strokeWidth={2} />
+                  </span>
+                  <span className="font-display text-xl font-semibold text-foreground">
+                    {entry.href ? <TextLink href={entry.href}>{entry.title}</TextLink> : entry.title}
+                  </span>
+                  <span className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{entry.description}</span>
+                </li>
               ))}
-            </div>
+            </ul>
             <Actions items={[{ label: "See pricing", href: "/pricing" }]} />
           </div>
         </div>

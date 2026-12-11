@@ -126,7 +126,7 @@ export function IpTicketingTask() {
               <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="General admission" disabled={busy} />
             </Field>
             <Field label="Description">
-              <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What it admits, when, and where" rows={3} disabled={busy} />
+              <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Admission, date and venue" rows={3} disabled={busy} />
             </Field>
           </div>
         </div>

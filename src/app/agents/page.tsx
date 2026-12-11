@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Activity, FilePlus2, Repeat, ScrollText } from "lucide-react";
 import { CodeSample } from "@/components/site/code-sample";
 import { Heading, Split, Text, TextLink } from "@/components/site/content";
-import { Band, IconCard, Page, Steps, Wide } from "@/components/site/visuals";
+import { Page, Wide } from "@/components/site/visuals";
+import { AgentExchange } from "./visuals";
 import { AGENT_CALL, AGENT_PAYMENT, AGENT_PRICES } from "@/lib/code-samples";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { DOCS_URL } from "@/lib/site";
@@ -17,19 +17,27 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane for AI agents" }),
 };
 
+const ACTIONS = [
+  { verb: "Read", hue: "purple", description: "Look up a work's license and AI policy before using it, and search for works by their terms." },
+  { verb: "Follow", hue: "blue", description: "Read mints, transfers, sales and offers, by asset, collection or wallet." },
+  { verb: "Create", hue: "maeve", description: "Upload files and metadata, then mint into a collection the agent owns." },
+  { verb: "Trade", hue: "orange", description: "List works, make offers and buy with the agent's own wallet." },
+];
+
 export default function AgentsPage() {
   return (
     <Page>
-      <Band heading="h1" hue="maeve" title={title} description={<p>{description}</p>}>
-        <Steps
-          steps={[
-            { title: "Sign in", description: "The agent signs in with its own keypair. No account form and no human approval." },
-            { title: "Make a call", description: "It asks the API for data, such as a work's license, or for an action, such as a purchase." },
-            { title: "Pay", description: "When credits are needed, the API replies with a price and the agent pays in USDC." },
-            { title: "Continue", description: "The call goes through, and leftover credits pay for later calls." },
-          ]}
-        />
-      </Band>
+      <header className="scene-hero on-dark">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pb-20 pt-36 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20 lg:pb-28 lg:pt-48">
+          <div className="max-w-xl">
+            <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.025em] sm:text-6xl lg:text-7xl">{title}</h1>
+            <p className="mt-6 text-pretty text-lg leading-normal text-white/75 sm:text-xl">{description}</p>
+          </div>
+          <div className="flex justify-center lg:justify-end">
+            <AgentExchange />
+          </div>
+        </div>
+      </header>
 
       <Wide>
         <Split title="Price list">
@@ -69,12 +77,16 @@ export default function AgentsPage() {
 
       <Wide className="space-y-10">
         <Heading title="Agent actions" />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <IconCard icon={ScrollText} hue="purple" title="Read license terms" description="Look up a work's license and AI policy before using it, and search for works by their terms." />
-          <IconCard icon={Activity} hue="blue" title="Follow activity" description="Read mints, transfers, sales and offers." />
-          <IconCard icon={FilePlus2} hue="maeve" title="Create assets" description="Upload files and metadata, then mint into a collection the agent owns." />
-          <IconCard icon={Repeat} hue="orange" title="Trade" description="List works, make offers and buy with the agent's own wallet." />
-        </div>
+        <dl className="grid gap-x-16 gap-y-10 md:grid-cols-2">
+          {ACTIONS.map((action) => (
+            <div key={action.verb}>
+              <dt className="font-display text-[2.75rem] font-semibold leading-none tracking-[-0.02em]" style={{ color: `hsl(var(--brand-${action.hue}))` }}>
+                {action.verb}
+              </dt>
+              <dd className="mt-3 max-w-md text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">{action.description}</dd>
+            </div>
+          ))}
+        </dl>
       </Wide>
     </Page>
   );

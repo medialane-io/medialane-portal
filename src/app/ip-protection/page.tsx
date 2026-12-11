@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { BookOpen, Camera, Database, FileCheck, Globe, Landmark, Music, Scale, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Heading, Text, TextLink } from "@/components/site/content";
 import { RecordCheck } from "@/components/site/lookup-form";
-import { Band, IconCard, NextStep, Page, Questions, RecordCard, UseCases, Wide, type Hue } from "@/components/site/visuals";
-import { EXAMPLE_ASSET } from "@/lib/example-asset";
-import { assetRecord } from "@/lib/live-data";
+import { Band, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
+import { AuthorshipCertificate, BerneTimeline, EvidenceContrast } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { BERNE_COUNTRIES, CONSUMER_APP_URL } from "@/lib/site";
+import { BERNE_COUNTRIES } from "@/lib/site";
 
 const title = "IP protection";
 const description = "A Medialane record is timestamped evidence of who created a work and when, and anyone can check it.";
@@ -30,50 +28,39 @@ const BERNE_FACTS: { label: string; value: string }[] = [
 
 const BERNE_PRINCIPLES = [
   {
-    icon: ShieldCheck,
-    hue: "rose" as const,
     title: "Automatic protection",
     description: "Copyright applies from the moment a work is created and fixed. No registration, notice or fee is needed for the work to be protected.",
   },
   {
-    icon: Globe,
-    hue: "purple" as const,
     title: "Equal treatment",
     description: "Each member country protects works from the other members as it protects works by its own citizens, under its own copyright law.",
   },
   {
-    icon: Scale,
-    hue: "blue" as const,
     title: "Independent protection",
     description: "Protection in one country does not depend on protection in the work's country of origin, or in any other member.",
   },
 ];
 
 const USES = [
-  { icon: Camera, hue: "blue" as const, title: "Photographers and illustrators", description: "Prove a picture was theirs, and when, before it circulates online without credit." },
-  { icon: Music, hue: "purple" as const, title: "Musicians and producers", description: "Record compositions and recordings before release, demos included, with the date fixed." },
-  { icon: BookOpen, hue: "maeve" as const, title: "Writers and publishers", description: "Put manuscripts, articles and scripts on record when they are shared with editors or studios." },
-  { icon: FileCheck, hue: "rose" as const, title: "Agencies and studios", description: "Document who created each deliverable for a client, and under which license it was handed over." },
-  { icon: Landmark, hue: "orange" as const, title: "Archives and institutions", description: "Give every item of a collection a verifiable record of origin and terms." },
-  { icon: Database, hue: "blue" as const, title: "Data owners", description: "Establish ownership of datasets before they are licensed, shared or offered for AI training." },
+  { title: "Photographers and illustrators", description: "Prove a picture was theirs, and when, before it circulates online without credit." },
+  { title: "Musicians and producers", description: "Record compositions and recordings before release, demos included, with the date fixed." },
+  { title: "Writers and publishers", description: "Put manuscripts, articles and scripts on record when they are shared with editors or studios." },
+  { title: "Agencies and studios", description: "Document who created each deliverable for a client, and under which license it was handed over." },
+  { title: "Archives and institutions", description: "Give every item of a collection a verifiable record of origin and terms." },
+  { title: "Data owners", description: "Establish ownership of datasets before they are licensed, shared or offered for AI training." },
 ];
 
-const RECORD: { icon: LucideIcon; hue: Hue; title: string; description: ReactNode }[] = [
+const RECORD: { title: string; description: ReactNode }[] = [
   {
-    icon: Globe,
     title: "A record on a public network",
     description: "The record is stored on a public blockchain and on decentralized storage. It stays valid and readable if the platform stops operating.",
-    hue: "blue" as const,
   },
   {
-    icon: ShieldCheck,
     title: "Terms fixed at creation",
     description:
       "License terms are fixed when the asset is created. To offer different terms, the owner creates a new version with its own license, and the original terms stay on record.",
-    hue: "purple" as const,
   },
   {
-    icon: Scale,
     title: "Evidence and the law",
     description: (
       <>
@@ -85,14 +72,11 @@ const RECORD: { icon: LucideIcon; hue: Hue; title: string; description: ReactNod
         . Formal copyright registration and legal advice are outside its services.
       </>
     ),
-    hue: "rose" as const,
   },
   {
-    icon: Landmark,
     title: "Mediolano",
     description:
       "Registration runs on Mediolano, an independent registration protocol aligned with the Berne Convention that charges no fee. Mediolano is separate from the platform's commercial services.",
-    hue: "orange" as const,
   },
 ];
 
@@ -116,97 +100,96 @@ const QUESTIONS = [
     ),
   },
   {
-    question: "Who can check a record?",
+    question: "Can anyone check a record?",
     answer: (
       <p>
-        Anyone, without an account. Paste the link of an asset into the <TextLink href="/lookup">asset lookup</TextLink>, or read it through the API.
+        Yes, without an account. Paste the link of an asset into the <TextLink href="/lookup">asset lookup</TextLink>, or read it through the API.
       </p>
     ),
   },
   {
-    question: "What does registration cost?",
+    question: "Does registration have a cost?",
     answer: <p>Registration runs on Mediolano, an independent protocol that charges no fee. Launchpad and API services are paid with credits.</p>,
   },
 ];
 
-export default async function IpProtectionPage() {
-  const record = await assetRecord(EXAMPLE_ASSET.contract, EXAMPLE_ASSET.tokenId);
-
+export default function IpProtectionPage() {
   return (
     <Page>
-      <Band
-        heading="h1"
-        hue="rose"
-        title={title}
-        description={<p>{description}</p>}
-        aside={typeof record === "string" ? undefined : <RecordCard record={record} />}
-      />
+      <Band heading="h1" hue="rose" title={title} description={<p>{description}</p>} aside={<AuthorshipCertificate />} />
 
-      <Wide>
+      <Wide className="space-y-16">
         <section className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
           <div className="space-y-6">
-            <Heading title="What the Berne Convention is" />
+            <Heading title="The Berne Convention" />
             <Text>
               <p>
-                The Berne Convention for the Protection of Literary and Artistic Works is the international treaty behind copyright in most of the world.
-                It sets the rules member countries follow when they protect creative work, including works by authors from other countries.
+                The Berne Convention for the Protection of Literary and Artistic Works is the international treaty behind copyright in most of the world. It
+                sets the rules member countries follow when they protect creative work, including works by authors from other countries.
               </p>
               <p>
-                Its central idea is that creators should not have to register or file anything to own the rights to their work. Copyright exists as soon as
-                the work does, in all {BERNE_COUNTRIES} member countries at once.
+                Its central idea is that creators should not have to register or file anything to own the rights to their work. Copyright exists as soon as the
+                work does, in all {BERNE_COUNTRIES} member countries at once.
               </p>
             </Text>
           </div>
-          <dl className="surface p-7 sm:p-8">
-            {BERNE_FACTS.map((fact, index) => (
-              <div key={fact.label} className={`grid gap-1 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6 ${index === 0 ? "" : "mt-5"}`}>
-                <dt className="text-[0.9375rem] font-medium text-foreground">{fact.label}</dt>
-                <dd className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{fact.value}</dd>
+          <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+            {BERNE_FACTS.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-sm text-foreground/55">{fact.label}</dt>
+                <dd className="mt-1 text-pretty text-[0.9375rem] font-medium leading-relaxed text-foreground">{fact.value}</dd>
               </div>
             ))}
           </dl>
         </section>
+        <BerneTimeline />
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Its three principles" />
-        <div className="grid gap-5 md:grid-cols-3">
-          {BERNE_PRINCIPLES.map((item) => (
-            <IconCard key={item.title} {...item} />
+        <Heading title="Core principles" />
+        <div className="grid gap-10 md:grid-cols-3 md:gap-12">
+          {BERNE_PRINCIPLES.map((principle) => (
+            <section key={principle.title} className="space-y-3">
+              <h3 className="font-display text-[1.6rem] font-semibold leading-tight text-foreground">{principle.title}</h3>
+              <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">{principle.description}</p>
+            </section>
           ))}
         </div>
       </Wide>
 
-      <Band
-        title="Why a record still matters"
-        hue="blue"
-        description={
-          <>
-            <p>
-              Copyright is automatic, but proving it is not. When a work is copied or its authorship is disputed, the creator has to show that they made it,
-              and when. Without evidence, that comes down to drafts, emails and file dates that are easy to question.
-            </p>
-            <p>
-              A Medialane record is that evidence, made at the moment of registration: the work&apos;s author, its creation date and its license, stored on a
-              public network where anyone can check them and no one can change them afterwards.
-            </p>
-            <p>
-              Some countries add their own steps. In the United States, for example, a US work must be registered with the Copyright Office before its owner
-              can sue for infringement. A Medialane record does not replace those national procedures.
-            </p>
-          </>
-        }
-      />
+      <Wide className="space-y-10">
+        <Heading title="The value of a record">
+          Copyright is automatic, but proving it is not. When a work is copied or its authorship is disputed, the creator has to show that they made it, and when.
+        </Heading>
+        <EvidenceContrast />
+        <p className="max-w-3xl text-pretty text-[0.9375rem] leading-relaxed text-foreground/60">
+          Some countries add their own steps. In the United States, for example, a US work must be registered with the Copyright Office before its owner can sue
+          for infringement. A Medialane record does not replace those national procedures.
+        </p>
+      </Wide>
 
-      <UseCases title="When a record helps" description="Anyone who creates, commissions or holds creative work and data." items={USES} />
+      <Wide className="space-y-10">
+        <Heading title="Sectors">Proof of authorship for every business that creates, commissions or holds creative work and data.</Heading>
+        <dl className="grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {USES.map((use) => (
+            <div key={use.title}>
+              <dt className="font-display text-lg font-semibold text-[hsl(var(--brand-rose))]">{use.title}</dt>
+              <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{use.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </Wide>
 
       <Wide className="space-y-10">
         <Heading title="The record and the law" />
-        <div className="grid gap-5 md:grid-cols-2">
+        <dl className="grid gap-x-16 gap-y-10 md:grid-cols-2">
           {RECORD.map((item) => (
-            <IconCard key={item.title} icon={item.icon} hue={item.hue} title={item.title} description={item.description} />
+            <div key={item.title}>
+              <dt className="font-display text-xl font-semibold text-foreground">{item.title}</dt>
+              <dd className="mt-2 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{item.description}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </Wide>
 
       <Wide>
@@ -216,11 +199,11 @@ export default async function IpProtectionPage() {
       <Questions items={QUESTIONS} />
 
       <NextStep
-        title="Put authorship on record"
-        description="Register a work on medialane.io in minutes, or a whole catalog on the Launchpad."
+        title="Records at scale"
+        description="Register entire catalogs on the Launchpad, or add registration to an existing product through the API."
         actions={[
-          { label: "Register a work", href: CONSUMER_APP_URL },
           { label: "Register a catalog", href: "/launchpad/data-tokenization" },
+          { label: "Explore the API", href: "/developers" },
         ]}
       />
     </Page>

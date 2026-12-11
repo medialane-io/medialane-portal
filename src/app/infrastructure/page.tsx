@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
-import { AppWindow, Blocks, Bot, Building2, Code, Database, DoorOpen, EyeOff, FileCode2, Lock, Percent, ShieldCheck, Store, Vote, type LucideIcon } from "lucide-react";
+import { Bot, Building2, Code, Database, DoorOpen, EyeOff, Lock, Percent, ShieldCheck, Store, Vote, type LucideIcon } from "lucide-react";
 import { Heading, TextLink } from "@/components/site/content";
-import { AsideHeader, Band, IconCard, Page, Wide, type Hue } from "@/components/site/visuals";
+import { AsideHeader, Band, Page, Wide, type Hue } from "@/components/site/visuals";
+import { OpenRings } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL, DOCS_URL } from "@/lib/site";
+import { DOCS_URL } from "@/lib/site";
 
 const title = "Open infrastructure";
 const description =
@@ -17,21 +17,19 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: title }),
 };
 
-const LAYERS: { name: string; hue: Hue; icon: LucideIcon; items: string; text: string; href: string; link: string }[] = [
+const LAYERS: { name: string; hue: Hue; items: string; text: string; href: string; link: string }[] = [
   {
     name: "Apps",
     hue: "blue",
-    icon: AppWindow,
-    items: "medialane.io · Medialane Dapp · Launchpad · WordPress plugin · partner products",
-    text: "Where people create, register and trade. Medialane's own apps are one way in, and any product can be another.",
-    href: CONSUMER_APP_URL,
-    link: "medialane.io",
+    items: "medialane.io, Medialane Dapp, Launchpad, WordPress plugin and partner products",
+    text: "The entry points for creating, registering and trading. Medialane's own apps are one way in, and any product can be another.",
+    href: "/launchpad",
+    link: "Launchpad",
   },
   {
     name: "Services",
     hue: "purple",
-    icon: Blocks,
-    items: "Tokenization · licensing · monetization · tickets and certificates · marketplace",
+    items: "Tokenization, licensing, monetization, tickets and certificates, marketplace",
     text: "Ready-made building blocks for each job, from registering a single work to selling memberships or issuing certificates to a list.",
     href: "/services",
     link: "All services",
@@ -39,8 +37,7 @@ const LAYERS: { name: string; hue: Hue; icon: LucideIcon; items: string; text: s
   {
     name: "API and SDK",
     hue: "maeve",
-    icon: Code,
-    items: "api.medialane.io · @medialane/sdk",
+    items: "api.medialane.io and @medialane/sdk",
     text: "Every service through one public API and an open-source TypeScript SDK, paid per call with credits, for people and AI agents alike.",
     href: "/developers",
     link: "For developers",
@@ -48,38 +45,37 @@ const LAYERS: { name: string; hue: Hue; icon: LucideIcon; items: string; text: s
   {
     name: "Protocols",
     hue: "rose",
-    icon: FileCode2,
-    items: "Registration · marketplace · drops · clubs · sponsorship · coins",
+    items: "Registration, marketplace, drops, clubs, sponsorship and coins",
     text: "Open smart contracts that do the work underneath. Anyone can call them directly, and registration runs on Mediolano, an independent protocol.",
     href: DOCS_URL,
     link: "Documentation",
   },
 ];
 
-const BUILDERS = [
+const BUILDERS: { icon: LucideIcon; hue: Hue; title: string; description: string; href?: string }[] = [
   {
     icon: Building2,
-    hue: "blue" as const,
-    title: "Creators and companies",
+    hue: "blue",
+    title: "Businesses and institutions",
     description: "Use the apps to register work, set its license and sell it, or run a whole catalog through the Launchpad.",
   },
   {
     icon: Code,
-    hue: "purple" as const,
+    hue: "purple",
     title: "Developers",
     description: "Put registration, licensing and sales inside their own product with the API, without building contracts of their own.",
     href: "/developers",
   },
   {
     icon: Bot,
-    hue: "maeve" as const,
+    hue: "maeve",
     title: "AI agents",
     description: "Hold their own wallet and credits, read the license of every asset, and pay for what they use at the same prices as anyone.",
     href: "/agents",
   },
   {
     icon: Store,
-    hue: "rose" as const,
+    hue: "rose",
     title: "Marketplaces and wallets",
     description: "Display and trade Medialane assets as they are, because every asset follows open token standards.",
   },
@@ -92,66 +88,52 @@ const PRINCIPLES: { icon: LucideIcon; title: string; description: string }[] = [
   { icon: Lock, title: "Fixed rules", description: "The marketplace and factory contracts are fixed at deployment, with no administrator, so their rules stay as written." },
   { icon: Database, title: "The chain is the record", description: "Medialane's database is built from the public chain and can be rebuilt from it at any time." },
   { icon: EyeOff, title: "Minimal personal data", description: "Ownership and trade history are public because they prove ownership. Everything else is kept to a minimum." },
-  { icon: ShieldCheck, title: "Proven transactions", description: "Every transaction is proven and verified on Ethereum, without a trusted setup." },
+  { icon: ShieldCheck, title: "Proven transactions", description: "Every transaction is verified with cryptographic proofs, without a trusted setup." },
 ];
-
-const hueVar = (hue: Hue) => ({ "--h": `var(--brand-${hue})` }) as CSSProperties;
 
 export default function InfrastructurePage() {
   return (
     <Page>
-      <AsideHeader
-        title={title}
-        description={description}
-        actions={[
-          { label: "Build with the API", href: "/developers" },
-          { label: "Explore services", href: "/services" },
-        ]}
-        aside={
-          <ol aria-label="The Medialane stack" className="w-full max-w-[32rem] space-y-2.5">
-            {LAYERS.map((layer) => {
-              const Icon = layer.icon;
-              return (
-                <li key={layer.name} style={hueVar(layer.hue)} className="surface flex items-center gap-4 p-4 sm:p-5">
-                  <span aria-hidden className="icon-tile h-11 w-11 [&_svg]:h-5 [&_svg]:w-5">
-                    <Icon strokeWidth={2} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-display text-lg font-semibold text-foreground">{layer.name}</span>
-                    <span className="block truncate text-sm text-foreground/60">{layer.items}</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        }
-      />
+      <AsideHeader title={title} description={description} aside={<OpenRings />} />
 
-      <Wide className="space-y-10">
-        <Heading title="Four layers, all open">
+      <Wide className="space-y-12">
+        <Heading title="Open layers">
           Each layer works on its own and is open to anyone. Use the apps, integrate the services into a product, or build directly on the protocols.
         </Heading>
-        <div className="grid gap-5 md:grid-cols-2">
+        <dl className="space-y-3">
           {LAYERS.map((layer) => (
-            <div key={layer.name} className="surface flex flex-col gap-4 p-7 sm:p-8">
-              <p className="text-sm font-medium text-foreground/55">{layer.items}</p>
-              <h3 className="font-display text-2xl font-semibold text-foreground">{layer.name}</h3>
-              <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{layer.text}</p>
-              <TextLink href={layer.href} className="mt-auto pt-2 text-[0.9375rem] font-medium text-[hsl(var(--brand-blue))]">
-                {layer.link} →
-              </TextLink>
+            <div key={layer.name} className="grid gap-4 rounded-[1.75rem] bg-foreground/[0.035] p-7 md:grid-cols-[14rem_minmax(0,1fr)_10rem] md:items-start md:gap-10">
+              <dt className="flex items-center gap-3 font-display text-2xl font-semibold text-foreground">
+                <span aria-hidden className="h-4 w-4 shrink-0 rounded-full" style={{ background: `hsl(var(--brand-${layer.hue}))` }} />
+                {layer.name}
+              </dt>
+              <dd className="space-y-2">
+                <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/80">{layer.text}</p>
+                <p className="text-pretty text-sm leading-relaxed text-foreground/55">{layer.items}</p>
+              </dd>
+              <dd className="md:text-right">
+                <TextLink href={layer.href} className="text-[0.9375rem] font-medium text-[hsl(var(--brand-blue))]">
+                  {layer.link}
+                </TextLink>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Who builds on it" />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <Heading title="Ecosystem" />
+        <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {BUILDERS.map((builder) => (
-            <IconCard key={builder.title} {...builder} />
+            <li key={builder.title}>
+              <builder.icon aria-hidden className="h-7 w-7" style={{ color: `hsl(var(--brand-${builder.hue}))` }} strokeWidth={1.8} />
+              <h3 className="mt-4 font-display text-xl font-semibold leading-snug text-foreground">
+                {builder.href ? <TextLink href={builder.href}>{builder.title}</TextLink> : builder.title}
+              </h3>
+              <p className="mt-2 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{builder.description}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </Wide>
 
       <Band title="Open by design" hue="blue" description={<p>The infrastructure stays open because of how it is built, not because of a promise.</p>}>

@@ -14,12 +14,12 @@ const urbanist = Urbanist({ subsets: ["latin"], display: "swap", variable: "--fo
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "Medialane | Protect, license and monetize your IP onchain",
+    default: "Medialane | Programmable IP provider",
     template: "%s | Medialane",
   },
   description:
-    "Proof of authorship and license terms, including an AI policy, for the work you own. Issue to a list of people from the Launchpad, or build it into your product with one API.",
-  keywords: ["IP protection", "licensing", "AI data licensing", "tokenization", "Launchpad", "API", "Starknet", "Berne Convention"],
+    "Tokenization, IP protection, content licensing and monetization for creative work and data, through the Launchpad or one API for products and AI agents.",
+  keywords: ["IP protection", "licensing", "AI data licensing", "tokenization", "Launchpad", "API", "programmable IP", "Berne Convention"],
   authors: [{ name: "Medialane" }],
   icons: {
     icon: [
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     title: "Medialane",
-    description: "Protect, license and monetize your IP onchain",
+    description: "Tokenization, IP protection, content licensing and monetization for creative work and data.",
     siteName: "Medialane",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Medialane" }],
   },

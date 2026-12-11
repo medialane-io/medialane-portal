@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Coins, Handshake, Layers, ShoppingBag, Ticket, Users } from "lucide-react";
-import { Facts, Heading, TextLink } from "@/components/site/content";
-import { AsideHeader, Band, NextStep, Page, PlainTerms, Questions, Steps, UseCases, Wide } from "@/components/site/visuals";
+import { Heading, TextLink } from "@/components/site/content";
+import { AsideHeader, Band, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
+import { SaleSplit, SettlementLanes } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Monetization";
 const description =
@@ -55,17 +55,11 @@ const WAYS = [
   },
 ];
 
-const HIGHLIGHTS = [
-  { title: "Paid at once", text: "The seller is paid in the same transaction that delivers the asset." },
-  { title: "Royalty included", text: "The creator's share is paid automatically on every marketplace resale." },
-  { title: "Never held", text: "Medialane never holds assets or funds at any point." },
-];
-
-const SALE_STEPS = [
-  { title: "List", description: "The owner sets a price in USDC, USDT, ETH, STRK or WBTC. Buyers see it in US dollars." },
-  { title: "Pay", description: "The buyer pays in any of the five currencies. If it differs from the listing, it is converted within the purchase." },
-  { title: "Settle", description: "The asset goes to the buyer and the payment to the seller in a single transaction. If either fails, nothing moves." },
-  { title: "Earn again", description: "Each time the work is resold through the marketplace, the creator receives the royalty they set." },
+const SALE_FACTS = [
+  { title: "Listing", description: "The owner sets a price in USDC, USDT, ETH, STRK or WBTC. Buyers see it in US dollars." },
+  { title: "Payment", description: "The buyer pays in any of the five currencies. If it differs from the listing, it is converted within the purchase." },
+  { title: "Settlement", description: "The asset goes to the buyer and the payment to the seller in a single transaction. If either fails, nothing moves." },
+  { title: "Resale", description: "Each time the work is resold through the marketplace, the creator receives the royalty they set." },
 ];
 
 const FEES = [
@@ -77,18 +71,18 @@ const FEES = [
 
 const QUESTIONS = [
   {
-    question: "When does the seller receive the payment?",
-    answer: <p>Immediately. The payment reaches the seller in the same transaction that delivers the asset to the buyer. Medialane never holds the funds.</p>,
+    question: "Is the seller paid immediately?",
+    answer: <p>Yes. The payment reaches the seller in the same transaction that delivers the asset to the buyer. Medialane never holds the funds.</p>,
   },
   {
-    question: "Which currencies can buyers use?",
-    answer: <p>USDC and USDT, which track the US dollar, and ETH, STRK and WBTC. Prices are always shown in US dollars as well.</p>,
+    question: "Are several currencies accepted?",
+    answer: <p>Yes: USDC and USDT, which track the US dollar, and ETH, STRK and WBTC. Prices are always shown in US dollars as well.</p>,
   },
   {
-    question: "How are royalties paid?",
+    question: "Are royalties paid automatically?",
     answer: (
       <p>
-        When a collection sets a royalty, the Medialane marketplace pays it to the creator on every sale, up to a maximum the seller agrees to. Other marketplaces
+        On the Medialane marketplace, yes. When a collection sets a royalty, the marketplace pays it to the creator on every sale, up to a maximum the seller agrees to. Other marketplaces
         decide for themselves whether to pay it.
       </p>
     ),
@@ -102,55 +96,54 @@ const QUESTIONS = [
 export default function MonetizationPage() {
   return (
     <Page>
-      <AsideHeader
-        title={title}
-        description={description}
-        actions={[
-          { label: "Start selling", href: CONSUMER_APP_URL },
-          { label: "Talk to us", href: "/contact" },
-        ]}
-        aside={
-          <div className="scene-hero on-dark w-full max-w-[32rem] rounded-[1.75rem] p-7 sm:p-9">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">Every sale</p>
-            <ul className="mt-6 space-y-5">
-              {HIGHLIGHTS.map((item) => (
-                <li key={item.title}>
-                  <p className="font-display text-lg font-semibold text-white">{item.title}</p>
-                  <p className="mt-1 text-[0.9375rem] leading-relaxed text-white/70">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-7 flex flex-wrap gap-2">
-              {["USDC", "USDT", "ETH", "STRK", "WBTC"].map((currency) => (
-                <span key={currency} className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white">
-                  {currency}
-                </span>
-              ))}
-            </p>
-          </div>
-        }
-      />
+      <AsideHeader title={title} description={description} aside={<SaleSplit />} />
 
-      <PlainTerms title="How creative work earns onchain">
-        <p>
-          Once a work is registered, its ownership and license are on public record, so it can be sold like any other property. Software on the blockchain,
-          called a smart contract, transfers the asset and the payment together, so neither side has to trust the other.
-        </p>
-        <p>
-          The creator&apos;s royalty is part of every sale through the marketplace, so creators keep earning as their work changes hands, not only the first
-          time it is sold.
-        </p>
-      </PlainTerms>
+      <Wide>
+        <div className="max-w-3xl space-y-5 text-pretty text-[1.1875rem] leading-relaxed text-foreground/75">
+          <p>
+            Once a work is registered, its ownership and license are on public record, so it can be sold like any other property. A smart contract, software
+            on the blockchain, transfers the asset and the payment together, so neither side has to trust the other.
+          </p>
+          <p>The creator&apos;s royalty is part of every marketplace sale, so creators keep earning as their work changes hands, not only on the first sale.</p>
+        </div>
+      </Wide>
 
-      <UseCases title="Ways to earn" description="Every one of these is available on medialane.io and through the API." items={WAYS} />
+      <Wide className="space-y-12">
+        <Heading title="Revenue models">Every model is available through the API.</Heading>
+        <ul className="grid gap-x-16 gap-y-10 md:grid-cols-2">
+          {WAYS.map((way) => (
+            <li key={way.title} className="flex gap-5">
+              <span
+                aria-hidden
+                style={{ background: `hsl(var(--brand-${way.hue}))` }}
+                className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white"
+              >
+                <way.icon className="h-6 w-6" strokeWidth={1.8} />
+              </span>
+              <div>
+                <h3 className="font-display text-[1.45rem] font-semibold leading-tight text-foreground">{way.title}</h3>
+                <p className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{way.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="How a sale works" />
-        <Steps steps={SALE_STEPS} />
+        <Heading title="Settlement of a sale">The asset and the payment cross in a single transaction. If either side fails, nothing moves.</Heading>
+        <SettlementLanes />
+        <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {SALE_FACTS.map((fact) => (
+            <div key={fact.title}>
+              <dt className="font-display text-lg font-semibold text-foreground">{fact.title}</dt>
+              <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{fact.description}</dd>
+            </div>
+          ))}
+        </dl>
       </Wide>
 
       <Band
-        title="Clear, low fees"
+        title="Fees"
         hue="orange"
         description={
           <>
@@ -164,16 +157,21 @@ export default function MonetizationPage() {
           </>
         }
         aside={
-          <div className="surface w-full max-w-[34rem] p-7 sm:p-8">
-            <Facts rows={FEES} />
-          </div>
+          <dl className="grid w-full max-w-[34rem] gap-3 sm:grid-cols-2">
+            {FEES.map((fee) => (
+              <div key={fee.label} className="rounded-2xl bg-background p-5">
+                <dt className="text-sm text-foreground/55">{fee.label}</dt>
+                <dd className="mt-1 text-pretty font-medium leading-snug text-foreground">{fee.value}</dd>
+              </div>
+            ))}
+          </dl>
         }
       />
 
       <Wide>
-        <section className="surface grid gap-6 p-8 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14 lg:p-12">
+        <section className="max-w-4xl">
           <h2 className="font-display text-[1.7rem] font-semibold leading-[1.12] text-foreground sm:text-[2rem]">Built for communities</h2>
-          <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/75">
+          <p className="mt-4 text-balance font-display text-[1.5rem] font-medium leading-snug text-foreground/80 sm:text-[1.85rem]">
             Memberships, tickets, editions and coins let a community fund a work and hold part of it, and resell that share at any time. Medialane calls this
             creator capital markets: liquidity for creative work, owned by the people who support it.
           </p>
@@ -183,11 +181,11 @@ export default function MonetizationPage() {
       <Questions items={QUESTIONS} />
 
       <NextStep
-        title="Start earning from creative work"
-        description="List a work on medialane.io today, or talk to the team about editions, memberships and licensing at scale."
+        title="Monetization for businesses and platforms"
+        description="Editions, memberships, tickets and licensing at scale, or marketplace features inside an existing product through the API."
         actions={[
-          { label: "Start selling", href: CONSUMER_APP_URL },
-          { label: "Talk to us", href: "/contact" },
+          { label: "Contact the team", href: "/contact" },
+          { label: "Explore the API", href: "/developers" },
         ]}
       />
     </Page>

@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { CONTROL, Facts, Heading, MoreLink } from "@/components/site/content";
-import { EXAMPLE_ASSET } from "@/lib/example-asset";
+import { CONTROL, Facts, Heading } from "@/components/site/content";
 import type { AssetRecord } from "@/lib/live-data";
 
-const EXAMPLE_HREF = `/lookup?asset=${encodeURIComponent(EXAMPLE_ASSET.href)}`;
 
 export function LookupForm({ link = "", problem }: { link?: string; problem?: string | null }) {
   return (
@@ -23,7 +21,6 @@ export function LookupForm({ link = "", problem }: { link?: string; problem?: st
           {problem}
         </p>
       ) : null}
-      {link ? null : <MoreLink label={`Look up ${EXAMPLE_ASSET.name}, a photograph`} href={EXAMPLE_HREF} />}
     </form>
   );
 }
@@ -70,7 +67,6 @@ export function AssetRecordView({ record }: { record: AssetRecord }) {
       <div className="min-w-0 space-y-7 break-words">
         <Heading title={record.name}>{record.description}</Heading>
         <Facts rows={record.terms} />
-        <MoreLink label="View this asset on medialane.io" href={record.href} />
       </div>
     </div>
   );

@@ -95,7 +95,7 @@ const GROUPS: { title: string; terms: Term[] }[] = [
     terms: [
       { term: "API", meaning: "The interface through which software uses Medialane's services: reading records and licenses, creating assets and trading." },
       { term: "SDK", meaning: "A software library, @medialane/sdk, that makes the API easier to use from TypeScript and JavaScript." },
-      { term: "Credits", meaning: "What API calls and Launchpad services are paid with. One credit costs $0.01, bought with USDC." },
+      { term: "Credits", meaning: "The unit that pays for API calls and Launchpad services. One credit costs $0.01, bought with USDC." },
       { term: "AI agent", meaning: "A program that acts on its own. Agents use the same API as people, with their own wallet and credits." },
     ],
   },

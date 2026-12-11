@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { FileCheck2, Lock, Network } from "lucide-react";
 import { Heading, TextLink } from "@/components/site/content";
-import { AsideHeader, Band, IconCard, ImageCard, NextStep, Page, PlainTerms, Questions, RecordCard, Wide } from "@/components/site/visuals";
-import { EXAMPLE_ASSET } from "@/lib/example-asset";
-import { assetRecord, type AssetRecord } from "@/lib/live-data";
+import { AsideHeader, ImageCard, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
+import { TermSheet } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Content licensing";
 const description =
@@ -59,12 +56,27 @@ const RULE_TEXT: Record<"commercial" | "derivatives" | "attribution", Record<Rul
   attribution: { yes: "Credit required", no: "No credit needed", alike: "", owner: "Set by the owner" },
 };
 
-const RULE_TONE: Record<Rule, string> = {
-  yes: "bg-brand-blue/10 text-[hsl(var(--brand-blue))]",
-  alike: "bg-brand-purple/12 text-[hsl(var(--brand-purple))]",
-  no: "bg-brand-rose/12 text-[hsl(var(--brand-rose))]",
-  owner: "bg-foreground/[0.06] text-foreground/75",
+const RULE_DOT: Record<Rule, string> = {
+  yes: "bg-[hsl(var(--brand-blue))]",
+  alike: "bg-[hsl(var(--brand-purple))]",
+  no: "bg-[hsl(var(--brand-rose))]",
+  owner: "bg-foreground/30",
 };
+
+const ASSET_PROPERTIES = [
+  {
+    word: "Recorded",
+    text: "License, AI policy, territory and royalty are stored in the asset's metadata, next to its name, file, author and date. When the asset is sold or transferred, its license goes with it.",
+  },
+  {
+    word: "Decentralized",
+    text: "The metadata is stored on decentralized storage and the ownership record on a public blockchain. Neither depends on a Medialane server, so the terms stay readable if the platform stops operating.",
+  },
+  {
+    word: "Immutable",
+    text: "The metadata is addressed by its own content, so any change would produce a different address. The terms a buyer reads today are the ones the owner set at creation.",
+  },
+];
 
 const TERMS: { label: string; value: string }[] = [
   { label: "Territory", value: "Worldwide, or one of five regions: North America, Europe, Asia-Pacific, Latin America, Middle East and Africa." },
@@ -75,11 +87,11 @@ const TERMS: { label: string; value: string }[] = [
 
 const QUESTIONS = [
   {
-    question: "Which license fits which purpose?",
+    question: "Is one license right for every work?",
     answer: (
       <>
         <p>
-          It depends on how the work should be used. CC BY-SA, the default, lets anyone reuse and adapt it with credit, keeping adaptations open. A
+          No. The choice depends on how the work should be used. CC BY-SA, the default, lets anyone reuse and adapt it with credit, keeping adaptations open. A
           non-commercial license (NC) stops others from making money with it. All Rights Reserved means every use needs the owner&apos;s permission, which the owner can then
           sell through license requests.
         </p>
@@ -96,7 +108,7 @@ const QUESTIONS = [
     ),
   },
   {
-    question: "What if someone ignores the license?",
+    question: "Is there recourse if a license is ignored?",
     answer: (
       <p>
         The record is public, timestamped evidence of the terms the owner set and when, which supports the owner in a dispute. Disputes are settled under the law of each
@@ -110,86 +122,60 @@ const QUESTIONS = [
   },
 ];
 
-/** The example asset's record, or its terms as written at creation if the API cannot be reached. */
-function exampleRecord(live: AssetRecord | string): AssetRecord {
-  if (typeof live !== "string") return live;
-  return {
-    name: EXAMPLE_ASSET.name,
-    description: null,
-    image: null,
-    href: EXAMPLE_ASSET.href,
-    terms: EXAMPLE_ASSET.terms.map((term) => (term.label === "AI and data mining" ? { ...term, label: "AI policy" } : term)),
-  };
-}
-
-export default async function LicensingPage() {
-  const record = exampleRecord(await assetRecord(EXAMPLE_ASSET.contract, EXAMPLE_ASSET.tokenId));
-
+export default function LicensingPage() {
   return (
     <Page>
-      <AsideHeader
-        title={title}
-        description={description}
-        actions={[
-          { label: "Create an asset", href: CONSUMER_APP_URL },
-          { label: "Look up an asset", href: "/lookup" },
-        ]}
-        aside={<RecordCard record={record} />}
-      />
+      <AsideHeader title={title} description={description} aside={<TermSheet />} />
 
-      <PlainTerms title="What a license on a work means">
-        <p>
-          A license is the permission an owner gives others to use a work: whether they may make money with it, change it, or must credit the creator, and
-          where. Usually it sits in a contract or a line of small print that software cannot read.
-        </p>
-        <p>
-          On Medialane <strong>every work carries its license in its own record</strong>, in the same structure every time. A person understands it at a
-          glance, and an app or AI agent reads it automatically. New to the terms? See the <TextLink href="/glossary">glossary</TextLink>.
-        </p>
-      </PlainTerms>
+      <Wide>
+        <section className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+          <p className="text-balance font-display text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2.25rem]">
+            A license is the permission an owner gives others to use a work: whether they may earn from it, change it or must credit the creator, and where.
+          </p>
+          <div className="space-y-5 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70 lg:pt-2 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4">
+            <p>Usually that permission sits in a contract or a line of small print that software cannot read.</p>
+            <p>
+              On Medialane every work carries its license in its own record, in the same structure every time. A person understands it at a glance, and an app or
+              AI agent reads it automatically. The <TextLink href="/glossary">glossary</TextLink> explains each term.
+            </p>
+          </div>
+        </section>
+      </Wide>
 
-      <Wide className="space-y-10">
-        <Heading title="The license is part of the asset">
-          Terms are not kept in a separate contract or on a website that can change. They are written into the asset when it is created.
-        </Heading>
-        <div className="grid gap-5 md:grid-cols-3">
-          <IconCard
-            icon={FileCheck2}
-            hue="blue"
-            title="Recorded with the work"
-            description="License, AI policy, territory and royalty are stored in the asset's metadata, next to its name, file, author and date. When the asset is sold or transferred, its license goes with it."
-          />
-          <IconCard
-            icon={Network}
-            hue="purple"
-            title="Decentralized information"
-            description="The metadata is stored on decentralized storage and the ownership record on a public blockchain. Neither depends on a Medialane server, so the terms stay readable if the platform stops operating."
-          />
-          <IconCard
-            icon={Lock}
-            hue="rose"
-            title="Immutable format"
-            description="The metadata is addressed by its own content, so any change would produce a different address. The terms a buyer reads today are the ones the owner set at creation."
-          />
-        </div>
+      <Wide>
+        <section className="scene-hero on-dark rounded-[2rem] p-8 sm:p-12">
+          <h2 className="max-w-2xl font-display text-[1.7rem] font-semibold leading-tight sm:text-[2.2rem]">The license is part of the asset</h2>
+          <p className="mt-3 max-w-2xl text-pretty text-[1.0625rem] leading-relaxed text-white/70">
+            Terms are not kept in a separate contract or on a website that can change. They are written into the asset when it is created.
+          </p>
+          <dl className="mt-10 grid gap-10 md:grid-cols-3">
+            {ASSET_PROPERTIES.map((property) => (
+              <div key={property.word}>
+                <dt className="font-display text-[1.6rem] font-semibold">{property.word}</dt>
+                <dd className="mt-2 text-pretty text-[0.9375rem] leading-relaxed text-white/70">{property.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Choose a license">
+        <Heading title="License presets">
           Each asset carries one of these presets, or custom terms. CC BY-SA is selected by default. Marketplaces, wallets and AI agents read the choice
           directly from the asset.
         </Heading>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="space-y-3 md:hidden">
           {PRESETS.map((preset) => (
-            <li key={preset.name} className="surface flex flex-col gap-4 p-6">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-display text-xl font-semibold text-foreground">{preset.name}</h3>
+            <li key={preset.name} className="rounded-[1.5rem] bg-foreground/[0.03] p-5">
+              <p className="flex items-center gap-2.5">
+                <span className="font-display text-lg font-semibold text-foreground">{preset.name}</span>
                 {preset.isDefault ? <span className="chip">Default</span> : null}
-              </div>
-              <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{preset.summary}</p>
-              <ul aria-label={`${preset.name} terms`} className="mt-auto flex flex-wrap gap-2 pt-1">
+              </p>
+              <p className="mt-1 text-pretty text-sm leading-relaxed text-foreground/60">{preset.summary}</p>
+              <ul className="mt-3 space-y-1.5 text-[0.9375rem]">
                 {(["commercial", "derivatives", "attribution"] as const).map((key) => (
-                  <li key={key} className={`rounded-full px-2.5 py-1 text-[0.8125rem] font-medium ${RULE_TONE[preset[key]]}`}>
+                  <li key={key} className="flex items-center gap-2 text-foreground/80">
+                    <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-full ${RULE_DOT[preset[key]]}`} />
                     {RULE_TEXT[key][preset[key]]}
                   </li>
                 ))}
@@ -197,23 +183,52 @@ export default async function LicensingPage() {
             </li>
           ))}
         </ul>
+        <div className="hidden md:block">
+          <table className="w-full border-separate border-spacing-y-1.5 text-left text-[0.9375rem]">
+            <thead>
+              <tr className="text-sm text-foreground/55">
+                <th scope="col" className="px-5 pb-2 font-medium">Preset</th>
+                <th scope="col" className="px-4 pb-2 font-medium">Commercial use</th>
+                <th scope="col" className="px-4 pb-2 font-medium">Adaptations</th>
+                <th scope="col" className="px-4 pb-2 font-medium">Credit</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRESETS.map((preset) => (
+                <tr key={preset.name} className="[&>*]:bg-foreground/[0.03]">
+                  <th scope="row" className="max-w-[26rem] rounded-l-2xl px-5 py-4 align-top font-normal">
+                    <span className="flex items-center gap-2.5">
+                      <span className="font-display text-lg font-semibold text-foreground">{preset.name}</span>
+                      {preset.isDefault ? <span className="chip">Default</span> : null}
+                    </span>
+                    <span className="mt-1 block text-pretty text-sm leading-relaxed text-foreground/60">{preset.summary}</span>
+                  </th>
+                  {(["commercial", "derivatives", "attribution"] as const).map((key, index) => (
+                    <td key={key} className={`px-4 py-4 align-top ${index === 2 ? "rounded-r-2xl" : ""}`}>
+                      <span className="flex items-center gap-2 text-foreground/80">
+                        <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-full ${RULE_DOT[preset[key]]}`} />
+                        {RULE_TEXT[key][preset[key]]}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Wide>
 
-      <Band
-        title="What every license states"
-        hue="purple"
-        description={<p>Beyond the preset, each asset records the terms below, so a buyer or an AI agent knows exactly what the owner granted.</p>}
-        aside={
-          <dl className="surface w-full max-w-[34rem] p-7 sm:p-8">
-            {TERMS.map((term, index) => (
-              <div key={term.label} className={index === 0 ? "" : "mt-6"}>
-                <dt className="font-display text-lg font-semibold text-foreground">{term.label}</dt>
-                <dd className="mt-1 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{term.value}</dd>
-              </div>
-            ))}
-          </dl>
-        }
-      />
+      <Wide className="space-y-10">
+        <Heading title="Further terms">Beyond the preset, each asset records these terms, so a buyer or an AI agent knows exactly what the owner granted.</Heading>
+        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {TERMS.map((term) => (
+            <div key={term.label} className="border-l-4 border-[hsl(var(--brand-purple))] pl-5">
+              <dt className="font-display text-lg font-semibold text-foreground">{term.label}</dt>
+              <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{term.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Wide>
 
       <Wide className="space-y-10">
         <Heading title="Licensing deals" />
@@ -241,11 +256,11 @@ export default async function LicensingPage() {
       <Questions items={QUESTIONS} />
 
       <NextStep
-        title="Set the terms of every work"
-        description="A license is chosen with every work registered on medialane.io. The team can advise on licensing whole catalogs."
+        title="Licensing for catalogs and products"
+        description="Set terms across a whole catalog on the Launchpad, or read and grant licenses from a product through the API."
         actions={[
-          { label: "Create an asset", href: CONSUMER_APP_URL },
           { label: "Contact the team", href: "/contact" },
+          { label: "Explore the API", href: "/developers" },
         ]}
       />
     </Page>

@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { Boxes, Camera, Code, Database, FileText, Landmark, Layers, MonitorSmartphone, Music, Newspaper } from "lucide-react";
-import { Heading, Text, TextLink } from "@/components/site/content";
-import { AsideHeader, IconCard, NextStep, Page, PlainTerms, Questions, RecordCard, Steps, UseCases, Wide } from "@/components/site/visuals";
-import { EXAMPLE_ASSET } from "@/lib/example-asset";
-import { assetRecord } from "@/lib/live-data";
+import { Heading, TextLink } from "@/components/site/content";
+import { AsideHeader, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
+import { AssetMosaic, LayerStack } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Tokenization";
 const description =
@@ -18,27 +15,45 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: title }),
 };
 
-const USES = [
-  { icon: Camera, hue: "blue" as const, title: "Photographers and agencies", description: "Register a portfolio with the license of each image, and sell editions or reuse rights." },
-  { icon: Newspaper, hue: "purple" as const, title: "Publishers", description: "Register articles and posts as they are published, with the WordPress plugin or the API." },
-  { icon: Music, hue: "maeve" as const, title: "Labels and musicians", description: "Register tracks and albums, and release them as limited editions with a royalty on resale." },
-  { icon: Landmark, hue: "rose" as const, title: "Archives and museums", description: "Register an entire collection at once, with a permanent record for every object, image and document." },
-  { icon: Database, hue: "orange" as const, title: "Data owners", description: "Register datasets with an AI policy, so anyone training on them knows the origin and the permissions." },
-  { icon: Boxes, hue: "blue" as const, title: "Software and 3D", description: "Register code, 3D models and other digital files with an open-source or custom license." },
+const SECTORS = [
+  { name: "Photography and stock", assets: "Portfolios, series and single images, each with its own license for reuse." },
+  { name: "Publishing and media", assets: "Articles, posts, illustrations and video, registered as they are published." },
+  { name: "Music and audio", assets: "Tracks, albums, stems and podcasts, released as single works or editions." },
+  { name: "Archives and museums", assets: "Whole collections of objects, scans and documents, with provenance per item." },
+  { name: "Data and research", assets: "Datasets and research outputs with an AI policy for every item." },
+  { name: "Software and 3D", assets: "Code, 3D models and design files under open-source or custom licenses." },
 ];
 
-const STEPS = [
-  { title: "Upload the work", description: "Add the file, a title and a description. Any file type works: image, audio, video, document, model or dataset." },
-  { title: "Set the terms", description: "Choose the license, whether AI may use the work, the territory and the royalty on resales." },
-  { title: "Create the asset", description: "The asset is created in the owner's wallet, and its record is stored on decentralized storage." },
-  { title: "Share, license or sell", description: "Show it anywhere, sell it on the marketplace, or let others license it. Anyone can verify the record." },
+const LAYERS = [
+  {
+    name: "Metadata",
+    text: "The file, title, description, license and AI policy form a metadata document stored on decentralized storage, at an address derived from its content. Any change would produce a different address, so the record cannot be altered unnoticed.",
+  },
+  {
+    name: "Token",
+    text: "A token created in the owner's collection, a smart contract on a public blockchain. It points to the metadata and records the owner and the registration date, timestamped by the network.",
+  },
+  {
+    name: "Ownership",
+    text: "The token sits in the owner's wallet. Holding it means owning the asset: it can be transferred, sold or licensed, and every change of ownership is recorded publicly.",
+  },
+];
+
+const ROUTES = ["Data Tokenization", "API and SDK", "WordPress plugin"];
+const ROUTE_LINKS: Record<string, string | undefined> = { "Data Tokenization": "/launchpad/data-tokenization", "API and SDK": "/developers" };
+const ROUTE_ROWS: { label: string; values: string[] }[] = [
+  { label: "Suited to", values: ["Catalogs, archives and datasets", "Products and internal systems", "Publishers on WordPress"] },
+  { label: "Input", values: ["A spreadsheet and a folder of files", "API calls from existing software", "Posts and pages as they are published"] },
+  { label: "Technical effort", values: ["None, guided in the portal", "Development team", "Plugin installation"] },
+  { label: "Terms", values: ["One license and AI policy per batch", "Set per asset", "Set for the site, applied per post"] },
 ];
 
 const RECORD_FIELDS = [
-  { label: "Title and description", value: "What the work is." },
+  { label: "Title and description", value: "The name of the work and a summary of its content." },
   { label: "File", value: "The work itself, stored at an address derived from its content." },
   { label: "Creator", value: "The account that registered it." },
-  { label: "Date", value: "When it was registered, recorded by the blockchain." },
+  { label: "Owner", value: "The wallet that holds the asset, updated with every transfer." },
+  { label: "Date", value: "The registration date, recorded by the blockchain." },
   { label: "License", value: "Commercial use, adaptations, credit and territory." },
   { label: "AI policy", value: "Allowed, Training Only or Not Allowed." },
   { label: "Royalty", value: "The creator's share of every resale through the marketplace." },
@@ -49,8 +64,8 @@ const QUESTIONS = [
     question: "Is technical knowledge required?",
     answer: (
       <p>
-        No. On <TextLink href={CONSUMER_APP_URL}>medialane.io</TextLink> sign-in takes an email address and a wallet is created automatically. Teams that register at scale
-        use the Launchpad or the API.
+        No. The Launchpad registers whole catalogs from a spreadsheet and a folder of files, without code. Development teams integrate registration into
+        their own systems through the API.
       </p>
     ),
   },
@@ -59,7 +74,7 @@ const QUESTIONS = [
     answer: <p>No. Each asset is created directly in the owner&apos;s wallet, inside a collection the owner controls. Medialane never holds assets or payments.</p>,
   },
   {
-    question: "What happens if Medialane stops operating?",
+    question: "Do the records depend on Medialane?",
     answer: (
       <p>
         The assets remain with their owners. The records live on a public blockchain and on decentralized storage, and they follow open standards, so other marketplaces and
@@ -77,7 +92,7 @@ const QUESTIONS = [
     ),
   },
   {
-    question: "What does it cost?",
+    question: "Does registration have a cost?",
     answer: (
       <p>
         The Launchpad and the API are paid with credits, at $0.01 each, and the price of every step is on <TextLink href="/pricing">Pricing</TextLink>. The
@@ -87,114 +102,143 @@ const QUESTIONS = [
   },
 ];
 
-export default async function TokenizationPage() {
-  const record = await assetRecord(EXAMPLE_ASSET.contract, EXAMPLE_ASSET.tokenId);
-
+export default function TokenizationPage() {
   return (
     <Page>
-      <AsideHeader
-        title={title}
-        description={description}
-        actions={[
-          { label: "Register a work", href: CONSUMER_APP_URL },
-          { label: "Register a catalog", href: "/launchpad/data-tokenization" },
-        ]}
-        aside={
-          typeof record === "string" ? (
-            <IconCard icon={Layers} hue="blue" title="A permanent record" description="Title, file, creator, date, license and AI policy, fixed at creation." />
-          ) : (
-            <RecordCard record={record} />
-          )
-        }
-      />
-
-      <PlainTerms title="What tokenization means">
-        <p>
-          Tokenizing a work means creating a <strong>digital asset</strong> for it: an entry on a public blockchain that records the work&apos;s title, file,
-          creator, date and license. It works like a title deed for creative work.
-        </p>
-        <p>
-          Because the record is public and cannot be changed, anyone can check who created the work and what they allow. Because the asset can be owned and
-          transferred, the work can be sold or licensed like any other property, with its terms always attached.
-        </p>
-      </PlainTerms>
-
-      <UseCases title="What people register" items={USES} />
-
-      <Wide className="space-y-10">
-        <Heading title="How it works">The same four steps on medialane.io, on the Launchpad and through the API.</Heading>
-        <Steps steps={STEPS} />
-      </Wide>
+      <AsideHeader title={title} description={description} aside={<AssetMosaic />} />
 
       <Wide>
-        <section className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-          <div className="space-y-5">
-            <Heading title="What the record holds" />
-            <Text>
-              <p>
-                Every asset carries the same record, written once at creation.
-                {typeof record === "string" ? null : ` The card at the top of this page is the live record of the photograph ${EXAMPLE_ASSET.name}.`} Anyone can
-                read any record on the <TextLink href="/lookup">asset lookup</TextLink>.
-              </p>
-            </Text>
-          </div>
-          <dl className="surface p-7 sm:p-8">
-            {RECORD_FIELDS.map((field, index) => (
-              <div key={field.label} className={`grid gap-1 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6 ${index === 0 ? "" : "mt-4"}`}>
-                <dt className="text-[0.9375rem] font-medium text-foreground">{field.label}</dt>
-                <dd className="text-[0.9375rem] leading-relaxed text-foreground/70">{field.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </Wide>
-
-      <Wide className="space-y-10">
-        <Heading title="Ways to register">Each route suits a different volume and workflow.</Heading>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <IconCard icon={MonitorSmartphone} hue="blue" title="medialane.io" href={CONSUMER_APP_URL} description="Single works, collections, limited editions and remixes, from a browser." />
-          <IconCard
-            icon={Layers}
-            hue="purple"
-            title="Data Tokenization"
-            href="/launchpad/data-tokenization"
-            description="Whole catalogs and datasets turned into digital assets at once, each item with its own record and terms."
-          />
-          <IconCard icon={Code} hue="maeve" title="API and SDK" href="/developers" description="Any kind of asset, created from an existing system or product." />
-          <IconCard icon={FileText} hue="orange" title="WordPress plugin" description="Tokenize & Protect registers every published post as a digital asset owned by its author, with its title, date, categories, license and AI policy on record." />
+        <div className="max-w-3xl space-y-6 text-pretty text-xl leading-relaxed text-foreground/80 sm:text-[1.375rem] [&_strong]:font-semibold [&_strong]:text-foreground">
+          <p>
+            Tokenizing a work creates a <strong>digital asset</strong> for it: an entry on a public blockchain that records the work&apos;s title, file,
+            creator, date and license. It works like a title deed for creative work and data.
+          </p>
+          <p>
+            The record is public and cannot be changed, so anyone can check who created the work and what the owner allows. The asset can be owned and
+            transferred, so the work can be sold or licensed like any other property, with its terms attached.
+          </p>
         </div>
       </Wide>
 
       <Wide>
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div className="surface space-y-5 p-7 sm:p-10">
-            <Heading title="Works everywhere" />
-            <Text>
-              <p>
-                Assets follow open standards (ERC-721 for unique works, ERC-1155 for editions) and the metadata format marketplaces already read. Other
-                marketplaces, wallets and explorers display them, and they stay readable if Medialane stops operating.
-              </p>
-            </Text>
+        <section className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+          <LayerStack />
+          <div className="space-y-8">
+            <Heading title="From file to digital asset">Three linked records prove who owns a work, when it was registered and under which terms it may be used.</Heading>
+            <dl className="space-y-6">
+              {LAYERS.map((layer) => (
+                <div key={layer.name}>
+                  <dt className="font-display text-lg font-semibold text-foreground">{layer.name}</dt>
+                  <dd className="mt-1 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{layer.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="surface space-y-5 p-7 sm:p-10">
-            <Heading title="Owned, never held" />
-            <Text>
-              <p>
-                Each asset is created in its owner&apos;s wallet, inside a collection the owner controls. Medialane never holds it. The owner decides when to
-                sell it, license it or keep it.
-              </p>
-            </Text>
-          </div>
+        </section>
+      </Wide>
+
+      <Wide className="space-y-10">
+        <Heading title="Asset metadata">Written when the asset is created and unchanged afterwards. Every registration includes these fields.</Heading>
+        <dl className="grid gap-px overflow-hidden rounded-[1.75rem] bg-foreground/[0.06] sm:grid-cols-2 lg:grid-cols-4">
+          {RECORD_FIELDS.map((field) => (
+            <div key={field.label} className="bg-background p-6 sm:p-7">
+              <dt className="font-display text-lg font-semibold text-foreground">{field.label}</dt>
+              <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{field.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Wide>
+
+      <Wide className="space-y-10">
+        <Heading title="Assets by sector" />
+        <dl className="grid gap-x-16 gap-y-8 md:grid-cols-2">
+          {SECTORS.map((sector, index) => (
+            <div key={sector.name} className="grid grid-cols-[0.375rem_minmax(0,1fr)] gap-5">
+              <span aria-hidden className={`rounded-full ${["bg-[hsl(var(--brand-blue))]", "bg-[hsl(var(--brand-purple))]", "bg-[hsl(var(--brand-maeve))]", "bg-[hsl(var(--brand-rose))]", "bg-[hsl(var(--brand-orange))]", "bg-[hsl(var(--brand-blue))]"][index]}`} />
+              <div>
+                <dt className="font-display text-xl font-semibold text-foreground">{sector.name}</dt>
+                <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{sector.assets}</dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+      </Wide>
+
+      <Wide className="space-y-10">
+        <Heading title="Registration options">Every route produces the same kind of asset. They differ in volume and workflow.</Heading>
+        <div className="space-y-3 md:hidden">
+          {ROUTES.map((route, column) => (
+            <section key={route} className="rounded-[1.5rem] bg-foreground/[0.035] p-6">
+              <h3 className="font-display text-xl font-semibold text-foreground">
+                {ROUTE_LINKS[route] ? <TextLink href={ROUTE_LINKS[route]!}>{route}</TextLink> : route}
+              </h3>
+              <dl className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed">
+                {ROUTE_ROWS.map((row) => (
+                  <div key={row.label}>
+                    <dt className="font-medium text-foreground">{row.label}</dt>
+                    <dd className="text-foreground/70">{row.values[column]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))}
+        </div>
+        <div className="hidden md:block">
+          <table className="w-full border-separate border-spacing-0 text-left text-[0.9375rem] leading-relaxed">
+            <thead>
+              <tr>
+                <td className="w-[11rem]" />
+                {ROUTES.map((route) => (
+                  <th key={route} scope="col" className="px-5 pb-4 align-bottom font-display text-lg font-semibold text-foreground">
+                    {ROUTE_LINKS[route] ? <TextLink href={ROUTE_LINKS[route]!}>{route}</TextLink> : route}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ROUTE_ROWS.map((row, index) => (
+                <tr key={row.label} className={index % 2 === 0 ? "[&>*]:bg-foreground/[0.035]" : ""}>
+                  <th scope="row" className="rounded-l-2xl px-5 py-4 align-top font-medium text-foreground">
+                    {row.label}
+                  </th>
+                  {row.values.map((value, column) => (
+                    <td key={column} className={`px-5 py-4 align-top text-foreground/70 ${column === row.values.length - 1 ? "rounded-r-2xl" : ""}`}>
+                      {value}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Wide>
+
+      <Wide>
+        <div className="grid gap-12 md:grid-cols-2 md:gap-20">
+          <section className="space-y-4">
+            <h2 className="font-display text-[1.7rem] font-semibold leading-tight text-foreground sm:text-[2rem]">Works everywhere</h2>
+            <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">
+              Assets follow open standards (ERC-721 for unique works, ERC-1155 for editions) and the metadata format marketplaces already read. Other
+              marketplaces, wallets and explorers display them, and they stay readable if Medialane stops operating.
+            </p>
+          </section>
+          <section className="space-y-4">
+            <h2 className="font-display text-[1.7rem] font-semibold leading-tight text-foreground sm:text-[2rem]">Owned, never held</h2>
+            <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">
+              Each asset is created in its owner&apos;s wallet, inside a collection the owner controls. Medialane never holds it. The owner decides when to sell
+              it, license it or keep it.
+            </p>
+          </section>
         </div>
       </Wide>
 
       <Questions items={QUESTIONS} />
 
       <NextStep
-        title="Register the first work"
-        description="Start with a single work on medialane.io, or register a full catalog on the Launchpad."
+        title="Tokenization at scale"
+        description="Turn catalogs and datasets into digital assets on the Launchpad, or tokenize from an existing system through the API."
         actions={[
-          { label: "Register a work", href: CONSUMER_APP_URL },
+          { label: "Register a catalog", href: "/launchpad/data-tokenization" },
           { label: "Contact the team", href: "/contact" },
         ]}
       />
