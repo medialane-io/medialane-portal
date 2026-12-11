@@ -76,7 +76,7 @@ export default async function DevelopersPage() {
         }
       />
 
-      <UseCases title="Use cases" description="The same API powers Medialane's own apps, so anything they do is available to any product." items={BUILDS} />
+      <UseCases title="Integrations" description="The same API powers Medialane's own apps, so anything they do is available to any product." items={BUILDS} />
 
       <Wide className="space-y-10">
         <Heading title="Architecture">

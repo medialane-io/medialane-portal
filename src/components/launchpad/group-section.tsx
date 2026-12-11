@@ -92,7 +92,7 @@ export function GroupSection({
             <Textarea
               value={group.description}
               onChange={(e) => group.setDescription(e.target.value)}
-              placeholder="What this collection holds"
+              placeholder="Contents of the collection"
               rows={3}
               maxLength={500}
               disabled={disabled}

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { CircleDollarSign, Code, FileText, MonitorSmartphone, Rocket, Store, Ticket, Wallet, type LucideIcon } from "lucide-react";
+import { Boxes, CircleDollarSign, Code, FileText, Layers, MonitorSmartphone, Rocket, Store, Ticket, Wallet, Zap, type LucideIcon } from "lucide-react";
 import { listServices } from "@medialane/sdk";
 import { Heading, TextLink } from "@/components/site/content";
-import { Actions, IconCard, Page, Steps, Wide, type Hue } from "@/components/site/visuals";
+import { Actions, IconCard, Page, Wide, type Hue } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { CONSUMER_APP_URL, DAPP_URL } from "@/lib/site";
 
@@ -76,11 +76,31 @@ const GROUPS: { id: string; title: string; hue: Hue; icon: LucideIcon; summary: 
   },
 ];
 
-const STEPS = [
-  { title: "Choose a service", description: "Pick the kind of asset required: a single work, editions, a drop, tickets or a coin." },
-  { title: "Set the terms", description: "Add the file and details, then the license, AI policy, royalty, and the price or supply where they apply." },
-  { title: "Create the assets", description: "The assets are created in the owner's wallet, with their record on a public blockchain and their metadata on decentralized storage." },
-  { title: "Use and trade them", description: "Owners and buyers can do what the service allows, such as list, buy, transfer or redeem." },
+const ANATOMY: { icon: LucideIcon; hue: Hue; title: string; description: string }[] = [
+  {
+    icon: FileText,
+    hue: "blue",
+    title: "Contract template",
+    description: "Open-source smart contract code that defines one kind of asset: unique works, editions, drops, tickets, memberships or coins.",
+  },
+  {
+    icon: Boxes,
+    hue: "purple",
+    title: "Collection",
+    description: "A contract created from the template and owned by its creator. Medialane holds no control over it.",
+  },
+  {
+    icon: Layers,
+    hue: "maeve",
+    title: "Assets",
+    description: "Created inside the collection, with their record on a public blockchain and their metadata on decentralized storage.",
+  },
+  {
+    icon: Zap,
+    hue: "rose",
+    title: "Actions",
+    description: "The operations a service allows on its assets, such as list, buy, transfer, claim or redeem, described below.",
+  },
 ];
 
 const ENTRY_POINTS: { icon: LucideIcon; hue: Hue; title: string; href: string; description: string }[] = [
@@ -204,8 +224,14 @@ export default function ServicesPage() {
       </header>
 
       <Wide className="space-y-10">
-        <Heading title="Service process">The same four steps apply on the Launchpad, on medialane.io and through the API.</Heading>
-        <Steps steps={STEPS} />
+        <Heading title="Structure of a service">
+          Every service combines a contract template, a collection owned by its creator, the assets inside it and the actions those assets allow.
+        </Heading>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {ANATOMY.map((part) => (
+            <IconCard key={part.title} {...part} />
+          ))}
+        </div>
       </Wide>
 
       {GROUPS.map((group) => (

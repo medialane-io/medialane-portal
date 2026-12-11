@@ -122,7 +122,7 @@ export function CertificateEmissionTask() {
               <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Course completion" disabled={busy} />
             </Field>
             <Field label="Description">
-              <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What it certifies" rows={3} disabled={busy} />
+              <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="The achievement or attendance it certifies" rows={3} disabled={busy} />
             </Field>
           </div>
         </div>

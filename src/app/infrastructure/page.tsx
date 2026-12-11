@@ -23,7 +23,7 @@ const LAYERS: { name: string; hue: Hue; icon: LucideIcon; items: string; text: s
     hue: "blue",
     icon: AppWindow,
     items: "medialane.io · Medialane Dapp · Launchpad · WordPress plugin · partner products",
-    text: "Where people create, register and trade. Medialane's own apps are one way in, and any product can be another.",
+    text: "The entry points for creating, registering and trading. Medialane's own apps are one way in, and any product can be another.",
     href: CONSUMER_APP_URL,
     link: "medialane.io",
   },
@@ -124,7 +124,7 @@ export default function InfrastructurePage() {
       />
 
       <Wide className="space-y-10">
-        <Heading title="Four layers, all open">
+        <Heading title="Open layers">
           Each layer works on its own and is open to anyone. Use the apps, integrate the services into a product, or build directly on the protocols.
         </Heading>
         <div className="grid gap-5 md:grid-cols-2">

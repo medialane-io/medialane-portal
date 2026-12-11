@@ -196,7 +196,7 @@ export async function HomePage() {
       </Wide>
 
       <UseCases
-        title="Use cases"
+        title="Sectors"
         description="Businesses of every size, institutions, independent professionals, developers and AI agents that work with content and data."
         items={INDUSTRIES}
       />

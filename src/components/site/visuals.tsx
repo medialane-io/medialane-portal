@@ -227,7 +227,7 @@ export function SidePhotoHero({ image, title, description }: { image: string; ti
 
 /* Explaining blocks, used in the same order on every service page: in plain terms, use cases, questions, next step. */
 
-/** What a concept means, without jargon. */
+/** A concept explained without jargon. */
 export function PlainTerms({ title, label = "Overview", children }: { title: string; label?: string; children: ReactNode }) {
   return (
     <section className={`${WIDE}`}>
@@ -383,17 +383,15 @@ export function DotList({ items }: { items: readonly { title: string; descriptio
   );
 }
 
-/** Numbered cards for a sequence of steps. */
+/** Cards for related points, each with a brand-colored accent. No numbering. */
 export function Steps({ steps }: { steps: readonly { title: string; description: string }[] }) {
   return (
-    <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step, index) => {
         const hue = SEQUENCE_HUES[index % SEQUENCE_HUES.length]!;
         return (
-          <li key={step.title} style={hueVar(hue)} className="surface flex flex-col gap-5 p-6 sm:p-7">
-            <span aria-hidden className="icon-tile h-10 w-10 font-display text-lg font-semibold">
-              {index + 1}
-            </span>
+          <li key={step.title} style={hueVar(hue)} className="surface flex flex-col gap-4 p-6 sm:p-7">
+            <span aria-hidden className="h-1.5 w-10 rounded-full bg-[hsl(var(--h))]" />
             <div className="space-y-1.5">
               <h3 className="font-display text-lg font-semibold text-foreground">{step.title}</h3>
               <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{step.description}</p>
@@ -401,7 +399,7 @@ export function Steps({ steps }: { steps: readonly { title: string; description:
           </li>
         );
       })}
-    </ol>
+    </ul>
   );
 }
 

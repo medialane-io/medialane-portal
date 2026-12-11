@@ -76,18 +76,18 @@ const FEES = [
 
 const QUESTIONS = [
   {
-    question: "When does the seller receive the payment?",
-    answer: <p>Immediately. The payment reaches the seller in the same transaction that delivers the asset to the buyer. Medialane never holds the funds.</p>,
+    question: "Is the seller paid immediately?",
+    answer: <p>Yes. The payment reaches the seller in the same transaction that delivers the asset to the buyer. Medialane never holds the funds.</p>,
   },
   {
-    question: "Which currencies can buyers use?",
-    answer: <p>USDC and USDT, which track the US dollar, and ETH, STRK and WBTC. Prices are always shown in US dollars as well.</p>,
+    question: "Are several currencies accepted?",
+    answer: <p>Yes: USDC and USDT, which track the US dollar, and ETH, STRK and WBTC. Prices are always shown in US dollars as well.</p>,
   },
   {
-    question: "How are royalties paid?",
+    question: "Are royalties paid automatically?",
     answer: (
       <p>
-        When a collection sets a royalty, the Medialane marketplace pays it to the creator on every sale, up to a maximum the seller agrees to. Other marketplaces
+        On the Medialane marketplace, yes. When a collection sets a royalty, the marketplace pays it to the creator on every sale, up to a maximum the seller agrees to. Other marketplaces
         decide for themselves whether to pay it.
       </p>
     ),
@@ -140,7 +140,7 @@ export default function MonetizationPage() {
       <UseCases title="Revenue models" description="Every one of these is available on medialane.io and through the API." items={WAYS} />
 
       <Wide className="space-y-10">
-        <Heading title="Sale process" />
+        <Heading title="Settlement of a sale" />
         <Steps steps={SALE_STEPS} />
       </Wide>
 

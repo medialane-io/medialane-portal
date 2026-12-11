@@ -74,11 +74,11 @@ const TERMS: { label: string; value: string }[] = [
 
 const QUESTIONS = [
   {
-    question: "Which license fits which purpose?",
+    question: "Is one license right for every work?",
     answer: (
       <>
         <p>
-          It depends on how the work should be used. CC BY-SA, the default, lets anyone reuse and adapt it with credit, keeping adaptations open. A
+          No. The choice depends on how the work should be used. CC BY-SA, the default, lets anyone reuse and adapt it with credit, keeping adaptations open. A
           non-commercial license (NC) stops others from making money with it. All Rights Reserved means every use needs the owner&apos;s permission, which the owner can then
           sell through license requests.
         </p>
@@ -95,7 +95,7 @@ const QUESTIONS = [
     ),
   },
   {
-    question: "What if someone ignores the license?",
+    question: "Is there recourse if a license is ignored?",
     answer: (
       <p>
         The record is public, timestamped evidence of the terms the owner set and when, which supports the owner in a dispute. Disputes are settled under the law of each

@@ -73,7 +73,7 @@ const SIDES: { title: string; hue: Hue; points: string[] }[] = [
 
 const RECORD_FIELDS = [
   { label: "Creator", value: "The wallet that registered the work, the public identity of its author or rights holder." },
-  { label: "Creation date", value: "When the work was registered, timestamped by a public blockchain." },
+  { label: "Creation date", value: "The registration date, timestamped by a public blockchain." },
   { label: "License", value: "The license type and its terms: commercial use, adaptations, attribution and territory." },
   { label: "AI policy", value: "Allowed, Training Only or Not Allowed, set when the work is registered." },
   { label: "Origin", value: "For a remix or derivative, the original work it comes from." },
@@ -120,10 +120,10 @@ const QUESTIONS = [
     answer: <p>The policy is fixed once the work is registered. To offer different terms, the owner registers a new version, and the original stays on record.</p>,
   },
   {
-    question: "How do AI teams access the information?",
+    question: "Can AI teams read the information through software?",
     answer: (
       <p>
-        Through the public API, paid per call with credits. AI agents can sign in and pay for calls on their own, as described on{" "}
+        Yes, through the public API, paid per call with credits. AI agents can sign in and pay for calls on their own, as described on{" "}
         <TextLink href="/agents">AI agents</TextLink>.
       </p>
     ),
@@ -165,13 +165,13 @@ export default function AiDataPage() {
           allowed. Rights holders lose control of their work, and AI companies carry the legal and reputational risk.
         </p>
         <p>
-          <strong>When every item carries its own AI policy, both sides can see the terms before training starts.</strong> Rights holders set them once, and AI
+          <strong>With an AI policy on every item, both sides see the terms before training starts.</strong> Rights holders set them once, and AI
           teams read them through software, item by item.
         </p>
       </PlainTerms>
 
       <Wide className="space-y-10">
-        <Heading title="Three AI policies">Every registered work carries exactly one, alongside its license.</Heading>
+        <Heading title="AI policies">Every registered work carries a single AI policy, alongside its license.</Heading>
         <div className="grid gap-5 md:grid-cols-3">
           {POLICIES.map((policy) => (
             <article key={policy.name} style={hueVar(policy.hue)} className="surface flex flex-col gap-5 p-7 sm:p-8">
@@ -219,10 +219,10 @@ export default function AiDataPage() {
         </dl>
       </Wide>
 
-      <UseCases title="Use cases" items={USES} />
+      <UseCases title="Sectors" items={USES} />
 
       <Wide className="space-y-10">
-        <Heading title="Process" />
+        <Heading title="From registration to licensed use" />
         <Steps steps={STEPS} />
       </Wide>
 

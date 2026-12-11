@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Boxes, Camera, Code, Database, FileText, Landmark, Layers, MonitorSmartphone, Music, Newspaper } from "lucide-react";
+import { Boxes, Camera, Code, Database, FileText, Fingerprint, Landmark, Layers, MonitorSmartphone, Music, Newspaper, Wallet } from "lucide-react";
 import { Heading, Text, TextLink } from "@/components/site/content";
-import { AsideHeader, IconCard, NextStep, Page, PlainTerms, Questions, RecordCard, Steps, UseCases, Wide } from "@/components/site/visuals";
+import { AsideHeader, IconCard, NextStep, Page, PlainTerms, Questions, RecordCard, UseCases, Wide } from "@/components/site/visuals";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { assetRecord } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
@@ -27,18 +27,35 @@ const USES = [
   { icon: Boxes, hue: "blue" as const, title: "Software and 3D", description: "Register code, 3D models and other digital files with an open-source or custom license." },
 ];
 
-const STEPS = [
-  { title: "Upload the work", description: "Add the file, a title and a description. Any file type works: image, audio, video, document, model or dataset." },
-  { title: "Set the terms", description: "Choose the license, whether AI may use the work, the territory and the royalty on resales." },
-  { title: "Create the asset", description: "The asset is created in the owner's wallet, and its record is stored on decentralized storage." },
-  { title: "Share, license or sell", description: "Show it anywhere, sell it on the marketplace, or let others license it. Anyone can verify the record." },
+const LAYERS = [
+  {
+    icon: FileText,
+    hue: "blue" as const,
+    title: "Metadata",
+    description:
+      "The file, title, description, license and AI policy form a metadata document stored on decentralized storage, at an address derived from its content. Any change would produce a different address, so the record cannot be altered unnoticed.",
+  },
+  {
+    icon: Fingerprint,
+    hue: "purple" as const,
+    title: "Token",
+    description:
+      "A token is created in the owner's collection, a smart contract on a public blockchain. It points to the metadata and records the owner and the registration date, timestamped by the network.",
+  },
+  {
+    icon: Wallet,
+    hue: "maeve" as const,
+    title: "Ownership",
+    description:
+      "The token sits in the owner's wallet. Holding it means owning the asset: it can be transferred, sold or licensed, and every change of ownership is recorded publicly.",
+  },
 ];
 
 const RECORD_FIELDS = [
-  { label: "Title and description", value: "What the work is." },
+  { label: "Title and description", value: "The name of the work and a summary of its content." },
   { label: "File", value: "The work itself, stored at an address derived from its content." },
   { label: "Creator", value: "The account that registered it." },
-  { label: "Date", value: "When it was registered, recorded by the blockchain." },
+  { label: "Date", value: "The registration date, recorded by the blockchain." },
   { label: "License", value: "Commercial use, adaptations, credit and territory." },
   { label: "AI policy", value: "Allowed, Training Only or Not Allowed." },
   { label: "Royalty", value: "The creator's share of every resale through the marketplace." },
@@ -59,7 +76,7 @@ const QUESTIONS = [
     answer: <p>No. Each asset is created directly in the owner&apos;s wallet, inside a collection the owner controls. Medialane never holds assets or payments.</p>,
   },
   {
-    question: "What happens if Medialane stops operating?",
+    question: "Do the records depend on Medialane?",
     answer: (
       <p>
         The assets remain with their owners. The records live on a public blockchain and on decentralized storage, and they follow open standards, so other marketplaces and
@@ -77,7 +94,7 @@ const QUESTIONS = [
     ),
   },
   {
-    question: "What does it cost?",
+    question: "Does registration have a cost?",
     answer: (
       <p>
         The Launchpad and the API are paid with credits, at $0.01 each, and the price of every step is on <TextLink href="/pricing">Pricing</TextLink>. The
@@ -115,11 +132,17 @@ export default async function TokenizationPage() {
         </p>
       </PlainTerms>
 
-      <UseCases title="Use cases" items={USES} />
+      <UseCases title="Assets by sector" items={USES} />
 
       <Wide className="space-y-10">
-        <Heading title="Process">The same four steps on medialane.io, on the Launchpad and through the API.</Heading>
-        <Steps steps={STEPS} />
+        <Heading title="From file to digital asset">
+          A tokenized work rests on three linked records. Together they prove who owns it, when it was registered and under which terms it may be used.
+        </Heading>
+        <div className="grid gap-5 md:grid-cols-3">
+          {LAYERS.map((layer) => (
+            <IconCard key={layer.title} {...layer} />
+          ))}
+        </div>
       </Wide>
 
       <Wide>

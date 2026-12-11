@@ -103,7 +103,7 @@ export default function GlobalMarketsPage() {
 
       <Wide className="space-y-10">
         <Heading title="Onchain, online and censorship resistant">
-          The market runs on smart contracts on a public blockchain, not on a company&apos;s servers. What the contracts allow, they allow for everyone.
+          The market runs on smart contracts on a public blockchain, not on a company&apos;s servers. The contracts apply the same rules to everyone.
         </Heading>
         <div className="grid gap-5 md:grid-cols-3">
           <IconCard

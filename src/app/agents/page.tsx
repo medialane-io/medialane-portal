@@ -25,7 +25,7 @@ export default function AgentsPage() {
           steps={[
             { title: "Sign in", description: "The agent signs in with its own keypair. No account form and no human approval." },
             { title: "Make a call", description: "It asks the API for data, such as a work's license, or for an action, such as a purchase." },
-            { title: "Pay", description: "When credits are needed, the API replies with a price and the agent pays in USDC." },
+            { title: "Pay", description: "If credits are needed, the API replies with a price and the agent pays in USDC." },
             { title: "Continue", description: "The call goes through, and leftover credits pay for later calls." },
           ]}
         />

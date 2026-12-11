@@ -41,7 +41,7 @@ export default function LaunchpadPage() {
       </PlainTerms>
 
       <Wide className="space-y-10">
-        <Heading title="Three services" />
+        <Heading title="Launchpad services" />
         <div className="grid gap-5 lg:grid-cols-3">
           {KEYS.map((key) => {
             const about = LAUNCHPAD_ABOUT[key];

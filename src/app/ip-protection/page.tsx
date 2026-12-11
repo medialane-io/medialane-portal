@@ -116,15 +116,15 @@ const QUESTIONS = [
     ),
   },
   {
-    question: "Who can check a record?",
+    question: "Can anyone check a record?",
     answer: (
       <p>
-        Anyone, without an account. Paste the link of an asset into the <TextLink href="/lookup">asset lookup</TextLink>, or read it through the API.
+        Yes, without an account. Paste the link of an asset into the <TextLink href="/lookup">asset lookup</TextLink>, or read it through the API.
       </p>
     ),
   },
   {
-    question: "What does registration cost?",
+    question: "Does registration have a cost?",
     answer: <p>Registration runs on Mediolano, an independent protocol that charges no fee. Launchpad and API services are paid with credits.</p>,
   },
 ];
@@ -198,7 +198,7 @@ export default async function IpProtectionPage() {
         }
       />
 
-      <UseCases title="Use cases" description="Anyone who creates, commissions or holds creative work and data." items={USES} />
+      <UseCases title="Sectors" description="Proof of authorship for every business that creates, commissions or holds creative work and data." items={USES} />
 
       <Wide className="space-y-10">
         <Heading title="The record and the law" />
