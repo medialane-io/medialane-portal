@@ -36,7 +36,34 @@ input[type="number"] {
 
 /* Flat brand colors, as on medialane.io: no glows, color washes, gradient fills or colored shadows. */
 
-.hue-border { border: 1px solid hsl(var(--h) / 0.28); }
+/* Surfaces, after medialane.com.br: solid tinted blocks instead of hairline outlines. */
+.surface {
+  border-radius: 1.75rem;
+  background: hsl(var(--muted) / 0.7);
+}
+.dark .surface { background: hsl(var(--card)); }
+.band .surface, .surface .surface { background: hsl(var(--background)); }
+.dark .band .surface, .dark .surface .surface { background: hsl(var(--muted) / 0.55); }
+.hue-border { border: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-primary { background: hsl(var(--brand-blue)); color: #fff; }
+.btn-primary:hover { background: hsl(240 100% 42%); }
+.btn-ghost { border: 1px solid hsl(var(--foreground) / 0.2); color: hsl(var(--foreground)); }
+.btn-ghost:hover { border-color: hsl(var(--foreground) / 0.5); }
+.on-dark .btn-ghost { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+.on-dark .btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
 .icon-tile {
   display: inline-flex;
   flex-shrink: 0;
@@ -50,19 +77,18 @@ input[type="number"] {
   display: inline-flex;
   align-items: center;
   border-radius: 9999px;
-  border: 1px solid hsl(var(--h) / 0.3);
-  background: hsl(var(--h) / 0.08);
-  padding: 0.375rem 0.875rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: hsl(var(--foreground));
+  background: hsl(var(--h, var(--brand-blue)));
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff;
 }
 
 .band {
   color: hsl(var(--foreground));
-  border-block: 1px solid hsl(var(--border));
-  background: hsl(var(--muted) / 0.4);
+  background: hsl(var(--muted) / 0.7);
 }
+.dark .band { background: hsl(var(--card)); }
 
 .side-photo {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
@@ -79,9 +105,10 @@ input[type="number"] {
   border-radius: 1.75rem;
   padding: 1.75rem;
   color: hsl(var(--foreground));
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 24px 48px -24px rgb(15 23 42 / 0.18);
 }
+.dark .record-card { background: hsl(var(--muted)); box-shadow: none; }
 .record-card a { color: hsl(var(--foreground)); text-decoration: underline; text-decoration-color: hsl(var(--foreground) / 0.3); text-underline-offset: 4px; }
 .record-badge {
   display: inline-flex;
@@ -148,7 +175,6 @@ input[type="number"] {
 .flow-label {
   position: relative;
   border-radius: 9999px;
-  border: 1px solid hsl(var(--border));
   background: hsl(var(--background));
   padding: 0.15rem 0.6rem;
   font-size: 0.75rem;
@@ -160,4 +186,39 @@ input[type="number"] {
   .flow-link { flex: 1 1 0; min-width: 3rem; max-width: 10rem; min-height: 0; height: 4rem; }
   .flow-line { top: 50%; bottom: auto; left: 0.25rem; right: 0.25rem; border-left: 0; border-top: 2px dashed hsl(var(--brand-maeve) / 0.7); }
   .flow-label { transform: translateY(-1.15rem); }
+}
+
+/* The home page's opening scene, after the hero on medialane.com.br */
+
+.scene-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(60% 70% at 50% 42%, hsl(240 100% 62% / 0.3), transparent 72%),
+    radial-gradient(40% 55% at 14% 85%, hsl(var(--brand-purple) / 0.22), transparent 70%),
+    radial-gradient(40% 55% at 88% 18%, hsl(var(--brand-rose) / 0.16), transparent 70%),
+    hsl(var(--brand-navy));
+}
+.scene-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(45% 40% at 50% 50%, rgba(10, 14, 31, 0.7), transparent 100%);
+}
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.scene-canvas[data-ready] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-canvas { transition: none; }
 }

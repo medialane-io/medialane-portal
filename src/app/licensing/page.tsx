@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { CodeSample } from "@/components/site/code-sample";
-import { Heading, Split, Table, Text } from "@/components/site/content";
-import { Chips, ImageCard, LeftHeader, Page, Wide } from "@/components/site/visuals";
+import { FileCheck2, Lock, Network } from "lucide-react";
+import { Heading, TextLink } from "@/components/site/content";
+import { AsideHeader, Band, IconCard, ImageCard, NextStep, Page, PlainTerms, Questions, RecordCard, Wide } from "@/components/site/visuals";
+import { EXAMPLE_ASSET } from "@/lib/example-asset";
+import { assetRecord, type AssetRecord } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
+import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Content licensing";
-const description = "Each asset carries its license terms, chosen from 11 presets or written by the owner, in a format any marketplace or AI agent can read.";
+const description =
+  "Every asset carries its license: who may use the work, for what, and on which terms. The license is part of the asset itself, so it travels with the work wherever it goes.";
 
 export const metadata: Metadata = {
   title,
@@ -14,97 +18,202 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: title }),
 };
 
-const PRESETS = [
-  ["CC BY-SA (default)", "Yes", "Share-alike", "Required"],
-  ["CC BY", "Yes", "Allowed", "Required"],
-  ["CC BY-NC", "No", "Allowed", "Required"],
-  ["CC BY-ND", "Yes", "Not allowed", "Required"],
-  ["CC BY-NC-SA", "No", "Share-alike", "Required"],
-  ["CC BY-NC-ND", "No", "Not allowed", "Required"],
-  ["CC0", "Yes", "Allowed", "Not required"],
-  ["MIT", "Yes", "Allowed", "Required"],
-  ["Apache 2.0", "Yes", "Allowed", "Required"],
-  ["All Rights Reserved", "No", "Not allowed", "Required"],
-  ["Custom", "Set by the owner", "Set by the owner", "Set by the owner"],
+type Rule = "yes" | "no" | "alike" | "owner";
+
+const PRESETS: { name: string; summary: string; commercial: Rule; derivatives: Rule; attribution: Rule; isDefault?: boolean }[] = [
+  {
+    name: "CC BY-SA",
+    isDefault: true,
+    summary: "Anyone can use and adapt the work, including commercially, if they credit the creator and share adaptations under the same license.",
+    commercial: "yes",
+    derivatives: "alike",
+    attribution: "yes",
+  },
+  { name: "CC BY", summary: "Anyone can use and adapt the work for any purpose, as long as they credit the creator.", commercial: "yes", derivatives: "yes", attribution: "yes" },
+  { name: "CC BY-NC", summary: "Anyone can use and adapt the work for non-commercial purposes, with credit.", commercial: "no", derivatives: "yes", attribution: "yes" },
+  { name: "CC BY-ND", summary: "Anyone can share the work, including commercially, with credit, but not change it.", commercial: "yes", derivatives: "no", attribution: "yes" },
+  {
+    name: "CC BY-NC-SA",
+    summary: "Non-commercial use and adaptation, with credit, and adaptations shared under the same license.",
+    commercial: "no",
+    derivatives: "alike",
+    attribution: "yes",
+  },
+  { name: "CC BY-NC-ND", summary: "Non-commercial sharing only, with credit and without changes.", commercial: "no", derivatives: "no", attribution: "yes" },
+  { name: "CC0", summary: "No rights reserved: anyone can use the work for any purpose, without credit.", commercial: "yes", derivatives: "yes", attribution: "no" },
+  { name: "MIT", summary: "A permissive license common for code: use, change and sell, keeping the copyright notice.", commercial: "yes", derivatives: "yes", attribution: "yes" },
+  { name: "Apache 2.0", summary: "A permissive license for code, like MIT, that also grants the right to use any related patents.", commercial: "yes", derivatives: "yes", attribution: "yes" },
+  {
+    name: "All Rights Reserved",
+    summary: "No use without the owner's permission. Licenses are agreed one at a time, through license requests.",
+    commercial: "no",
+    derivatives: "no",
+    attribution: "yes",
+  },
+  { name: "Custom", summary: "Terms written by the owner, with a link to their own legal text.", commercial: "owner", derivatives: "owner", attribution: "owner" },
 ];
 
-const PRESET_NAMES = PRESETS.map(([name]) => name!.replace(" (default)", ""));
-const REGIONS = ["Worldwide", "North America", "Europe", "Asia-Pacific", "Latin America", "Middle East and Africa"];
-
-const BADGE: Record<string, string> = {
-  Yes: "bg-brand-blue/12 text-[hsl(var(--brand-blue))]",
-  Allowed: "bg-brand-blue/12 text-[hsl(var(--brand-blue))]",
-  "Not required": "bg-brand-blue/12 text-[hsl(var(--brand-blue))]",
-  "Share-alike": "bg-brand-purple/12 text-[hsl(var(--brand-purple))]",
-  Required: "bg-brand-purple/12 text-[hsl(var(--brand-purple))]",
-  No: "bg-brand-rose/12 text-[hsl(var(--brand-rose))]",
-  "Not allowed": "bg-brand-rose/12 text-[hsl(var(--brand-rose))]",
+const RULE_TEXT: Record<"commercial" | "derivatives" | "attribution", Record<Rule, string>> = {
+  commercial: { yes: "Commercial use", no: "Non-commercial", alike: "", owner: "Set by the owner" },
+  derivatives: { yes: "Adaptations allowed", no: "No adaptations", alike: "Share-alike", owner: "Set by the owner" },
+  attribution: { yes: "Credit required", no: "No credit needed", alike: "", owner: "Set by the owner" },
 };
 
-const badge = (value: string) =>
-  BADGE[value] ? (
-    <span key={value} className={`inline-flex rounded-full px-2.5 py-0.5 text-sm font-medium ${BADGE[value]}`}>
-      {value}
-    </span>
-  ) : (
-    value
-  );
+const RULE_TONE: Record<Rule, string> = {
+  yes: "bg-brand-blue/10 text-[hsl(var(--brand-blue))]",
+  alike: "bg-brand-purple/12 text-[hsl(var(--brand-purple))]",
+  no: "bg-brand-rose/12 text-[hsl(var(--brand-rose))]",
+  owner: "bg-foreground/[0.06] text-foreground/75",
+};
 
-const ATTRIBUTES = [
+const TERMS: { label: string; value: string }[] = [
+  { label: "Territory", value: "Worldwide, or one of five regions: North America, Europe, Asia-Pacific, Latin America, Middle East and Africa." },
+  { label: "AI policy", value: "Whether AI systems may use the work: Allowed, Training Only or Not Allowed." },
+  { label: "Royalty", value: "The share of each sale the marketplace pays to the creator, every time the asset changes hands there." },
+  { label: "Optional terms", value: "Exclusivity, a time limit, sublicensing rules, revocability and a link to the owner's legal text." },
+];
+
+const QUESTIONS = [
   {
-    label: "Metadata",
-    code: `"attributes": [
-  { "trait_type": "License", "value": "CC BY-SA" },
-  { "trait_type": "Commercial Use", "value": "Yes" },
-  { "trait_type": "Derivatives", "value": "Share-Alike" },
-  { "trait_type": "Attribution", "value": "Required" },
-  { "trait_type": "Territory", "value": "Worldwide" },
-  { "trait_type": "AI Policy", "value": "Allowed" },
-  { "trait_type": "Royalty", "value": "5%" }
-]`,
+    question: "Which license fits which purpose?",
+    answer: (
+      <>
+        <p>
+          It depends on how the work should be used. CC BY-SA, the default, lets anyone reuse and adapt it with credit, keeping adaptations open. A
+          non-commercial license (NC) stops others from making money with it. All Rights Reserved means every use needs the owner&apos;s permission, which the owner can then
+          sell through license requests.
+        </p>
+      </>
+    ),
+  },
+  {
+    question: "Can licenses to a work be sold?",
+    answer: (
+      <p>
+        Yes. Anyone can send the owner a license request with terms and a fee, and the owner decides whether to accept. Sponsors can also pay for a license, which they
+        receive as an asset of their own.
+      </p>
+    ),
+  },
+  {
+    question: "What if someone ignores the license?",
+    answer: (
+      <p>
+        The record is public, timestamped evidence of the terms the owner set and when, which supports the owner in a dispute. Disputes are settled under the law of each
+        country, as for any license. Medialane does not provide legal advice.
+      </p>
+    ),
+  },
+  {
+    question: "Can a license be changed later?",
+    answer: <p>No. The terms are fixed when the work is registered. To offer different terms, the owner registers a new version, and the original stays on record.</p>,
   },
 ];
 
-export default function LicensingPage() {
+/** The example asset's record, or its terms as written at creation if the API cannot be reached. */
+function exampleRecord(live: AssetRecord | string): AssetRecord {
+  if (typeof live !== "string") return live;
+  return {
+    name: EXAMPLE_ASSET.name,
+    description: null,
+    image: null,
+    href: EXAMPLE_ASSET.href,
+    terms: EXAMPLE_ASSET.terms.map((term) => (term.label === "AI and data mining" ? { ...term, label: "AI policy" } : term)),
+  };
+}
+
+export default async function LicensingPage() {
+  const record = exampleRecord(await assetRecord(EXAMPLE_ASSET.contract, EXAMPLE_ASSET.tokenId));
+
   return (
     <Page>
-      <LeftHeader title={title} description={description}>
-        <Chips items={PRESET_NAMES} hue="purple" label="License presets" />
-      </LeftHeader>
+      <AsideHeader
+        title={title}
+        description={description}
+        actions={[
+          { label: "Create an asset", href: CONSUMER_APP_URL },
+          { label: "Look up an asset", href: "/lookup" },
+        ]}
+        aside={<RecordCard record={record} />}
+      />
 
-      <Wide className="space-y-9">
-        <Heading title="License presets">Each asset carries one of these presets or custom terms.</Heading>
-        <div className="panel p-4 sm:p-8">
-          <Table head={["License", "Commercial use", "Derivatives", "Attribution"]} rows={PRESETS.map(([name, ...rest]) => [name, ...rest.map((value) => badge(value!))])} />
+      <PlainTerms title="What a license on a work means">
+        <p>
+          A license is the permission an owner gives others to use a work: whether they may make money with it, change it, or must credit the creator, and
+          where. Usually it sits in a contract or a line of small print that software cannot read.
+        </p>
+        <p>
+          On Medialane <strong>every work carries its license in its own record</strong>, in the same structure every time. A person understands it at a
+          glance, and an app or AI agent reads it automatically. New to the terms? See the <TextLink href="/glossary">glossary</TextLink>.
+        </p>
+      </PlainTerms>
+
+      <Wide className="space-y-10">
+        <Heading title="The license is part of the asset">
+          Terms are not kept in a separate contract or on a website that can change. They are written into the asset when it is created.
+        </Heading>
+        <div className="grid gap-5 md:grid-cols-3">
+          <IconCard
+            icon={FileCheck2}
+            hue="blue"
+            title="Recorded with the work"
+            description="License, AI policy, territory and royalty are stored in the asset's metadata, next to its name, file, author and date. When the asset is sold or transferred, its license goes with it."
+          />
+          <IconCard
+            icon={Network}
+            hue="purple"
+            title="Decentralized information"
+            description="The metadata is stored on decentralized storage and the ownership record on a public blockchain. Neither depends on a Medialane server, so the terms stay readable if the platform stops operating."
+          />
+          <IconCard
+            icon={Lock}
+            hue="rose"
+            title="Immutable format"
+            description="The metadata is addressed by its own content, so any change would produce a different address. The terms a buyer reads today are the ones the owner set at creation."
+          />
         </div>
       </Wide>
 
-      <Wide>
-        <Split title="Terms on every asset">
-          <div className="space-y-6">
-            <Text>
-              <p>Each asset also states the territory its license covers, worldwide or one of five regions, along with its AI policy and its royalty.</p>
-            </Text>
-            <Chips items={REGIONS} hue="maeve" label="Territories" />
-            <Text>
-              <p>Owners can add exclusivity, a time limit, sublicensing rules, revocability and a link to their own legal text.</p>
-            </Text>
-          </div>
-        </Split>
+      <Wide className="space-y-10">
+        <Heading title="Choose a license">
+          Each asset carries one of these presets, or custom terms. CC BY-SA is selected by default. Marketplaces, wallets and AI agents read the choice
+          directly from the asset.
+        </Heading>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PRESETS.map((preset) => (
+            <li key={preset.name} className="surface flex flex-col gap-4 p-6">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-display text-xl font-semibold text-foreground">{preset.name}</h3>
+                {preset.isDefault ? <span className="chip">Default</span> : null}
+              </div>
+              <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{preset.summary}</p>
+              <ul aria-label={`${preset.name} terms`} className="mt-auto flex flex-wrap gap-2 pt-1">
+                {(["commercial", "derivatives", "attribution"] as const).map((key) => (
+                  <li key={key} className={`rounded-full px-2.5 py-1 text-[0.8125rem] font-medium ${RULE_TONE[preset[key]]}`}>
+                    {RULE_TEXT[key][preset[key]]}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </Wide>
 
-      <Wide>
-        <Split title="Readable by any software">
-          <div className="space-y-8">
-            <Text>
-              <p>
-                The terms are stored as standard metadata attributes. Marketplaces display this format, and any software can read it directly from the asset.
-              </p>
-            </Text>
-            <CodeSample samples={ATTRIBUTES} />
-          </div>
-        </Split>
-      </Wide>
+      <Band
+        title="What every license states"
+        hue="purple"
+        description={<p>Beyond the preset, each asset records the terms below, so a buyer or an AI agent knows exactly what the owner granted.</p>}
+        aside={
+          <dl className="surface w-full max-w-[34rem] p-7 sm:p-8">
+            {TERMS.map((term, index) => (
+              <div key={term.label} className={index === 0 ? "" : "mt-6"}>
+                <dt className="font-display text-lg font-semibold text-foreground">{term.label}</dt>
+                <dd className="mt-1 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{term.value}</dd>
+              </div>
+            ))}
+          </dl>
+        }
+      />
 
       <Wide className="space-y-10">
         <Heading title="Licensing deals" />
@@ -129,14 +238,16 @@ export default function LicensingPage() {
           />
         </div>
       </Wide>
+      <Questions items={QUESTIONS} />
 
-      <Wide>
-        <Split title="Enforcement">
-          <Text>
-            <p>The marketplace contracts pay royalties at sale. The other terms are recorded on the asset as evidence of what the owner granted.</p>
-          </Text>
-        </Split>
-      </Wide>
+      <NextStep
+        title="Set the terms of every work"
+        description="A license is chosen with every work registered on medialane.io. The team can advise on licensing whole catalogs."
+        actions={[
+          { label: "Create an asset", href: CONSUMER_APP_URL },
+          { label: "Contact the team", href: "/contact" },
+        ]}
+      />
     </Page>
   );
 }

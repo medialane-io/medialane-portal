@@ -34,8 +34,8 @@ export function CodeSample({ samples }: { samples: Sample[] }) {
   }
 
   return (
-    <div className="panel min-w-0 overflow-hidden border border-border text-foreground">
-      <div className="flex items-center justify-between gap-4 border-b border-border px-6 text-sm font-medium">
+    <div className="surface min-w-0 overflow-hidden text-foreground">
+      <div className="flex items-center justify-between gap-4 border-b border-foreground/[0.07] px-6 text-sm font-medium">
         <div role="tablist" aria-label="Language" className="flex gap-5">
           {samples.map((sample, index) => (
             <button

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Activity, FilePlus2, Repeat, ScrollText } from "lucide-react";
 import { CodeSample } from "@/components/site/code-sample";
 import { Heading, Split, Text, TextLink } from "@/components/site/content";
-import { Band, Flow, IconCard, Page, Wide } from "@/components/site/visuals";
+import { Band, IconCard, Page, Steps, Wide } from "@/components/site/visuals";
 import { AGENT_CALL, AGENT_PAYMENT, AGENT_PRICES } from "@/lib/code-samples";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { DOCS_URL } from "@/lib/site";
@@ -21,17 +21,14 @@ export default function AgentsPage() {
   return (
     <Page>
       <Band heading="h1" hue="maeve" title={title} description={<p>{description}</p>}>
-        <div className="rounded-[1.75rem] border border-border bg-background/60 px-6 py-10 sm:px-10">
-          <Flow
-            label="Connection and payment"
-            nodes={[
-              { title: "Sign in", icon: "agent", note: "The agent signs in with a Starknet keypair" },
-              { title: "Make a call", icon: "medialane", link: "Request", note: "It asks the API for data or for an action" },
-              { title: "Pay", icon: "money", link: "Price", note: "When credits are needed, the API replies with a price and the agent pays in USDC" },
-              { title: "Continue", icon: "retry", link: "Proof", note: "The call goes through, and credits left over pay for later calls" },
-            ]}
-          />
-        </div>
+        <Steps
+          steps={[
+            { title: "Sign in", description: "The agent signs in with its own keypair. No account form and no human approval." },
+            { title: "Make a call", description: "It asks the API for data, such as a work's license, or for an action, such as a purchase." },
+            { title: "Pay", description: "When credits are needed, the API replies with a price and the agent pays in USDC." },
+            { title: "Continue", description: "The call goes through, and leftover credits pay for later calls." },
+          ]}
+        />
       </Band>
 
       <Wide>

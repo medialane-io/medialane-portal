@@ -25,7 +25,7 @@ export function ProjectBrief() {
 
   return (
     <div className="grid gap-6 rounded-3xl bg-foreground/[0.04] p-6 sm:grid-cols-2 sm:p-10">
-      <BriefField label="What you need" wide>
+      <BriefField label="Project" wide>
         {(id) => (
           <select id={id} value={brief.need} onChange={set("need")} className={CONTROL}>
             <option value="" className="bg-background">
@@ -49,7 +49,7 @@ export function ProjectBrief() {
             onChange={set("details")}
             rows={5}
             maxLength={1200}
-            placeholder="What you would like to do, and the countries where your organization and audience are"
+            placeholder="The goal of the project, and the countries where the organization and its audience are"
             className={`${CONTROL} h-auto py-3`}
           />
         )}
@@ -59,7 +59,7 @@ export function ProjectBrief() {
           Write the message
         </a>
         <p className="text-foreground/70">
-          You can also write to{" "}
+          Or write to{" "}
           <TextLink href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-foreground">
             {CONTACT_EMAIL}
           </TextLink>

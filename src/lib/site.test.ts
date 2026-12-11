@@ -33,7 +33,7 @@ function filesIn(dir: string, out: string[] = []): string[] {
 const PUBLIC_SOURCES = [
   ...filesIn(join(SRC, "components", "home")),
   ...filesIn(join(SRC, "components", "site")),
-  ...["tokenization", "ip-protection", "licensing", "ai-data", "monetization", "global-markets", "lookup", "services", "launchpad", "pricing", "developers", "agents", "infrastructure", "contact"].flatMap((dir) => filesIn(join(APP, dir))),
+  ...["tokenization", "ip-protection", "licensing", "ai-data", "monetization", "global-markets", "lookup", "services", "launchpad", "pricing", "developers", "agents", "infrastructure", "contact", "glossary"].flatMap((dir) => filesIn(join(APP, dir))),
   join(APP, "page.tsx"),
   join(APP, "providers.tsx"),
   join(SRC, "lib", "nav-commands.ts"),

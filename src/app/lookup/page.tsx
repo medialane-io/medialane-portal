@@ -45,7 +45,7 @@ export default async function LookupPage(props: Props) {
     <Page>
       <SimpleHeader title={title} description={description} />
       <Wide narrow>
-        <div className="panel p-6 sm:p-10">
+        <div className="surface p-6 sm:p-10">
           <LookupForm link={link} problem={typeof result === "string" ? result : null} />
         </div>
       </Wide>

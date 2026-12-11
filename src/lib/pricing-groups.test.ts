@@ -16,7 +16,7 @@ describe("grouping the live price list", () => {
       { label: "Create a collection", credits: 8 },
       { label: "Create a ticket type", credits: 8 },
       { label: "Store a file", credits: 2 },
-      { label: "Store an item's details", credits: 2 },
+      { label: "Store an item's metadata", credits: 2 },
       { label: "Create an item", credits: 5 },
       { label: "Send an asset to a recipient", credits: 5 },
       { label: "Create a wallet for a new recipient", credits: 15 },
