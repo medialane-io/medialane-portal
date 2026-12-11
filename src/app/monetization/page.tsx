@@ -3,7 +3,6 @@ import { Coins, Handshake, Layers, ShoppingBag, Ticket, Users } from "lucide-rea
 import { Facts, Heading, TextLink } from "@/components/site/content";
 import { AsideHeader, Band, NextStep, Page, PlainTerms, Questions, Steps, UseCases, Wide } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Monetization";
 const description =
@@ -179,11 +178,11 @@ export default function MonetizationPage() {
       <Questions items={QUESTIONS} />
 
       <NextStep
-        title="Start earning from creative work"
-        description="List a work on medialane.io today, or talk to the team about editions, memberships and licensing at scale."
+        title="Monetization for businesses and platforms"
+        description="Editions, memberships, tickets and licensing at scale, or marketplace features inside an existing product through the API."
         actions={[
-          { label: "Start selling", href: CONSUMER_APP_URL },
-          { label: "Talk to us", href: "/contact" },
+          { label: "Contact the team", href: "/contact" },
+          { label: "Explore the API", href: "/developers" },
         ]}
       />
     </Page>

@@ -1,5 +1,6 @@
 import {
   Bot,
+  Briefcase,
   CircleDollarSign,
   Code,
   FileText,
@@ -8,7 +9,6 @@ import {
   Landmark,
   Music,
   Newspaper,
-  Palette,
   Rocket,
   Scale,
   ShieldCheck,
@@ -21,7 +21,7 @@ import { Band, IconCard, NextStep, Page, PlainTerms, RecordCard, SceneHero, UseC
 import { LIST_COLLECTIONS } from "@/lib/code-samples";
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { assetRecord, liveFigures } from "@/lib/live-data";
-import { BERNE_COUNTRIES, CONSUMER_APP_URL } from "@/lib/site";
+import { BERNE_COUNTRIES } from "@/lib/site";
 
 export const HOME_TITLE = "Programmable IP provider";
 const HOME_LEAD =
@@ -56,12 +56,6 @@ const OUTCOMES: { icon: LucideIcon; hue: Hue; title: string; href: string; descr
 
 const INDUSTRIES = [
   {
-    icon: Palette,
-    hue: "orange" as const,
-    title: "Creators and artists",
-    description: "Artists, photographers, musicians, writers and filmmakers prove authorship, set the license of each work and sell it directly, with no technical knowledge required.",
-  },
-  {
     icon: Newspaper,
     hue: "blue" as const,
     title: "Media and publishing",
@@ -71,7 +65,7 @@ const INDUSTRIES = [
     icon: Music,
     hue: "purple" as const,
     title: "Music, events and entertainment",
-    description: "Release limited editions, sell memberships and event tickets, and receive a royalty each time a work is resold.",
+    description: "Labels, studios and promoters release limited editions, sell memberships and event tickets, and receive a royalty each time a work is resold.",
   },
   {
     icon: Landmark,
@@ -84,6 +78,12 @@ const INDUSTRIES = [
     hue: "rose" as const,
     title: "AI and data companies",
     description: "Source training data whose origin and AI permissions are documented item by item, or license proprietary datasets.",
+  },
+  {
+    icon: Briefcase,
+    hue: "orange" as const,
+    title: "Agencies and studios",
+    description: "Document who created each deliverable and under which license it was handed over, and offer Medialane services to clients.",
   },
   {
     icon: Code,
@@ -197,7 +197,7 @@ export async function HomePage() {
 
       <UseCases
         title="Use cases"
-        description="Independent creators, companies, institutions, developers and AI agents."
+        description="Businesses of every size, institutions, independent professionals, developers and AI agents that work with content and data."
         items={INDUSTRIES}
       />
 
@@ -248,11 +248,11 @@ export async function HomePage() {
       </Wide>
 
       <NextStep
-        title="Put creative work on record"
-        description="Create on medialane.io in minutes, register a catalog on the Launchpad, or talk to the team about a project."
+        title="Medialane for business and developers"
+        description="The Launchpad for catalogs, events and certificates, one API for products and AI agents, and a team to plan each integration."
         actions={[
-          { label: "Start creating", href: CONSUMER_APP_URL },
           { label: "Contact the team", href: "/contact" },
+          { label: "Explore the API", href: "/developers" },
         ]}
       />
     </Page>

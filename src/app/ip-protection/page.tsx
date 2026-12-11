@@ -7,7 +7,7 @@ import { Band, IconCard, NextStep, Page, Questions, RecordCard, UseCases, Wide, 
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { assetRecord } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { BERNE_COUNTRIES, CONSUMER_APP_URL } from "@/lib/site";
+import { BERNE_COUNTRIES } from "@/lib/site";
 
 const title = "IP protection";
 const description = "A Medialane record is timestamped evidence of who created a work and when, and anyone can check it.";
@@ -216,11 +216,11 @@ export default async function IpProtectionPage() {
       <Questions items={QUESTIONS} />
 
       <NextStep
-        title="Put authorship on record"
-        description="Register a work on medialane.io in minutes, or a whole catalog on the Launchpad."
+        title="Records at scale"
+        description="Register entire catalogs on the Launchpad, or add registration to an existing product through the API."
         actions={[
-          { label: "Register a work", href: CONSUMER_APP_URL },
           { label: "Register a catalog", href: "/launchpad/data-tokenization" },
+          { label: "Explore the API", href: "/developers" },
         ]}
       />
     </Page>

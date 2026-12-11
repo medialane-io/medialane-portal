@@ -5,7 +5,6 @@ import { AsideHeader, Band, IconCard, ImageCard, NextStep, Page, PlainTerms, Que
 import { EXAMPLE_ASSET } from "@/lib/example-asset";
 import { assetRecord, type AssetRecord } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL } from "@/lib/site";
 
 const title = "Content licensing";
 const description =
@@ -237,11 +236,11 @@ export default async function LicensingPage() {
       <Questions items={QUESTIONS} />
 
       <NextStep
-        title="Set the terms of every work"
-        description="A license is chosen with every work registered on medialane.io. The team can advise on licensing whole catalogs."
+        title="Licensing for catalogs and products"
+        description="Set terms across a whole catalog on the Launchpad, or read and grant licenses from a product through the API."
         actions={[
-          { label: "Create an asset", href: CONSUMER_APP_URL },
           { label: "Contact the team", href: "/contact" },
+          { label: "Explore the API", href: "/developers" },
         ]}
       />
     </Page>

@@ -187,10 +187,10 @@ export default async function TokenizationPage() {
       <Questions items={QUESTIONS} />
 
       <NextStep
-        title="Register the first work"
-        description="Start with a single work on medialane.io, or register a full catalog on the Launchpad."
+        title="Tokenization at scale"
+        description="Turn catalogs and datasets into digital assets on the Launchpad, or tokenize from an existing system through the API."
         actions={[
-          { label: "Register a work", href: CONSUMER_APP_URL },
+          { label: "Register a catalog", href: "/launchpad/data-tokenization" },
           { label: "Contact the team", href: "/contact" },
         ]}
       />
