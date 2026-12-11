@@ -3,9 +3,10 @@ import type { CSSProperties } from "react";
 import { Boxes, CircleDollarSign, Code, FileText, Layers, MonitorSmartphone, Rocket, Store, Ticket, Wallet, Zap, type LucideIcon } from "lucide-react";
 import { listServices } from "@medialane/sdk";
 import { Heading, TextLink } from "@/components/site/content";
-import { Actions, IconCard, Page, Wide, type Hue } from "@/components/site/visuals";
+import { Actions, Page, Wide, type Hue } from "@/components/site/visuals";
+import { ServiceNesting, StandardGlyph } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL, DAPP_URL } from "@/lib/site";
+import { DAPP_URL } from "@/lib/site";
 
 const title = "Services";
 const description =
@@ -108,7 +109,7 @@ const ENTRY_POINTS: { icon: LucideIcon; hue: Hue; title: string; href: string; d
     icon: MonitorSmartphone,
     hue: "blue",
     title: "medialane.io",
-    href: CONSUMER_APP_URL,
+    href: "",
     description: "Frictionless by design for people new to blockchain: sign-in with email or a social account, a wallet created automatically, and no network fees to pay.",
   },
   {
@@ -182,7 +183,7 @@ function ServiceCard({ id }: { id: string }) {
       </p>
       {href ? (
         <TextLink href={href} className="text-[0.9375rem] font-medium text-[hsl(var(--brand-blue))]">
-          Open in the Launchpad →
+          Open in the Launchpad
         </TextLink>
       ) : null}
     </li>
@@ -227,10 +228,16 @@ export default function ServicesPage() {
         <Heading title="Structure of a service">
           Every service combines a contract template, a collection owned by its creator, the assets inside it and the actions those assets allow.
         </Heading>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {ANATOMY.map((part) => (
-            <IconCard key={part.title} {...part} />
-          ))}
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <ServiceNesting />
+          <dl className="space-y-6">
+            {ANATOMY.map((part) => (
+              <div key={part.title}>
+                <dt className="font-display text-xl font-semibold text-foreground">{part.title}</dt>
+                <dd className="mt-1 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{part.description}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Wide>
 
@@ -266,10 +273,11 @@ export default function ServicesPage() {
         <div className="mx-auto w-full max-w-6xl space-y-14 px-5 py-20 sm:px-8 lg:py-28">
           <div className="space-y-8">
             <Heading title="Token standards">Each service creates assets in one of three open formats, so other marketplaces and wallets can display them.</Heading>
-            <ul className="grid gap-4 md:grid-cols-3">
-              {STANDARDS.map((standard) => (
-                <li key={standard.name} className="surface space-y-2 p-6 sm:p-7">
-                  <p className="text-sm font-medium text-foreground/55">{standard.name}</p>
+            <ul className="grid gap-10 md:grid-cols-3">
+              {STANDARDS.map((standard, index) => (
+                <li key={standard.name} className="space-y-3">
+                  <StandardGlyph kind={(["unique", "edition", "coin"] as const)[index]!} />
+                  <p className="pt-2 text-sm font-medium text-foreground/55">{standard.name}</p>
                   <h3 className="font-display text-xl font-semibold text-foreground">{standard.kind}</h3>
                   <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{standard.description}</p>
                 </li>
@@ -291,11 +299,19 @@ export default function ServicesPage() {
             <Heading title="Apps and access">
               The same services, contracts and records behind four entry points. An asset created in one is visible and tradable in all of them.
             </Heading>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="space-y-2">
               {ENTRY_POINTS.map((entry) => (
-                <IconCard key={entry.title} icon={entry.icon} hue={entry.hue} title={entry.title} href={entry.href} description={entry.description} />
+                <li key={entry.title} style={hueVar(entry.hue)} className="grid gap-3 rounded-[1.5rem] bg-background px-6 py-5 md:grid-cols-[3rem_14rem_minmax(0,1fr)] md:items-center md:gap-6">
+                  <span aria-hidden className="icon-tile h-11 w-11 [&_svg]:h-5 [&_svg]:w-5">
+                    <entry.icon strokeWidth={2} />
+                  </span>
+                  <span className="font-display text-xl font-semibold text-foreground">
+                    {entry.href ? <TextLink href={entry.href}>{entry.title}</TextLink> : entry.title}
+                  </span>
+                  <span className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{entry.description}</span>
+                </li>
               ))}
-            </div>
+            </ul>
             <Actions items={[{ label: "See pricing", href: "/pricing" }]} />
           </div>
         </div>

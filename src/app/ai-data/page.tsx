@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
-import { Bot, BrainCircuit, Camera, GraduationCap, Layers, MonitorSmartphone, Music, Newspaper, Search } from "lucide-react";
+import { Fragment } from "react";
 import { Heading, TextLink } from "@/components/site/content";
-import { AsideHeader, IconCard, NextStep, Page, PlainTerms, Questions, Steps, UseCases, Wide, type Hue } from "@/components/site/visuals";
+import { AsideHeader, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL } from "@/lib/site";
+import { DatasetGrid, PolicySpectrum } from "./visuals";
 
 const title = "Data for AI training";
 const description =
@@ -17,41 +16,11 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: title }),
 };
 
-const hueVar = (hue: Hue) => ({ "--h": `var(--brand-${hue})` }) as CSSProperties;
-
-const SAMPLE = [
-  { label: "Work", value: "Harbour at dawn, photograph" },
-  { label: "Creator", value: "Registered author's wallet" },
-  { label: "Created", value: "Timestamp on a public blockchain" },
-  { label: "License", value: "CC BY-NC · Attribution required" },
-  { label: "Territory", value: "Worldwide" },
-];
-
-const POLICIES: { name: string; hue: Hue; meaning: string; fits: string }[] = [
-  {
-    name: "Allowed",
-    hue: "blue",
-    meaning: "AI systems may use the work, for training and for any other AI purpose, within the terms of its license.",
-    fits: "Open archives, public datasets, works released for reuse.",
-  },
-  {
-    name: "Training Only",
-    hue: "purple",
-    meaning: "The work may be used to train AI models, and for no other AI use, such as reproducing it in generated output.",
-    fits: "Catalogs licensed to model builders under agreed terms.",
-  },
-  {
-    name: "Not Allowed",
-    hue: "rose",
-    meaning: "AI systems may not use the work. The refusal is on public record from the moment the work is registered.",
-    fits: "Premium content, unreleased work, sensitive material.",
-  },
-];
-
-const SIDES: { title: string; hue: Hue; points: string[] }[] = [
+const SIDES: { title: string; tone: string; points: string[]; who: string[] }[] = [
   {
     title: "For rights holders",
-    hue: "blue",
+    tone: "text-[hsl(var(--brand-blue))]",
+    who: ["Publishers", "Media archives", "Photo and stock libraries", "Music catalogs", "Research institutions"],
     points: [
       "State an AI policy on every work, or on a whole collection at once.",
       "Keep a public, timestamped record of what was allowed and when.",
@@ -61,7 +30,8 @@ const SIDES: { title: string; hue: Hue; points: string[] }[] = [
   },
   {
     title: "For AI teams",
-    hue: "purple",
+    tone: "text-[hsl(var(--brand-purple))]",
+    who: ["AI labs", "Model builders", "Data pipeline teams", "AI agent builders"],
     points: [
       "Read the creator, date, license and AI policy of every item before using it.",
       "Search for works by their terms, and leave out anything not allowed.",
@@ -70,30 +40,10 @@ const SIDES: { title: string; hue: Hue; points: string[] }[] = [
     ],
   },
 ];
-
-const RECORD_FIELDS = [
-  { label: "Creator", value: "The wallet that registered the work, the public identity of its author or rights holder." },
-  { label: "Creation date", value: "The registration date, timestamped by a public blockchain." },
-  { label: "License", value: "The license type and its terms: commercial use, adaptations, attribution and territory." },
-  { label: "AI policy", value: "Allowed, Training Only or Not Allowed, set when the work is registered." },
-  { label: "Origin", value: "For a remix or derivative, the original work it comes from." },
-  { label: "File and metadata", value: "Stored on decentralized storage and addressed by content, so neither can change unnoticed." },
-];
-
-const USES = [
-  { icon: Newspaper, hue: "blue" as const, title: "Publishers and media archives", description: "Offer an archive for training under clear terms, or mark it as not available to AI." },
-  { icon: Camera, hue: "purple" as const, title: "Photo and stock libraries", description: "Set an AI policy per image or per collection, and license training use separately." },
-  { icon: Music, hue: "maeve" as const, title: "Music catalogs", description: "Record whether recordings and compositions may train AI models, with proof of when it was set." },
-  { icon: BrainCircuit, hue: "rose" as const, title: "AI labs and model builders", description: "Assemble training sets from items whose permissions are on record, and keep the provenance." },
-  { icon: GraduationCap, hue: "orange" as const, title: "Research institutions", description: "Publish datasets with their license and AI policy, so others can reuse them with confidence." },
-  { icon: Bot, hue: "blue" as const, title: "AI agent builders", description: "Let agents check a work's terms before using it, and pay for licenses on their own." },
-];
-
-const STEPS = [
-  { title: "Register", description: "The rights holder registers each work or a whole catalog, with its license and AI policy." },
-  { title: "Fix the terms", description: "The policy is written into the work's record when it is created, and cannot be changed afterwards." },
-  { title: "Discover", description: "AI teams and agents read the terms through the API, or search for works by their policy." },
-  { title: "License", description: "They use what is allowed, or buy the work or a license to it, with payment straight to the owner." },
+const ACCESS: { name: string; href: string; text: string }[] = [
+  { name: "Data Tokenization", href: "/launchpad/data-tokenization", text: "Turns a whole catalog or dataset into digital assets in one operation, with one license and AI policy for the batch." },
+  { name: "API and SDK", href: "/developers", text: "Search works by license and AI policy, and filter training sets inside existing data pipelines." },
+  { name: "AI agents", href: "/agents", text: "Agents read terms, pay per call with their own credits and buy licenses without a human in the loop." },
 ];
 
 const QUESTIONS = [
@@ -133,113 +83,66 @@ const QUESTIONS = [
 export default function AiDataPage() {
   return (
     <Page>
-      <AsideHeader
-        title={title}
-        description={description}
-        aside={
-          <div className="scene-hero on-dark w-full max-w-[32rem] rounded-[1.75rem] p-7 sm:p-9">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">Record of one item</p>
-            <dl className="mt-6 space-y-4">
-              {SAMPLE.map((row) => (
-                <div key={row.label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 text-[0.9375rem]">
-                  <dt className="text-white/60">{row.label}</dt>
-                  <dd className="font-medium text-white">{row.value}</dd>
-                </div>
-              ))}
-              <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-4 text-[0.9375rem]">
-                <dt className="text-white/60">AI policy</dt>
-                <dd>
-                  <span style={hueVar("purple")} className="chip">
-                    Training Only
-                  </span>
-                </dd>
-              </div>
-            </dl>
-          </div>
-        }
-      />
+      <AsideHeader title={title} description={description} aside={<DatasetGrid />} />
 
-      <PlainTerms title="Licensed data for AI">
-        <p>
-          AI models learn from enormous amounts of text, images, audio and video, usually collected without knowing who made each item or whether its use was
-          allowed. Rights holders lose control of their work, and AI companies carry the legal and reputational risk.
-        </p>
-        <p>
-          <strong>With an AI policy on every item, both sides see the terms before training starts.</strong> Rights holders set them once, and AI
-          teams read them through software, item by item.
-        </p>
-      </PlainTerms>
+      <Wide>
+        <div className="max-w-3xl space-y-5 text-pretty text-[1.1875rem] leading-relaxed text-foreground/75 [&_strong]:font-semibold [&_strong]:text-foreground">
+          <p>
+            AI models learn from enormous amounts of text, images, audio and video, usually collected without knowing who made each item or whether its use was
+            allowed. Rights holders lose control of their work, and AI companies carry the legal and reputational risk.
+          </p>
+          <p>
+            <strong>With an AI policy on every item, both sides see the terms before training starts.</strong> Rights holders set them once, and AI teams read
+            them through software, item by item.
+          </p>
+        </div>
+      </Wide>
 
       <Wide className="space-y-10">
         <Heading title="AI policies">Every registered work carries a single AI policy, alongside its license.</Heading>
-        <div className="grid gap-5 md:grid-cols-3">
-          {POLICIES.map((policy) => (
-            <article key={policy.name} style={hueVar(policy.hue)} className="surface flex flex-col gap-5 p-7 sm:p-8">
-              <span className="chip self-start text-[0.9375rem]">{policy.name}</span>
-              <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/75">{policy.meaning}</p>
-              <p className="mt-auto text-sm leading-relaxed text-foreground/55">
-                <span className="font-semibold text-foreground/75">Suits </span>
-                {policy.fits.charAt(0).toLowerCase() + policy.fits.slice(1)}
-              </p>
-            </article>
-          ))}
-        </div>
+        <PolicySpectrum />
       </Wide>
 
       <Wide className="space-y-10">
         <Heading title="Rights holders and AI teams">The same record serves the people who own the data and the people who train on it.</Heading>
-        <div className="grid gap-5 md:grid-cols-2">
-          {SIDES.map((side) => (
-            <section key={side.title} style={hueVar(side.hue)} className="surface p-7 sm:p-9">
-              <h3 className="font-display text-2xl font-semibold text-foreground">{side.title}</h3>
-              <ul className="mt-6 space-y-3.5">
-                {side.points.map((point) => (
-                  <li key={point} className="flex gap-3 text-[0.9375rem] leading-relaxed text-foreground/75">
-                    <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--h))]" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </section>
+        <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_0.375rem_minmax(0,1fr)] md:gap-12">
+          {SIDES.map((side, index) => (
+            <Fragment key={side.title}>
+              {index === 1 ? <span aria-hidden className="hidden rounded-full bg-gradient-to-b from-[hsl(var(--brand-blue))] to-[hsl(var(--brand-purple))] md:block" /> : null}
+              <section className={index === 0 ? "md:text-right" : ""}>
+                <h3 className={`font-display text-[1.75rem] font-semibold ${side.tone}`}>{side.title}</h3>
+                <ul className="mt-5 space-y-3">
+                  {side.points.map((point) => (
+                    <li key={point} className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/75">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <p className={`mt-6 flex flex-wrap gap-2 ${index === 0 ? "md:justify-end" : ""}`}>
+                  {side.who.map((name) => (
+                    <span key={name} className="rounded-full bg-foreground/[0.05] px-3 py-1 text-sm font-medium text-foreground/75">
+                      {name}
+                    </span>
+                  ))}
+                </p>
+              </section>
+            </Fragment>
           ))}
         </div>
-      </Wide>
-
-      <Wide className="space-y-10">
-        <Heading title="Item records">
-          Anyone assembling training data can check these fields for each item through the API.
-        </Heading>
-        <dl className="surface grid gap-x-12 gap-y-7 p-7 sm:grid-cols-2 sm:p-10 lg:grid-cols-3">
-          {RECORD_FIELDS.map((field) => (
-            <div key={field.label}>
-              <dt className="font-display text-lg font-semibold text-foreground">{field.label}</dt>
-              <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{field.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </Wide>
-
-      <UseCases title="Sectors" items={USES} />
-
-      <Wide className="space-y-10">
-        <Heading title="From registration to licensed use" />
-        <Steps steps={STEPS} />
       </Wide>
 
       <Wide className="space-y-10">
         <Heading title="Data access" />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <IconCard
-            icon={Layers}
-            hue="blue"
-            title="Data Tokenization"
-            href="/launchpad/data-tokenization"
-            description="Turns a whole catalog or dataset into digital assets in one operation, with one license and AI policy for the batch."
-          />
-          <IconCard icon={MonitorSmartphone} hue="purple" title="medialane.io" href={CONSUMER_APP_URL} description="Register single works and collections from a browser, with an AI policy on each." />
-          <IconCard icon={Search} hue="maeve" title="API and SDK" href="/developers" description="Search works by license and AI policy, and filter training sets inside existing data pipelines." />
-          <IconCard icon={Bot} hue="orange" title="AI agents" href="/agents" description="Agents read terms, pay per call with their own credits and buy licenses without a human in the loop." />
-        </div>
+        <ul className="space-y-3">
+          {ACCESS.map((item) => (
+            <li key={item.name} className="grid gap-2 rounded-[1.5rem] bg-foreground/[0.035] px-7 py-6 md:grid-cols-[16rem_minmax(0,1fr)] md:items-center md:gap-10">
+              <TextLink href={item.href} className="font-display text-xl font-semibold text-foreground">
+                {item.name}
+              </TextLink>
+              <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{item.text}</p>
+            </li>
+          ))}
+        </ul>
       </Wide>
 
       <Questions items={QUESTIONS} />

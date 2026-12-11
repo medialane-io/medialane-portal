@@ -17,10 +17,10 @@ import {
 import type { ReactNode } from "react";
 import { CodeSample } from "@/components/site/code-sample";
 import { Heading, Text, TextLink } from "@/components/site/content";
-import { Band, IconCard, NextStep, Page, PlainTerms, RecordCard, SceneHero, UseCases, Wide, type Hue } from "@/components/site/visuals";
+import { Band, NextStep, Page, SceneHero, Wide, type Hue } from "@/components/site/visuals";
+import { RecordSpecimen } from "./visuals";
 import { LIST_COLLECTIONS } from "@/lib/code-samples";
-import { EXAMPLE_ASSET } from "@/lib/example-asset";
-import { assetRecord, liveFigures } from "@/lib/live-data";
+import { liveFigures } from "@/lib/live-data";
 import { BERNE_COUNTRIES } from "@/lib/site";
 
 export const HOME_TITLE = "Programmable IP provider";
@@ -147,7 +147,7 @@ const SERVICES: { icon: LucideIcon; hue: Hue; title: string; href: string; descr
 ];
 
 export async function HomePage() {
-  const [figures, record] = await Promise.all([liveFigures(), assetRecord(EXAMPLE_ASSET.contract, EXAMPLE_ASSET.tokenId)]);
+  const figures = await liveFigures();
   const totals = figures
     ? [
         { value: figures.collections.toLocaleString("en-US"), label: "collections" },
@@ -157,10 +157,7 @@ export async function HomePage() {
 
   return (
     <Page>
-      <SceneHero
-        title={HOME_TITLE}
-        description={HOME_LEAD}
-      >
+      <SceneHero title={HOME_TITLE} description={HOME_LEAD}>
         {totals.length ? (
           <dl aria-label="Medialane today" className="flex justify-center gap-12 sm:gap-20">
             {totals.map((item) => (
@@ -173,57 +170,76 @@ export async function HomePage() {
         ) : null}
       </SceneHero>
 
-      <PlainTerms title="Programmable IP">
-        <p>
-          Today the rights to a photo, a song or a dataset live in contracts, emails and spreadsheets. Software cannot read them, so works get copied without
-          credit and licensing takes weeks.
-        </p>
-        <p>
-          <strong>Programmable IP writes the terms into the work itself.</strong> Anyone, and any application or AI agent, can see who created a work, when,
-          and what its license allows. They can then buy the work or a license to it, and the payment goes straight to the owner.
-        </p>
-        <p>
-          New terms are unfamiliar? The <TextLink href="/glossary">glossary</TextLink> explains every one in plain language.
-        </p>
-      </PlainTerms>
-
-      <Wide>
-        <div className="grid gap-5 md:grid-cols-3">
-          {OUTCOMES.map((outcome) => (
-            <IconCard key={outcome.title} {...outcome} />
-          ))}
+      <Wide className="space-y-10">
+        <h2 className="max-w-4xl text-balance font-display text-[2rem] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[2.75rem]">
+          Programmable IP writes the terms of a work into the work itself.
+        </h2>
+        <div className="grid max-w-5xl gap-8 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70 md:grid-cols-2 md:gap-12 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4">
+          <p>
+            Today the rights to a photo, a song or a dataset live in contracts, emails and spreadsheets. Software cannot read them, so works get copied without
+            credit and licensing takes weeks.
+          </p>
+          <p>
+            With programmable IP, anyone, and any application or AI agent, can see who created a work, when, and what its license allows, then buy the work or a
+            license to it with payment going straight to the owner. The <TextLink href="/glossary">glossary</TextLink> explains every term.
+          </p>
         </div>
       </Wide>
 
-      <UseCases
-        title="Sectors"
-        description="Businesses of every size, institutions, independent professionals, developers and AI agents that work with content and data."
-        items={INDUSTRIES}
-      />
+      <Wide>
+        <ul className="grid overflow-hidden rounded-[2rem] md:grid-cols-3">
+          {OUTCOMES.map((outcome) => (
+            <li key={outcome.title} style={{ background: `hsl(var(--brand-${outcome.hue}))` }} className="flex flex-col gap-4 p-8 text-white sm:p-10">
+              <outcome.icon aria-hidden className="h-8 w-8" strokeWidth={1.8} />
+              <a href={outcome.href} className="font-display text-[1.75rem] font-semibold leading-tight underline-offset-4 hover:underline">
+                {outcome.title}
+              </a>
+              <p className="text-pretty text-[0.9375rem] leading-relaxed text-white/85">{outcome.description}</p>
+            </li>
+          ))}
+        </ul>
+      </Wide>
+
+      <Wide className="space-y-12">
+        <Heading title="Sectors">Businesses of every size, institutions, independent professionals, developers and AI agents that work with content and data.</Heading>
+        <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {INDUSTRIES.map((sector) => (
+            <li key={sector.title}>
+              <sector.icon aria-hidden style={{ color: `hsl(var(--brand-${sector.hue}))` }} className="h-8 w-8" strokeWidth={1.7} />
+              <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{sector.title}</h3>
+              <p className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{sector.description}</p>
+            </li>
+          ))}
+        </ul>
+      </Wide>
 
       <Band
         title="One record, carried by the work"
         hue="purple"
         description={
-          <>
-            <p>
-              When a work is registered, its record is written once and never changes: the title, the file, the creator, the date, the license and the AI
-              policy. It is stored on decentralized networks, outside Medialane&apos;s servers, and goes with the work wherever it is sold or shared.
-            </p>
-          </>
+          <p>
+            When a work is registered, its record is written once and never changes: the title, the file, the creator, the date, the license and the AI policy.
+            It is stored on decentralized networks, outside Medialane&apos;s servers, and goes with the work wherever it is sold or shared.
+          </p>
         }
-        aside={typeof record === "string" ? undefined : <RecordCard record={record} />}
+        aside={<RecordSpecimen />}
       />
 
-      <Wide className="space-y-10">
+      <Wide className="space-y-12">
         <Heading title="Services">Everything Medialane offers, each available in the apps and through the API.</Heading>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((service, index) => (
-            <div key={service.title} className={index === 0 ? "md:col-span-2" : index === SERVICES.length - 1 ? "lg:col-span-2" : undefined}>
-              <IconCard {...service} />
-            </div>
+        <ul className="grid gap-x-16 gap-y-9 md:grid-cols-2">
+          {SERVICES.map((service) => (
+            <li key={service.title} className="grid grid-cols-[0.875rem_minmax(0,1fr)] gap-4">
+              <span aria-hidden style={{ background: `hsl(var(--brand-${service.hue}))` }} className="mt-2.5 h-3.5 w-3.5 rounded-[0.3rem]" />
+              <div>
+                <TextLink href={service.href} className="font-display text-[1.5rem] font-semibold leading-tight text-foreground">
+                  {service.title}
+                </TextLink>
+                <p className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{service.description}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </Wide>
 
       <Wide>

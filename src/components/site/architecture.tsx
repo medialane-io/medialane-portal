@@ -40,7 +40,7 @@ function Connector({ down, up }: { down: string; up?: string }) {
 export function Architecture() {
   return (
     <figure aria-label="Medialane architecture" className="surface p-5 sm:p-8 lg:p-10">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground/50">Apps and clients</p>
+      <p className="mb-3 text-sm font-medium text-foreground/60">Apps and clients</p>
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {CLIENTS.map(({ icon: Icon, hue, title, note }) => (
           <li key={title} style={hueVar(hue)} className="flex items-center gap-3 rounded-2xl bg-background p-4">
