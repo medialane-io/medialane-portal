@@ -70,7 +70,7 @@ describe("the record of an asset", () => {
       description: "New York, New York",
       terms: [
         { label: "Creator", value: "0x4a96...df37" },
-        { label: "License", value: "CC BY-SA" },
+        { label: "License", value: "Creative Commons Attribution-ShareAlike (CC BY-SA)" },
         { label: "Commercial use", value: "Yes" },
         { label: "Derivatives", value: "Share-Alike" },
         { label: "Attribution", value: "Required" },

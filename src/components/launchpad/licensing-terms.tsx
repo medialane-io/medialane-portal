@@ -31,7 +31,7 @@ export function LicensingTerms<T extends Terms>({
       onOpenChange={setOpen}
       icon={<ShieldCheck className="h-4 w-4 text-primary" />}
       label="Licensing terms"
-      hint={`${terms.licenseType}, AI ${terms.aiPolicy.toLowerCase()}`}
+      hint={`${LICENSE_TYPES.find((l) => l.value === terms.licenseType)?.label ?? terms.licenseType}, AI ${terms.aiPolicy.toLowerCase()}`}
     >
       <p className="text-sm text-muted-foreground">{note}</p>
       <div className="grid gap-4 sm:grid-cols-2">

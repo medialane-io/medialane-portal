@@ -19,27 +19,27 @@ type Rule = "yes" | "no" | "alike" | "owner";
 
 const PRESETS: { name: string; summary: string; commercial: Rule; derivatives: Rule; attribution: Rule; isDefault?: boolean }[] = [
   {
-    name: "CC BY-SA",
+    name: "Creative Commons Attribution-ShareAlike (CC BY-SA)",
     isDefault: true,
     summary: "Anyone can use and adapt the work, including commercially, if they credit the creator and share adaptations under the same license.",
     commercial: "yes",
     derivatives: "alike",
     attribution: "yes",
   },
-  { name: "CC BY", summary: "Anyone can use and adapt the work for any purpose, as long as they credit the creator.", commercial: "yes", derivatives: "yes", attribution: "yes" },
-  { name: "CC BY-NC", summary: "Anyone can use and adapt the work for non-commercial purposes, with credit.", commercial: "no", derivatives: "yes", attribution: "yes" },
-  { name: "CC BY-ND", summary: "Anyone can share the work, including commercially, with credit, but not change it.", commercial: "yes", derivatives: "no", attribution: "yes" },
+  { name: "Creative Commons Attribution (CC BY)", summary: "Anyone can use and adapt the work for any purpose, as long as they credit the creator.", commercial: "yes", derivatives: "yes", attribution: "yes" },
+  { name: "Creative Commons Attribution-NonCommercial (CC BY-NC)", summary: "Anyone can use and adapt the work for non-commercial purposes, with credit.", commercial: "no", derivatives: "yes", attribution: "yes" },
+  { name: "Creative Commons Attribution-NoDerivatives (CC BY-ND)", summary: "Anyone can share the work, including commercially, with credit, but not change it.", commercial: "yes", derivatives: "no", attribution: "yes" },
   {
-    name: "CC BY-NC-SA",
+    name: "Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA)",
     summary: "Non-commercial use and adaptation, with credit, and adaptations shared under the same license.",
     commercial: "no",
     derivatives: "alike",
     attribution: "yes",
   },
-  { name: "CC BY-NC-ND", summary: "Non-commercial sharing only, with credit and without changes.", commercial: "no", derivatives: "no", attribution: "yes" },
-  { name: "CC0", summary: "No rights reserved: anyone can use the work for any purpose, without credit.", commercial: "yes", derivatives: "yes", attribution: "no" },
+  { name: "Creative Commons Attribution-NonCommercial-NoDerivatives (CC BY-NC-ND)", summary: "Non-commercial sharing only, with credit and without changes.", commercial: "no", derivatives: "no", attribution: "yes" },
+  { name: "Creative Commons Zero, Public Domain (CC0)", summary: "No rights reserved: anyone can use the work for any purpose, without credit.", commercial: "yes", derivatives: "yes", attribution: "no" },
   { name: "MIT", summary: "A permissive license common for code: use, change and sell, keeping the copyright notice.", commercial: "yes", derivatives: "yes", attribution: "yes" },
-  { name: "Apache 2.0", summary: "A permissive license for code, like MIT, that also grants the right to use any related patents.", commercial: "yes", derivatives: "yes", attribution: "yes" },
+  { name: "Apache License 2.0", summary: "A permissive license for code, like MIT, that also grants the right to use any related patents.", commercial: "yes", derivatives: "yes", attribution: "yes" },
   {
     name: "All Rights Reserved",
     summary: "No use without the owner's permission. Licenses are agreed one at a time, through license requests.",
@@ -91,7 +91,7 @@ const QUESTIONS = [
     answer: (
       <>
         <p>
-          No. The choice depends on how the work should be used. CC BY-SA, the default, lets anyone reuse and adapt it with credit, keeping adaptations open. A
+          No. The choice depends on how the work should be used. Creative Commons Attribution-ShareAlike (CC BY-SA), the default, lets anyone reuse and adapt it with credit, keeping adaptations open. A
           non-commercial license (NC) stops others from making money with it. All Rights Reserved means every use needs the owner&apos;s permission, which the owner can then
           sell through license requests.
         </p>
@@ -161,7 +161,7 @@ export default function LicensingPage() {
 
       <Wide className="space-y-10">
         <Heading title="License presets">
-          Each asset carries one of these presets, or custom terms. CC BY-SA is selected by default. Marketplaces, wallets and AI agents read the choice
+          Each asset carries one of these presets, or custom terms. Creative Commons Attribution-ShareAlike (CC BY-SA) is selected by default. Marketplaces, wallets and AI agents read the choice
           directly from the asset.
         </Heading>
         <ul className="space-y-3 md:hidden">

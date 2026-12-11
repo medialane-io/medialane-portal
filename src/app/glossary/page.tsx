@@ -57,7 +57,7 @@ const GROUPS: { title: string; terms: Term[] }[] = [
       { term: "Royalty", meaning: "The share of each sale through the marketplace that goes back to the creator, every time the asset is resold." },
       { term: "Remix", technical: "Derivative", meaning: "A new work built on an existing one. It records the original it comes from, so its origin can always be traced." },
       { term: "Sponsorship", meaning: "A payment to the owner of a work in exchange for a license, which the sponsor receives as an asset of its own." },
-      { term: "Creative Commons", meaning: "A family of standard public licenses, such as CC BY or CC BY-SA, that say how a work may be shared and reused." },
+      { term: "Creative Commons", meaning: "A family of standard public licenses, such as Creative Commons Attribution (CC BY) or Creative Commons Attribution-ShareAlike (CC BY-SA), that say how a work may be shared and reused." },
     ],
   },
   {
