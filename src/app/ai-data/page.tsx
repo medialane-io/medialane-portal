@@ -207,7 +207,7 @@ export default function AiDataPage() {
 
       <Wide className="space-y-10">
         <Heading title="Item records">
-          Anyone assembling training data can check these fields for each item, on the <TextLink href="/lookup">asset lookup</TextLink> or through the API.
+          Anyone assembling training data can check these fields for each item through the API.
         </Heading>
         <dl className="surface grid gap-x-12 gap-y-7 p-7 sm:grid-cols-2 sm:p-10 lg:grid-cols-3">
           {RECORD_FIELDS.map((field) => (

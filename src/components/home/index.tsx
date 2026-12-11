@@ -210,7 +210,6 @@ export async function HomePage() {
               When a work is registered, its record is written once and never changes: the title, the file, the creator, the date, the license and the AI
               policy. It is stored on decentralized networks, outside Medialane&apos;s servers, and goes with the work wherever it is sold or shared.
             </p>
-            {typeof record === "string" ? null : <p>This is the live record of the photograph {EXAMPLE_ASSET.name}, read from the network as this page loads.</p>}
           </>
         }
         aside={typeof record === "string" ? undefined : <RecordCard record={record} />}

@@ -145,27 +145,18 @@ export default async function TokenizationPage() {
         </div>
       </Wide>
 
-      <Wide>
-        <section className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-          <div className="space-y-5">
-            <Heading title="The record" />
-            <Text>
-              <p>
-                Every asset carries the same record, written once at creation.
-                {typeof record === "string" ? null : ` The card at the top of this page is the live record of the photograph ${EXAMPLE_ASSET.name}.`} Anyone can
-                read any record on the <TextLink href="/lookup">asset lookup</TextLink>.
-              </p>
-            </Text>
-          </div>
-          <dl className="surface p-7 sm:p-8">
-            {RECORD_FIELDS.map((field, index) => (
-              <div key={field.label} className={`grid gap-1 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6 ${index === 0 ? "" : "mt-4"}`}>
-                <dt className="text-[0.9375rem] font-medium text-foreground">{field.label}</dt>
-                <dd className="text-[0.9375rem] leading-relaxed text-foreground/70">{field.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+      <Wide className="space-y-10">
+        <Heading title="Asset metadata">
+          Each asset stores its own metadata, written when the asset is created and unchanged afterwards. Every registration includes these fields.
+        </Heading>
+        <dl className="surface grid gap-x-12 gap-y-7 p-7 sm:grid-cols-2 sm:p-10 lg:grid-cols-3">
+          {RECORD_FIELDS.map((field) => (
+            <div key={field.label}>
+              <dt className="font-display text-lg font-semibold text-foreground">{field.label}</dt>
+              <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{field.value}</dd>
+            </div>
+          ))}
+        </dl>
       </Wide>
 
       <Wide className="space-y-10">

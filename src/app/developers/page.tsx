@@ -104,7 +104,7 @@ export default async function DevelopersPage() {
         <Split title="Reading an asset">
           <div className="space-y-8">
             <Text>
-              <p>This call reads NY #5, a photograph on Medialane, with its license and AI policy. The response here is shortened.</p>
+              <p>A single call returns an asset with its owner, license and AI policy. The response is shortened.</p>
             </Text>
             <CodeSample samples={READ_ASSET} />
           </div>
