@@ -10,7 +10,7 @@ import {
 export const NAV_COMMANDS: NavCommandGroup[] = [
   {
     items: [
-      { id: "home",      label: "Medialane", icon: Home,      href: "/",          keywords: ["home", "start", "programmable ip"] },
+      { id: "home",      label: "Medialane", icon: Home,      iconSrc: "/icon.png", href: "/",          keywords: ["home", "start", "programmable ip"] },
       { id: "launchpad", label: "Launchpad", icon: Zap,       href: "/launchpad", keywords: ["catalog", "tickets", "certificates", "batch"] },
       { id: "account",   label: "Account",   icon: Briefcase, href: "/account",   keywords: ["credits", "keys", "spend", "balance", "usage"] },
       { id: "pricing",   label: "Pricing",   icon: Tag,       href: "/pricing",   keywords: ["cost", "price", "credits", "rates"] },
