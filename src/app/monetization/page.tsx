@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Coins, Handshake, Layers, ShoppingBag, Ticket, Users } from "lucide-react";
 import { Heading, TextLink } from "@/components/site/content";
-import { AsideHeader, Band, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
+import { AsideHeader, Band, NextStep, Page, PhotoSplit, Questions, Wide } from "@/components/site/visuals";
 import { SaleSplit, SettlementLanes } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 
@@ -99,13 +99,15 @@ export default function MonetizationPage() {
       <AsideHeader title={title} description={description} aside={<SaleSplit />} />
 
       <Wide>
-        <div className="max-w-3xl space-y-5 text-pretty text-[1.1875rem] leading-relaxed text-foreground/75">
-          <p>
-            Once a work is registered, its ownership and license are on public record, so it can be sold like any other property. A smart contract, software
-            on the blockchain, transfers the asset and the payment together, so neither side has to trust the other.
-          </p>
-          <p>The creator&apos;s royalty is part of every marketplace sale, so creators keep earning as their work changes hands, not only on the first sale.</p>
-        </div>
+        <PhotoSplit image="/img/payments-marketplace-monetization.webp">
+          <div className="space-y-5 text-pretty text-[1.1875rem] leading-relaxed text-foreground/75">
+            <p>
+              Once a work is registered, its ownership and license are on public record, so it can be sold like any other property. A smart contract, software
+              on the blockchain, transfers the asset and the payment together, so neither side has to trust the other.
+            </p>
+            <p>The creator&apos;s royalty is part of every marketplace sale, so creators keep earning as their work changes hands, not only on the first sale.</p>
+          </div>
+        </PhotoSplit>
       </Wide>
 
       <Wide className="space-y-12">

@@ -193,6 +193,21 @@ export function Photo({ image, className = "aspect-[4/3]" }: { image: string; cl
   );
 }
 
+/**
+ * Text or a list beside a rounded photo. On wide screens the photo takes the height of the text, and never less than a set minimum;
+ * with `stretch` off it keeps its 4:3 shape, for a photo whose subject would be cropped beside a long list.
+ */
+export function PhotoSplit({ image, photo = "right", stretch = true, children }: { image: string; photo?: "left" | "right"; stretch?: boolean; children: ReactNode }) {
+  const picture = <Photo image={image} className={stretch ? "aspect-[4/3] lg:aspect-auto lg:min-h-[20rem]" : "aspect-[4/3] self-center"} />;
+  return (
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+      {photo === "left" ? picture : null}
+      <div className="min-w-0 self-center">{children}</div>
+      {photo === "right" ? picture : null}
+    </div>
+  );
+}
+
 export function ImageCard({ image, title, description, href, tall = false }: { image: string; title: string; description: ReactNode; href?: string; tall?: boolean }) {
   return (
     <div className="group surface flex flex-col overflow-hidden">

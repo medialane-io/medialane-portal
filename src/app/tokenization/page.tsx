@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Heading, TextLink } from "@/components/site/content";
-import { AsideHeader, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
+import { AsideHeader, NextStep, Page, PhotoSplit, Questions, Wide } from "@/components/site/visuals";
 import { AssetMosaic, LayerStack } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 
@@ -151,17 +151,19 @@ export default function TokenizationPage() {
 
       <Wide className="space-y-10">
         <Heading title="Assets by sector" />
-        <dl className="grid gap-x-16 gap-y-8 md:grid-cols-2">
-          {SECTORS.map((sector, index) => (
-            <div key={sector.name} className="grid grid-cols-[0.375rem_minmax(0,1fr)] gap-5">
-              <span aria-hidden className={`rounded-full ${["bg-[hsl(var(--brand-blue))]", "bg-[hsl(var(--brand-purple))]", "bg-[hsl(var(--brand-maeve))]", "bg-[hsl(var(--brand-rose))]", "bg-[hsl(var(--brand-orange))]", "bg-[hsl(var(--brand-blue))]"][index]}`} />
-              <div>
-                <dt className="font-display text-xl font-semibold text-foreground">{sector.name}</dt>
-                <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{sector.assets}</dd>
+        <PhotoSplit image="/img/tokenization-art.webp" photo="left" stretch={false}>
+          <dl className="grid gap-y-8">
+            {SECTORS.map((sector, index) => (
+              <div key={sector.name} className="grid grid-cols-[0.375rem_minmax(0,1fr)] gap-5">
+                <span aria-hidden className={`rounded-full ${["bg-[hsl(var(--brand-blue))]", "bg-[hsl(var(--brand-purple))]", "bg-[hsl(var(--brand-maeve))]", "bg-[hsl(var(--brand-rose))]", "bg-[hsl(var(--brand-orange))]", "bg-[hsl(var(--brand-blue))]"][index]}`} />
+                <div>
+                  <dt className="font-display text-xl font-semibold text-foreground">{sector.name}</dt>
+                  <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{sector.assets}</dd>
+                </div>
               </div>
-            </div>
-          ))}
-        </dl>
+            ))}
+          </dl>
+        </PhotoSplit>
       </Wide>
 
       <Wide className="space-y-10">
