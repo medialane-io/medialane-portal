@@ -11,12 +11,16 @@ const report = {
   creditsHeld: 10,
   creditsSpent: 8,
   progress: {
-    wallets: { "a@example.com": "0xa1", "b,c@example.com": "0xb2", "d@example.com": { status: "PENDING" } },
+    wallets: { "a@example.com": "READY", "b,c@example.com": "READY", "d@example.com": { status: "PENDING" } },
     batches: { "0": { txHash: "0x1", status: "SUCCEEDED" } },
   },
   createdAt: "2026-12-15T00:00:00.000Z",
   refunded: 2,
   finishedAt: "2026-12-15T01:00:00.000Z",
+  recipients: [
+    { recipient: "a@example.com", status: "DELIVERED" },
+    { recipient: "b,c@example.com", status: "NOT_DELIVERED" },
+  ],
 } as RunReport;
 
 describe("run report", () => {
@@ -26,19 +30,19 @@ describe("run report", () => {
     expect(isReport(live as LaunchpadRun)).toBe(false);
   });
 
-  test("recipients are the guests with a wallet", () => {
+  test("recipients are the report's recipients with their delivery status", () => {
     expect(recipientRows(report)).toEqual([
-      ["a@example.com", "0xa1"],
-      ["b,c@example.com", "0xb2"],
+      ["a@example.com", "DELIVERED"],
+      ["b,c@example.com", "NOT_DELIVERED"],
     ]);
   });
 
   test("the recipients file is CSV with quoted fields where needed", () => {
-    expect(recipientsCsv(report)).toBe('recipient,wallet\na@example.com,0xa1\n"b,c@example.com",0xb2\n');
+    expect(recipientsCsv(report)).toBe('recipient,status\na@example.com,DELIVERED\n"b,c@example.com",NOT_DELIVERED\n');
   });
 
   test("a run without guests has only the header", () => {
-    expect(recipientsCsv({ ...report, progress: {} } as RunReport)).toBe("recipient,wallet\n");
+    expect(recipientsCsv({ ...report, recipients: [] } as RunReport)).toBe("recipient,status\n");
   });
 
   test("the report file is the whole report, and file names carry the service and run", () => {

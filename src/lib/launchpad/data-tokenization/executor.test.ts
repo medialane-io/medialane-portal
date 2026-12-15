@@ -34,6 +34,7 @@ function fakeBackend(steps: NextStep[]) {
     createdAt: "",
     refunded: 0,
     finishedAt: "",
+    recipients: [],
   });
   const settled = () => {
     if (steps[i]?.kind !== "done") return { pending: false, status: "SUCCEEDED" };
