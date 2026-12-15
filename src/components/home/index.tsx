@@ -17,7 +17,7 @@ import {
 import type { ReactNode } from "react";
 import { CodeSample } from "@/components/site/code-sample";
 import { Heading, Text, TextLink } from "@/components/site/content";
-import { Band, NextStep, Page, SceneHero, Wide, type Hue } from "@/components/site/visuals";
+import { Band, NextStep, Page, PhotoSplit, SceneHero, Wide, type Hue } from "@/components/site/visuals";
 import { RecordSpecimen } from "./visuals";
 import { LIST_COLLECTIONS } from "@/lib/code-samples";
 import { liveFigures } from "@/lib/live-data";
@@ -170,20 +170,22 @@ export async function HomePage() {
         ) : null}
       </SceneHero>
 
-      <Wide className="space-y-10">
-        <h2 className="max-w-4xl text-balance font-display text-[2rem] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[2.75rem]">
-          Programmable IP writes the terms of a work into the work itself.
-        </h2>
-        <div className="grid max-w-5xl gap-8 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70 md:grid-cols-2 md:gap-12 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4">
-          <p>
-            Today the rights to a photo, a song or a dataset live in contracts, emails and spreadsheets. Software cannot read them, so works get copied without
-            credit and licensing takes weeks.
-          </p>
-          <p>
-            With programmable IP, anyone, and any application or AI agent, can see who created a work, when, and what its license allows, then buy the work or a
-            license to it with payment going straight to the owner. The <TextLink href="/glossary">glossary</TextLink> explains every term.
-          </p>
-        </div>
+      <Wide>
+        <PhotoSplit image="/img/creator-intellectual-property-tokenization-medialane.webp">
+          <h2 className="text-balance font-display text-[2rem] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[2.75rem]">
+            Programmable IP writes the terms of a work into the work itself.
+          </h2>
+          <div className="mt-8 space-y-5 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4">
+            <p>
+              Today the rights to a photo, a song or a dataset live in contracts, emails and spreadsheets. Software cannot read them, so works get copied without
+              credit and licensing takes weeks.
+            </p>
+            <p>
+              With programmable IP, anyone, and any application or AI agent, can see who created a work, when, and what its license allows, then buy the work or a
+              license to it with payment going straight to the owner. The <TextLink href="/glossary">glossary</TextLink> explains every term.
+            </p>
+          </div>
+        </PhotoSplit>
       </Wide>
 
       <Wide>

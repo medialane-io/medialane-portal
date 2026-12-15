@@ -24,6 +24,7 @@ test("every photo a page names is in public/img, and every photo there is used",
   const used = new Set(files.flatMap((file) => file.images));
   const missing = [...used].filter((image) => !existsSync(join(ROOT, "public", image)));
   const unused = readdirSync(join(ROOT, "public/img"))
+    .filter((name) => !name.startsWith("."))
     .map((name) => `/img/${name}`)
     .filter((image) => !used.has(image));
   expect({ missing, unused }).toEqual({ missing: [], unused: [] });

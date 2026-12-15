@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Architecture } from "@/components/site/architecture";
 import { CodeSample } from "@/components/site/code-sample";
 import { Heading, Split, Text, TextLink } from "@/components/site/content";
-import { AsideHeader, NextStep, Page, Wide } from "@/components/site/visuals";
+import { AsideHeader, NextStep, Page, PhotoSplit, Wide } from "@/components/site/visuals";
 import { CREATE_LISTING, LIST_COLLECTIONS, READ_ASSET } from "@/lib/code-samples";
 import { apiStatus } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
@@ -214,23 +214,25 @@ export default async function DevelopersPage() {
 
       <Wide className="space-y-10">
         <Heading title="Built on the API" />
-        <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {BUILT_ON.map((app, index) => (
-            <li key={app.title} className="space-y-3">
-              <span aria-hidden style={{ background: `hsl(var(--brand-${["blue", "purple", "orange", "maeve"][index]}))` }} className="block h-2 w-12 rounded-full" />
-              <p className="pt-2 font-display text-xl font-semibold leading-snug text-foreground">
-                {app.href ? (
-                  <TextLink href={app.href} className="underline decoration-foreground/25 underline-offset-4">
-                    {app.title}
-                  </TextLink>
-                ) : (
-                  app.title
-                )}
-              </p>
-              <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{app.description}</p>
-            </li>
-          ))}
-        </ul>
+        <PhotoSplit image="/img/developer-medialane.webp" photo="left">
+          <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+            {BUILT_ON.map((app, index) => (
+              <li key={app.title} className="space-y-3">
+                <span aria-hidden style={{ background: `hsl(var(--brand-${["blue", "purple", "orange", "maeve"][index]}))` }} className="block h-2 w-12 rounded-full" />
+                <p className="pt-2 font-display text-xl font-semibold leading-snug text-foreground">
+                  {app.href ? (
+                    <TextLink href={app.href} className="underline decoration-foreground/25 underline-offset-4">
+                      {app.title}
+                    </TextLink>
+                  ) : (
+                    app.title
+                  )}
+                </p>
+                <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{app.description}</p>
+              </li>
+            ))}
+          </ul>
+        </PhotoSplit>
       </Wide>
 
       <Wide>

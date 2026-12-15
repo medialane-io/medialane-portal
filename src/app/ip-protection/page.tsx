@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Heading, Text, TextLink } from "@/components/site/content";
 import { RecordCheck } from "@/components/site/lookup-form";
-import { Band, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
+import { Band, NextStep, Page, PhotoSplit, Questions, Wide } from "@/components/site/visuals";
 import { AuthorshipCertificate, BerneTimeline, EvidenceContrast } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { BERNE_COUNTRIES } from "@/lib/site";
@@ -158,9 +158,11 @@ export default function IpProtectionPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="The value of a record">
-          Copyright is automatic, but proving it is not. When a work is copied or its authorship is disputed, the creator has to show that they made it, and when.
-        </Heading>
+        <PhotoSplit image="/img/creators-ip.webp">
+          <Heading title="The value of a record">
+            Copyright is automatic, but proving it is not. When a work is copied or its authorship is disputed, the creator has to show that they made it, and when.
+          </Heading>
+        </PhotoSplit>
         <EvidenceContrast />
         <p className="max-w-3xl text-pretty text-[0.9375rem] leading-relaxed text-foreground/60">
           Some countries add their own steps. In the United States, for example, a US work must be registered with the Copyright Office before its owner can sue

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowLeftRight, Bot, Clock, Coins, Globe, Image as ImageIcon, Layers, ShieldCheck, Ticket, Users, Wallet } from "lucide-react";
 import { Heading } from "@/components/site/content";
-import { AsideHeader, Band, Page, Wide } from "@/components/site/visuals";
+import { AsideHeader, Band, Page, PhotoSplit, Wide } from "@/components/site/visuals";
 import { AlwaysOpenDial } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 
@@ -67,7 +67,9 @@ export default function GlobalMarketsPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Assets on the market">Every kind of asset Medialane creates can be listed, bought and sold.</Heading>
+        <PhotoSplit image="/img/content-creator-video.webp">
+          <Heading title="Assets on the market">Every kind of asset Medialane creates can be listed, bought and sold.</Heading>
+        </PhotoSplit>
         <ul className="space-y-3 md:hidden">
           {TRADED.map(({ icon: Icon, hue, title: name, description: text, kind }) => (
             <li key={name} className="rounded-[1.5rem] bg-foreground/[0.035] p-5">

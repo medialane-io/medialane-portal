@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Heading, TextLink } from "@/components/site/content";
-import { AsideHeader, ImageCard, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
+import { AsideHeader, ImageCard, NextStep, Page, PhotoSplit, Questions, Wide } from "@/components/site/visuals";
 import { TermSheet } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 
@@ -220,14 +220,16 @@ export default function LicensingPage() {
 
       <Wide className="space-y-10">
         <Heading title="Further terms">Beyond the preset, each asset records these terms, so a buyer or an AI agent knows exactly what the owner granted.</Heading>
-        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {TERMS.map((term) => (
-            <div key={term.label} className="border-l-4 border-[hsl(var(--brand-purple))] pl-5">
-              <dt className="font-display text-lg font-semibold text-foreground">{term.label}</dt>
-              <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{term.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <PhotoSplit image="/img/streaming-content-gamer.webp">
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {TERMS.map((term) => (
+              <div key={term.label} className="border-l-4 border-[hsl(var(--brand-purple))] pl-5">
+                <dt className="font-display text-lg font-semibold text-foreground">{term.label}</dt>
+                <dd className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{term.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </PhotoSplit>
       </Wide>
 
       <Wide className="space-y-10">

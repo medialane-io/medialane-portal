@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { Heading, TextLink } from "@/components/site/content";
-import { AsideHeader, NextStep, Page, Questions, Wide } from "@/components/site/visuals";
+import { AsideHeader, NextStep, Page, Photo, Questions, Wide } from "@/components/site/visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { DatasetGrid, PolicySpectrum } from "./visuals";
 
@@ -16,9 +16,10 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: title }),
 };
 
-const SIDES: { title: string; tone: string; points: string[]; who: string[] }[] = [
+const SIDES: { title: string; image: string; tone: string; points: string[]; who: string[] }[] = [
   {
     title: "For rights holders",
+    image: "/img/healthcare-data-registration-protection.webp",
     tone: "text-[hsl(var(--brand-blue))]",
     who: ["Publishers", "Media archives", "Photo and stock libraries", "Music catalogs", "Research institutions"],
     points: [
@@ -30,6 +31,7 @@ const SIDES: { title: string; tone: string; points: string[]; who: string[] }[] 
   },
   {
     title: "For AI teams",
+    image: "/img/ai-datacenter.webp",
     tone: "text-[hsl(var(--brand-purple))]",
     who: ["AI labs", "Model builders", "Data pipeline teams", "AI agent builders"],
     points: [
@@ -110,6 +112,7 @@ export default function AiDataPage() {
             <Fragment key={side.title}>
               {index === 1 ? <span aria-hidden className="hidden rounded-full bg-gradient-to-b from-[hsl(var(--brand-blue))] to-[hsl(var(--brand-purple))] md:block" /> : null}
               <section className={index === 0 ? "md:text-right" : ""}>
+                <Photo image={side.image} className="mb-8 aspect-[3/2]" />
                 <h3 className={`font-display text-[1.75rem] font-semibold ${side.tone}`}>{side.title}</h3>
                 <ul className="mt-5 space-y-3">
                   {side.points.map((point) => (
