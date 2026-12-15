@@ -38,6 +38,7 @@ function backend(steps: CertificateEmissionNextStep[], options: { pending?: stri
     createdAt: "",
     refunded: 0,
     finishedAt: "",
+    recipients: [],
   });
   const settled = () => {
     if (steps[i]?.kind !== "done") return { pending: false, status: "SUCCEEDED" };

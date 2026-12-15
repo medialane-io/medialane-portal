@@ -48,7 +48,7 @@ describe("runEngine", () => {
   test("a step that returns the run's report ends the run without loading it again", async () => {
     const { seen, options } = harness([{ kind: "wait", index: 0 }]);
     let loads = 0;
-    const report = { ...run(undefined), status: "COMPLETED" as const, refunded: 0, finishedAt: "" };
+    const report = { ...run(undefined), status: "COMPLETED" as const, refunded: 0, finishedAt: "", recipients: [] };
     const steps = { ...options.steps, wait: async () => (seen.push("wait:0"), report) };
     const finished = await runEngine<DataTokenizationRun, NextStep>({ ...options, steps, load: async () => (loads++, run({ kind: "wait", index: 0 })) });
     expect(finished).toBe(report);

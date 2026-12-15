@@ -7,12 +7,11 @@ export const isReport = (run: RunView): run is RunReport => "finishedAt" in run;
 const csvField = (value: string) => (/[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
 
 export function recipientRows(report: RunReport): [string, string][] {
-  const wallets = (report.progress as { wallets?: Record<string, unknown> } | null)?.wallets ?? {};
-  return Object.entries(wallets).filter((entry): entry is [string, string] => typeof entry[1] === "string");
+  return report.recipients.map(({ recipient, status }) => [recipient, status]);
 }
 
 export function recipientsCsv(report: RunReport): string {
-  const rows = [["recipient", "wallet"], ...recipientRows(report)];
+  const rows = [["recipient", "status"], ...recipientRows(report)];
   return rows.map((row) => row.map(csvField).join(",")).join("\n") + "\n";
 }
 
