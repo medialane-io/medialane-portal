@@ -66,7 +66,7 @@ function backend(steps: CertificateEmissionNextStep[], options: { pending?: stri
       uploaded: async (_id, name, cid) => (calls.push(`uploaded:${name}:${cid}`), advance(), { name, uri: `ipfs://${cid}` }),
       metadata: async (_id, address) => (calls.push(`metadata:${address}`), advance(), { tokenUri: "ipfs://m" }),
       resolveWallets: async () => (calls.push("resolve"), options.pending ?? []),
-      registerWallet: async (_id, request) => (calls.push(`wallet:${request.recipient}`), { recipient: request.recipient, walletAddress: "0xw" }),
+      registerWallet: async (_id, request) => (calls.push(`wallet:${request.recipient}`), { recipient: request.recipient, ready: true as const }),
       confirmCollection: confirming("collection"),
       confirmBatch: confirming("batch"),
     },

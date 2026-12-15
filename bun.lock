@@ -6,7 +6,7 @@
       "name": "medialane-portal",
       "dependencies": {
         "@hookform/resolvers": "^5.9.2",
-        "@medialane/sdk": "0.253.0",
+        "@medialane/sdk": "0.254.0",
         "@medialane/ui": "0.437.0",
         "@next/third-parties": "^16.2.6",
         "@radix-ui/react-dialog": "^1.1.15",
@@ -180,7 +180,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@medialane/sdk": ["@medialane/sdk@0.253.0", "", { "dependencies": { "@noble/hashes": "^2.2.0", "@scure/base": "^2.2.0", "zod": "^4.6.6" }, "peerDependencies": { "@solana/web3.js": ">=1.90.0", "@stellar/stellar-sdk": ">=13.0.0", "starknet": ">=6.0.0", "viem": ">=2.0.0" }, "optionalPeers": ["@solana/web3.js", "@stellar/stellar-sdk", "starknet", "viem"] }, "sha512-8uQtbFHuK6Bnv6FGsDGWMiTyN+MeWHla2YkAhtWHrwNpb9/A7rBgnU+rKP6uBNTdQ136qKoDuq8Kd9ptCROdlQ=="],
+    "@medialane/sdk": ["@medialane/sdk@0.254.0", "", { "dependencies": { "@noble/hashes": "^2.2.0", "@scure/base": "^2.2.0", "zod": "^4.6.6" }, "peerDependencies": { "@solana/web3.js": ">=1.90.0", "@stellar/stellar-sdk": ">=13.0.0", "starknet": ">=6.0.0", "viem": ">=2.0.0" }, "optionalPeers": ["@solana/web3.js", "@stellar/stellar-sdk", "starknet", "viem"] }, "sha512-3UvwfMJOzeeDkW2HN6PX2ygL5ybW+hifjfDtr7i+nqP6c2Km76aMisYoUrv2GJ1J3e9Oxs82b+E6l34XjMhXSA=="],
 
     "@medialane/ui": ["@medialane/ui@0.437.0", "", { "peerDependencies": { "@hookform/resolvers": ">=5.9.2", "@medialane/sdk": ">=0.246.0 <1.0.0", "@radix-ui/react-checkbox": ">=1.1.0", "@radix-ui/react-collapsible": ">=1.1.0", "@radix-ui/react-dialog": ">=1.1.0", "@radix-ui/react-dropdown-menu": ">=2.1.0", "@radix-ui/react-label": ">=2.1.0", "@radix-ui/react-popover": ">=1.1.0", "@radix-ui/react-select": ">=2.1.0", "@radix-ui/react-slot": ">=1.1.0", "@radix-ui/react-switch": ">=1.1.0", "@radix-ui/react-tabs": ">=1.1.0", "canvas-confetti": ">=1.9.0", "class-variance-authority": ">=0.7.0", "clsx": ">=2.0.0", "cmdk": ">=1.0.0", "framer-motion": ">=10.0.0", "input-otp": ">=1.4.1", "lucide-react": ">=0.400.0", "next": ">=14.0.0", "next-themes": ">=0.3.0", "qrcode-generator": ">=2.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0", "react-hook-form": ">=7.50.0", "react-markdown": ">=9.0.1", "recharts": ">=2.0.0", "starknet": ">=8.0.0", "swr": ">=2.0.0", "tailwind-merge": ">=2.0.0", "tailwindcss": ">=3.4.0 <4", "zod": "^4.6.7" } }, "sha512-O++UdAG1fCMnes3FRzpXtvpShQKZXcAgAvO7hIpQy25WZMu39h7Ei6CPtT0FeHJYrh6VyXL41cmaOevRSR7g2w=="],
 
