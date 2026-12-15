@@ -38,9 +38,9 @@ const TERMS = [
   { trait: "AI Policy", label: "AI policy" },
 ];
 
-function cachedImage(uri: string | null | undefined): string | null {
+function imageUrl(uri: string | null | undefined): string | null {
   const url = ipfsToHttp(uri, { gateway: IPFS_GATEWAY ?? undefined, width: IMAGE_WIDTH });
-  return url.startsWith("https://") ? `/api/img?url=${encodeURIComponent(url)}` : null;
+  return url.startsWith("https://") ? url : null;
 }
 
 function inTime<T>(request: Promise<T>): Promise<T> {
@@ -77,7 +77,7 @@ const cachedAsset = unstable_cache(
     return {
       name: token.metadata?.name || `Asset ${tokenId}`,
       description: token.metadata?.description || null,
-      image: cachedImage(token.metadata?.image),
+      image: imageUrl(token.metadata?.image),
       terms: [
         ...(token.service?.startsWith("external-") ? [{ label: "Created with", value: "Another platform" }] : []),
         ...(creator ? [{ label: "Creator", value: shortAddress(creator) }] : []),

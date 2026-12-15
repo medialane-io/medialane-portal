@@ -3,6 +3,7 @@ import {
   type DataTokenizationRun,
   type LaunchpadRunsClient,
   type NextStep,
+  type RunReport,
 } from "@medialane/sdk";
 import { runEngine, throwIfAborted, walletsStep, type PollDeps } from "@/lib/launchpad/engine";
 import { filesUploadStep, pacedBy, sharedSteps } from "@/lib/launchpad/steps";
@@ -52,7 +53,7 @@ export function executeRun(
   runId: string,
   deps: ExecutorDeps,
   onEvent: (event: RunEvent) => void = () => {},
-): Promise<DataTokenizationRun> {
+): Promise<DataTokenizationRun | RunReport> {
   return runEngine<DataTokenizationRun, NextStep>({
     runId,
     load: deps.client.get,

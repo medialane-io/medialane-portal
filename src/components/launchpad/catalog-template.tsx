@@ -2,6 +2,7 @@
 
 import { Download } from "lucide-react";
 import { Button } from "@medialane/ui/button";
+import { downloadFile } from "@/lib/download";
 
 const TEMPLATE = [
   "name,description,ip_type,file,image,Author",
@@ -9,14 +10,7 @@ const TEMPLATE = [
   '"Street study",,Photography,street.jpg,,Rui',
 ].join("\n");
 
-function downloadTemplate() {
-  const url = URL.createObjectURL(new Blob([TEMPLATE], { type: "text/csv" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "catalog.csv";
-  a.click();
-  URL.revokeObjectURL(url);
-}
+const downloadTemplate = () => downloadFile("catalog.csv", "text/csv", TEMPLATE);
 
 export function CatalogTemplateButton() {
   return (

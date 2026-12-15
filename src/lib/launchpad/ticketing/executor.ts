@@ -5,6 +5,7 @@ import {
   type LaunchpadRunsClient,
   type TicketingNextStep,
   type TicketingRun,
+  type RunReport,
 } from "@medialane/sdk";
 
 export type TicketingEvent =
@@ -57,7 +58,7 @@ export function executeTicketingRun(
   runId: string,
   deps: TicketingExecutorDeps,
   onEvent: (event: TicketingEvent) => void = () => {},
-): Promise<TicketingRun> {
+): Promise<TicketingRun | RunReport> {
   const { confirm, ...shared } = sharedSteps({
     deps,
     emit: onEvent,

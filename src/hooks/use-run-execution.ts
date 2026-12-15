@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { executeSponsored, type TypedDataSigner } from "@medialane/sdk/starknet";
 import type { StarknetVenueSigner } from "@medialane/sdk/starknet";
 import type { LaunchpadRun, LaunchpadRunsClient } from "@medialane/sdk";
+import type { RunView } from "@/lib/launchpad/report";
 import { MissingFilesError, StillConfirmingError } from "@/lib/launchpad/engine";
 import { putFileToSignedUrl } from "@/lib/launchpad/upload";
 import type { TaskPhase } from "@/lib/launchpad/task-progress";
@@ -39,9 +40,9 @@ interface Options<E> {
   signer: StarknetVenueSigner | null;
   address: string | null | undefined;
   describe(event: E): string;
-  onRun(run: LaunchpadRun): void;
+  onRun(run: RunView): void;
   onNeedsFiles(files: string[]): void;
-  onSuccess?(run: LaunchpadRun): void;
+  onSuccess?(run: RunView): void;
 }
 
 export function useRunExecution<E>({ client, signer, address, describe, onRun, onNeedsFiles, onSuccess }: Options<E>) {
@@ -75,7 +76,7 @@ export function useRunExecution<E>({ client, signer, address, describe, onRun, o
   );
 
   const execute = useCallback(
-    async (target: LaunchpadRun, run: (context: RunContext<E>) => Promise<LaunchpadRun>) => {
+    async (target: LaunchpadRun, run: (context: RunContext<E>) => Promise<RunView>) => {
       if (!signer || !address) return;
       controller.current?.abort();
       const { signal } = (controller.current = new AbortController());

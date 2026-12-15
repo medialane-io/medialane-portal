@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { describeTicketingEvent, executeTicketingRun, type TicketingExecutorDeps, type TicketingEvent } from "./executor";
 import { MissingFilesError, StillConfirmingError } from "@/lib/launchpad/engine";
-import type { LaunchpadRun, TicketingNextStep } from "@medialane/sdk";
+import type { LaunchpadRun, RunReport, TicketingNextStep } from "@medialane/sdk";
 
 const artwork = new File(["x"], "a.png", { type: "image/png" });
 
@@ -14,7 +14,7 @@ function backend(steps: TicketingNextStep[], options: { pending?: string[]; poll
   const run = (): LaunchpadRun => ({
     id: "run1",
     service: "ip-ticketing",
-    status: steps[i]?.kind === "done" ? "COMPLETED" : "RUNNING",
+    status: "RUNNING",
     spec: {},
     quote: null,
     creditsHeld: 0,
@@ -24,6 +24,25 @@ function backend(steps: TicketingNextStep[], options: { pending?: string[]; poll
     createdAt: "",
     updatedAt: "",
   });
+  let closed = false;
+  const report = (): RunReport => ({
+    id: "run1",
+    service: "ip-ticketing",
+    status: "COMPLETED",
+    spec: {},
+    quote: null,
+    creditsHeld: 0,
+    creditsSpent: 0,
+    progress: {},
+    createdAt: "",
+    refunded: 0,
+    finishedAt: "",
+  });
+  const settled = () => {
+    if (steps[i]?.kind !== "done") return { pending: false, status: "SUCCEEDED" };
+    closed = true;
+    return { pending: false, status: "SUCCEEDED", completed: true, report: report() };
+  };
 
   const confirming = (name: string) => async () => {
     calls.push(`confirm:${name}`);
@@ -32,12 +51,15 @@ function backend(steps: TicketingNextStep[], options: { pending?: string[]; poll
       return { pending: true, status: "PENDING" };
     }
     advance();
-    return { pending: false, status: "SUCCEEDED" };
+    return settled();
   };
 
   const deps: TicketingExecutorDeps = {
     client: {
-      get: async () => run(),
+      get: async () => {
+        if (closed) throw new Error("Run not found");
+        return run();
+      },
       uploadUrl: async (_id, name) => (calls.push(`url:${name}`), `https://upload/${name}`),
       uploaded: async (_id, name, cid) => (calls.push(`uploaded:${name}:${cid}`), advance(), { name, uri: `ipfs://${cid}` }),
       metadata: async (_id, address) => (calls.push(`metadata:${address}`), advance(), { tokenUri: "ipfs://m" }),
@@ -76,6 +98,7 @@ describe("executing a paid ticketing run", () => {
     const finished = await executeTicketingRun("run1", deps, (e) => events.push(e.kind));
 
     expect(finished.status).toBe("COMPLETED");
+    expect("finishedAt" in finished).toBe(true);
     expect(calls).toEqual([
       "sponsored:/runs/run1/collection",
       "confirm:collection",

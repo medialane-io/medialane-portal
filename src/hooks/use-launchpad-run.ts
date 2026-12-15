@@ -7,6 +7,7 @@ import { usePortalSession } from "@/hooks/use-portal-account";
 import { useRunExecution, type RunContext } from "@/hooks/use-run-execution";
 import { useRunsClient } from "@/hooks/use-runs-client";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
+import type { RunView } from "@/lib/launchpad/report";
 
 interface LaunchpadRunContext<E> extends RunContext<E> {
   client: LaunchpadRunsClient;
@@ -18,7 +19,7 @@ interface Options<E> {
   service: ServiceId;
   describe(event: E): string;
   files: Map<string, File>;
-  execute(run: LaunchpadRun, context: LaunchpadRunContext<E>): Promise<LaunchpadRun>;
+  execute(run: LaunchpadRun, context: LaunchpadRunContext<E>): Promise<RunView>;
 }
 
 const messageOf = (error: unknown, fallback: string) => (error instanceof Error ? error.message : fallback);
@@ -31,7 +32,7 @@ export function useLaunchpadRun<E>({ service, describe, files, execute }: Option
   const { account, refresh } = usePortalSession();
   const client = useRunsClient();
 
-  const [run, setRun] = useState<LaunchpadRun | null>(null);
+  const [run, setRun] = useState<RunView | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const [missing, setMissing] = useState<string[]>([]);
   const [attached, setAttached] = useState<File[]>([]);
