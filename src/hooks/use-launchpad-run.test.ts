@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeEach, describe, expect, mock, test } from "bun:test";
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
-import type { LaunchpadRun } from "@medialane/sdk";
+import type { LaunchpadRun, RunReport } from "@medialane/sdk";
 import { MissingFilesError } from "@/lib/launchpad/engine";
 
 const real = {
@@ -11,6 +11,7 @@ const real = {
 };
 
 const runOf = (id: string, status = "DRAFT", spec: object = {}) => ({ id, status, spec, quote: null }) as unknown as LaunchpadRun;
+const reportOf = (id: string, status: RunReport["status"]) => ({ id, status, spec: {}, quote: null, refunded: 0, finishedAt: "" }) as unknown as RunReport;
 
 let params = new URLSearchParams();
 const replace = mock((url: string) => {
@@ -23,7 +24,7 @@ const client = {
   get: mock(async (id: string) => runOf(id)),
   create: mock(async () => runOf("new")),
   update: mock(async (id: string) => runOf(id)),
-  cancel: mock(async (id: string) => runOf(id, "CANCELLED")),
+  cancel: mock(async (id: string) => reportOf(id, "CANCELLED")),
 };
 
 mock.module("next/navigation", () => ({ ...real.navigation, useRouter: () => router, usePathname: () => "/launchpad/ip-ticketing", useSearchParams: () => params }));
@@ -40,7 +41,7 @@ afterAll(() => {
   mock.module("@/hooks/use-runs-client", () => real.client);
 });
 
-const execute = mock<(run: LaunchpadRun, context: { files: Map<string, File> }) => Promise<LaunchpadRun>>(async (run) => runOf(run.id, "COMPLETED"));
+const execute = mock<(run: LaunchpadRun, context: { files: Map<string, File> }) => Promise<LaunchpadRun | RunReport>>(async (run) => reportOf(run.id, "COMPLETED"));
 const describeEvent = () => "Working";
 const artwork = new File(["a"], "art.png", { type: "image/png" });
 
@@ -142,7 +143,7 @@ describe("a launchpad run", () => {
     expect(result.current.missing).toEqual(["art.png"]);
     act(() => result.current.attach([artwork]));
     expect(result.current.missing).toEqual([]);
-    await act(async () => result.current.start(result.current.run!));
+    await act(async () => result.current.start(result.current.run as LaunchpadRun));
     expect(execute.mock.calls[1]![1].files.get("art.png")).toBe(artwork);
     expect(result.current.status).toBe("COMPLETED");
   });

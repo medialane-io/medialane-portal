@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
-    "@medialane/sdk": "0.251.0",
+    "@medialane/sdk": "0.253.0",
     "@medialane/ui": "0.437.0",
     "@next/third-parties": "^16.2.6",
     "@radix-ui/react-dialog": "^1.1.15",

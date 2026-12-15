@@ -22,7 +22,7 @@ export function sharedSteps({ deps, emit, ...o }: SharedStepOptions) {
   const pace = pacedBy(deps);
   const confirm = async (check: () => Promise<ConfirmResult>) => {
     emit({ kind: "confirming" });
-    await untilConfirmed(deps, check);
+    return (await untilConfirmed(deps, check)).report;
   };
 
   return {

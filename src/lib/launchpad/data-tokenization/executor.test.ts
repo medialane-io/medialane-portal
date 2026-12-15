@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { MissingFilesError, StillConfirmingError } from "@/lib/launchpad/engine";
 import { describeRunEvent, executeRun, type ExecutorDeps, type RunEvent } from "./executor";
-import type { LaunchpadRun, NextStep } from "@medialane/sdk";
+import type { LaunchpadRun, NextStep, RunReport } from "@medialane/sdk";
 
 const file = (name: string) => new File(["x"], name, { type: "application/pdf" });
 
@@ -11,7 +11,7 @@ function fakeBackend(steps: NextStep[]) {
   const run = (): LaunchpadRun => ({
     id: "run1",
     service: "data-tokenization-erc721",
-    status: steps[i]?.kind === "done" ? "COMPLETED" : "RUNNING",
+    status: "RUNNING",
     spec: {},
     quote: null,
     creditsHeld: 0,
@@ -21,6 +21,25 @@ function fakeBackend(steps: NextStep[]) {
     createdAt: "",
     updatedAt: "",
   });
+  let closed = false;
+  const report = (): RunReport => ({
+    id: "run1",
+    service: "data-tokenization-erc721",
+    status: "COMPLETED",
+    spec: {},
+    quote: null,
+    creditsHeld: 0,
+    creditsSpent: 0,
+    progress: {},
+    createdAt: "",
+    refunded: 0,
+    finishedAt: "",
+  });
+  const settled = () => {
+    if (steps[i]?.kind !== "done") return { pending: false, status: "SUCCEEDED" };
+    closed = true;
+    return { pending: false, status: "SUCCEEDED", completed: true, report: report() };
+  };
   const advance = () => {
     i++;
   };
@@ -29,7 +48,10 @@ function fakeBackend(steps: NextStep[]) {
 
   const deps: ExecutorDeps = {
     client: {
-      get: async () => run(),
+      get: async () => {
+        if (closed) throw new Error("Run not found");
+        return run();
+      },
       uploadUrl: async (_id, name) => (calls.push(`url:${name}`), `https://upload/${name}`),
       uploaded: async (_id, name, cid) => (calls.push(`uploaded:${name}:${cid}`), { name, uri: `ipfs://${cid}` }),
       itemMetadata: async (_id, index) => (calls.push(`metadata:${index}`), { index, tokenUri: `ipfs://m${index}` }),
@@ -40,7 +62,7 @@ function fakeBackend(steps: NextStep[]) {
           return { pending: true, status: "PENDING" };
         }
         advance();
-        return { pending: false, status: "SUCCEEDED" };
+        return settled();
       },
       confirmCollection: async () => (calls.push("confirm:collection"), advance(), { pending: false, status: "SUCCEEDED" }),
       resolveGuests: async () => (calls.push("resolve"), pendingGuests),
@@ -103,6 +125,7 @@ describe("executeRun", () => {
     const run = await executeRun("run1", backend.deps, (e) => events.push(e));
 
     expect(run.status).toBe("COMPLETED");
+    expect("finishedAt" in run).toBe(true);
     expect(backend.calls).toEqual([
       "sponsored:/runs/run1/collection",
       "confirm:collection",

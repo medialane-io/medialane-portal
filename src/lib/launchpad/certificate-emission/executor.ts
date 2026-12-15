@@ -5,6 +5,7 @@ import {
   type CertificateEmissionNextStep,
   type CertificateEmissionRun,
   type LaunchpadRunsClient,
+  type RunReport,
 } from "@medialane/sdk";
 
 export type CertificateEmissionEvent =
@@ -53,7 +54,7 @@ export function executeCertificateEmissionRun(
   runId: string,
   deps: CertificateEmissionExecutorDeps,
   onEvent: (event: CertificateEmissionEvent) => void = () => {},
-): Promise<CertificateEmissionRun> {
+): Promise<CertificateEmissionRun | RunReport> {
   return runEngine<CertificateEmissionRun, CertificateEmissionNextStep>({
     runId,
     load: deps.client.get,

@@ -1,4 +1,4 @@
-import type { ConfirmResult, LaunchpadRun, RunStatus } from "@medialane/sdk";
+import type { ConfirmResult, LaunchpadRun, RunReport, RunStatus } from "@medialane/sdk";
 
 const MAX_STEPS = 10_000;
 
@@ -45,7 +45,7 @@ export async function untilConfirmed(deps: PollDeps, confirm: () => Promise<Conf
 type Pending = { kind: string };
 
 export type StepTable<N extends Pending> = {
-  [K in Exclude<N["kind"], "done">]: (next: Extract<N, { kind: K }>, runId: string) => Promise<void>;
+  [K in Exclude<N["kind"], "done">]: (next: Extract<N, { kind: K }>, runId: string) => Promise<void | RunReport>;
 };
 
 export interface EngineOptions<R extends LaunchpadRun, N extends Pending> {
@@ -64,18 +64,22 @@ export async function runEngine<R extends LaunchpadRun & { status: RunStatus; ne
   steps,
   onDone,
   signal,
-}: EngineOptions<R, N>): Promise<R> {
+}: EngineOptions<R, N>): Promise<R | RunReport> {
   for (let step = 0; step < MAX_STEPS; step++) {
     throwIfAborted(signal);
     const run = await load(runId);
     if (!owns(run)) throw new Error("This run belongs to a different service.");
     const next = run.next;
-    if (run.status === "COMPLETED" || !next || next.kind === "done") {
+    if (!next || next.kind === "done") {
       onDone();
       return run;
     }
-    const handler = steps[next.kind as keyof typeof steps] as (n: N, id: string) => Promise<void>;
-    await handler(next, runId);
+    const handler = steps[next.kind as keyof typeof steps] as (n: N, id: string) => Promise<void | RunReport>;
+    const report = await handler(next, runId);
+    if (report) {
+      onDone();
+      return report;
+    }
   }
   throw new Error("This service did not settle. Refresh to continue from where it stopped.");
 }

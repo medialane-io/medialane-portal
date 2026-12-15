@@ -45,10 +45,15 @@ describe("runEngine", () => {
     expect(seen).toEqual(["collection", "batch:2", "wait:2", "done"]);
   });
 
-  test("a completed run needs no further step", async () => {
-    const { seen, options } = harness([]);
-    await runEngine<DataTokenizationRun, NextStep>({ ...options, load: async () => run({ kind: "collection" }, "COMPLETED") });
-    expect(seen).toEqual(["done"]);
+  test("a step that returns the run's report ends the run without loading it again", async () => {
+    const { seen, options } = harness([{ kind: "wait", index: 0 }]);
+    let loads = 0;
+    const report = { ...run(undefined), status: "COMPLETED" as const, refunded: 0, finishedAt: "" };
+    const steps = { ...options.steps, wait: async () => (seen.push("wait:0"), report) };
+    const finished = await runEngine<DataTokenizationRun, NextStep>({ ...options, steps, load: async () => (loads++, run({ kind: "wait", index: 0 })) });
+    expect(finished).toBe(report);
+    expect(loads).toBe(1);
+    expect(seen).toEqual(["wait:0", "done"]);
   });
 
   test("stops between steps once aborted", async () => {

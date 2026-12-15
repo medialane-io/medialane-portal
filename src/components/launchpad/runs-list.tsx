@@ -11,9 +11,6 @@ const STATUS_LABEL: Record<RunStatus, string> = {
   DRAFT: "Draft",
   PAID: "Paid, ready to start",
   RUNNING: "In progress",
-  COMPLETED: "Done",
-  FAILED: "Needs attention",
-  CANCELLED: "Cancelled",
 };
 
 export function RunsList() {
@@ -24,7 +21,7 @@ export function RunsList() {
     shouldRetryOnError: false,
   });
 
-  const runs = (data ?? []).filter((run) => launchpadServiceFor(run.service) && run.status !== "CANCELLED");
+  const runs = (data ?? []).filter((run) => launchpadServiceFor(run.service));
   if (runs.length === 0) return null;
 
   return (

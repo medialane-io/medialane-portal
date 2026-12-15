@@ -3,9 +3,12 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ClaimRail, ServiceFormShell } from "@medialane/ui";
-import { ArrowLeft, Loader2, Upload, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Download, Loader2, Upload, type LucideIcon } from "lucide-react";
 import { Button } from "@medialane/ui/button";
+import type { RunReport } from "@medialane/sdk";
 import type { LaunchpadTask } from "@/hooks/use-launchpad-run";
+import { downloadFile } from "@/lib/download";
+import { isReport, recipientRows, recipientsCsv, reportFileName, reportJson } from "@/lib/launchpad/report";
 import { runSize } from "@/lib/launchpad/run-size";
 import { CheckoutPanel } from "./checkout-panel";
 import { TaskDialog } from "./task-dialog";
@@ -40,6 +43,31 @@ function AttachFiles({ names, onFiles, disabled }: { names: string[]; onFiles: (
   );
 }
 
+function ReportPanel({ report, heading, onStartOver }: { report: RunReport; heading: string; onStartOver: () => void }) {
+  const hasRecipients = recipientRows(report).length > 0;
+  return (
+    <section className="space-y-4">
+      <h2 className="text-lg font-semibold">{heading}</h2>
+      <p className="text-muted-foreground">Download a copy to keep the details of this run.</p>
+      <div className="flex flex-wrap gap-3">
+        <Button onClick={() => downloadFile(reportFileName(report, "report", "json"), "application/json", reportJson(report))}>
+          <Download className="mr-2 h-4 w-4" />
+          Download report
+        </Button>
+        {hasRecipients ? (
+          <Button variant="soft" onClick={() => downloadFile(reportFileName(report, "recipients", "csv"), "text/csv", recipientsCsv(report))}>
+            <Download className="mr-2 h-4 w-4" />
+            Download recipients
+          </Button>
+        ) : null}
+        <Button variant="ghost" onClick={onStartOver}>
+          Start the service again
+        </Button>
+      </div>
+    </section>
+  );
+}
+
 export function LaunchpadForm({
   task,
   words,
@@ -60,6 +88,8 @@ export function LaunchpadForm({
   children: ReactNode;
 }) {
   const { run, status, busy, missing } = task;
+  const live = run && !isReport(run) ? run : null;
+  const report = run && isReport(run) ? run : null;
   const size = counted(runSize(run?.spec), words.unit);
 
   return (
@@ -96,23 +126,23 @@ export function LaunchpadForm({
               {children}
               <Button onClick={() => void task.save(spec)} disabled={busy || spec === null} size="lg">
                 {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                {run ? "Save changes" : "Save and review"}
+                {live ? "Save changes" : "Save and review"}
               </Button>
-              {run?.quote && task.unsaved(spec) ? (
+              {live?.quote && task.unsaved(spec) ? (
                 <p className="text-muted-foreground">Save your changes to see the new total.</p>
-              ) : run?.quote ? (
-                <CheckoutPanel run={run} size={size} quote={run.quote} balance={task.balance} signer={task.signer} client={task.client} onPaid={task.paid} />
+              ) : live?.quote ? (
+                <CheckoutPanel run={live} size={size} quote={live.quote} balance={task.balance} signer={task.signer} client={task.client} onPaid={task.paid} />
               ) : null}
             </>
           ) : null}
 
-          {run && (status === "PAID" || status === "RUNNING") ? (
+          {live && (status === "PAID" || status === "RUNNING") ? (
             <section className="space-y-4">
               <h2 className="text-lg font-semibold">This service is paid for</h2>
               <p className="text-muted-foreground">{size}. You can continue at any time from where it stopped.</p>
               {missing.length > 0 ? <AttachFiles names={missing} onFiles={task.attach} disabled={busy} /> : null}
               <div className="flex flex-wrap gap-3">
-                <Button onClick={() => task.start(run)} disabled={busy || missing.length > 0} size="lg">
+                <Button onClick={() => task.start(live)} disabled={busy || missing.length > 0} size="lg">
                   {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                   Continue
                 </Button>
@@ -123,20 +153,15 @@ export function LaunchpadForm({
             </section>
           ) : null}
 
-          {run && (status === "COMPLETED" || status === "CANCELLED") ? (
-            <section className="space-y-4">
-              <h2 className="text-lg font-semibold">
-                {status === "COMPLETED" ? `${size} ${words.done}` : "This service was cancelled. The credits it did not use are back in your balance."}
-              </h2>
-              <Button
-                onClick={() => {
-                  onStartOver?.();
-                  task.startOver();
-                }}
-              >
-                Start the service again
-              </Button>
-            </section>
+          {report ? (
+            <ReportPanel
+              report={report}
+              heading={report.status === "COMPLETED" ? `${size} ${words.done}` : "Service cancelled. Unused credits are back in the balance."}
+              onStartOver={() => {
+                onStartOver?.();
+                task.startOver();
+              }}
+            />
           ) : null}
 
           {task.error && task.phase === "idle" ? <p className="text-destructive">{task.error}</p> : null}
