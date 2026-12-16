@@ -2,12 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { NavWalletTrigger as SharedNavWalletTrigger } from "@medialane/ui";
-import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
+import { useHasWallet } from "@/components/wallet/wallet-status";
 import { useMediaWallet } from "@medialane/ui";
 import { UserShieldIcon } from "@/components/icons/user-shield-icon";
 
 export function HeaderWalletTrigger() {
-  const { hasWallet } = useWalletNativeSession();
+  const hasWallet = useHasWallet();
   const { open } = useMediaWallet();
   const router = useRouter();
 
