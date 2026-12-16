@@ -1,24 +1,27 @@
 "use client";
 
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import { ThemeProvider } from "next-themes";
 import { Toaster, toast } from "sonner";
 import { SWRConfig } from "swr";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { usePathname } from "next/navigation";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { NavCommandMenu, NavBrandButton, ThemeAmbientBackground, SelfFundConsentDialog, MedialaneAppProvider } from "@medialane/ui";
-import { useAppAdapter } from "@/lib/use-app-adapter";
+import { NavCommandMenu, NavBrandButton, ThemeAmbientBackground } from "@medialane/ui";
 import { NAV_COMMANDS } from "@/lib/nav-commands";
-import { OnboardingGate } from "@/components/wallet/onboarding-gate";
 import { NavThemeToggle } from "@medialane/ui/nav-theme-toggle";
 import { NavConnectButton } from "@/components/nav-connect-button";
 import { HeaderWalletTrigger } from "@/components/nav-wallet-trigger";
-import { MediaWalletApp } from "@/components/media-wallet-app";
-import { walletConsent } from "@/lib/wallet/client";
+import { WalletStatusContext } from "@/components/wallet/wallet-status";
+import { useSession } from "@/hooks/use-session";
 import { SiteFooter } from "@medialane/ui/site-footer";
 import { PORTAL_FOOTER_LINK_GROUPS } from "@medialane/ui/data/site-footer";
 
 const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
+
+/* The wallet code (blockchain client, signer, wallet panel) is a separate download, fetched only for a signed-in account with a wallet. */
+const WalletLayer = dynamic(() => import("@/components/wallet/wallet-layer"), { ssr: false });
 
 const TECHNICAL_ERROR_RE =
   /\bRPC:|starknet_|-3\d{4}\b|\bunauthorized\b|execution error|\bfelt\b|\bcalldata\b|entry_point|0x[0-9a-f]{6}|[{}]/i;
@@ -48,7 +51,6 @@ function MainShell({ children }: { children: React.ReactNode }) {
         showKeyboardHints={false}
         brandSlot={<NavConnectButton />}
       />
-      <MediaWalletApp />
       <div className="relative min-h-screen flex flex-col bg-background">
         <ThemeAmbientBackground imageUrl={null} />
         <div className="fixed top-4 left-4 sm:left-6 lg:left-8 z-50">
@@ -64,8 +66,15 @@ function MainShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function AppAdapter({ children }: { children: React.ReactNode }) {
-  return <MedialaneAppProvider value={useAppAdapter()}>{children}</MedialaneAppProvider>;
+function WalletStatus({ children }: { children: React.ReactNode }) {
+  const signedIn = Boolean(useSession().session?.walletAddress);
+  const [hasWallet, setHasWallet] = useState(false);
+  return (
+    <WalletStatusContext.Provider value={signedIn && hasWallet}>
+      {children}
+      {signedIn ? <WalletLayer onWalletChange={setHasWallet} /> : null}
+    </WalletStatusContext.Provider>
+  );
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -99,11 +108,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         }}
       >
         {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
-        <AppAdapter>
-          <OnboardingGate />
+        <WalletStatus>
           <Shell>{children}</Shell>
-          <SelfFundConsentDialog consent={walletConsent} />
-        </AppAdapter>
+        </WalletStatus>
         <Toaster
           richColors
           position="bottom-center"

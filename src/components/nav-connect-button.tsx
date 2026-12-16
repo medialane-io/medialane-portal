@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useNavCommandMenu, ActionButton } from "@medialane/ui";
-import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
+import { useHasWallet } from "@/components/wallet/wallet-status";
 import { useMediaWallet } from "@medialane/ui";
 import { UserShieldIcon } from "@/components/icons/user-shield-icon";
 
 export function NavConnectButton() {
-  const { hasWallet } = useWalletNativeSession();
+  const hasWallet = useHasWallet();
   const { close: closeMenu } = useNavCommandMenu();
   const { open: openWalletPanel } = useMediaWallet();
 
