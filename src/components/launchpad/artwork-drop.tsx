@@ -1,5 +1,6 @@
 "use client";
 
+import { FileInput } from "@medialane/ui";
 import { acceptFor } from "@medialane/ui/utils/upload-limits";
 import Image from "next/image";
 import { Upload } from "lucide-react";
@@ -24,7 +25,7 @@ export function ArtworkDrop({
         onChoose(e.dataTransfer.files?.[0]);
       }}
     >
-      <input type="file" accept={acceptFor("image")} className="hidden" disabled={disabled} onChange={(e) => onChoose(e.target.files?.[0])} />
+      <FileInput accept={acceptFor("image")} disabled={disabled} onChange={(e) => onChoose(e.target.files?.[0])} />
       {preview ? (
         <Image src={preview} alt="" fill sizes="128px" className="rounded-[10px] object-cover" />
       ) : (
