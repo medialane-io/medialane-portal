@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { AtSign, Check, KeyRound, LifeBuoy, Loader2, Mail, Wallet, type LucideIcon } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { useSession } from "@/hooks/use-session";
 import { RecoveryKeyRestore } from "@/components/wallet/recovery-key-restore";
@@ -9,6 +9,7 @@ import { useEmailRecovery } from "@/components/wallet/use-email-recovery";
 import { SupportForm } from "./support-form";
 
 function OptionButton({
+  icon: Icon,
   title,
   description,
   primary,
@@ -16,6 +17,7 @@ function OptionButton({
   disabled,
   onClick,
 }: {
+  icon: LucideIcon;
   title: string;
   description?: string;
   primary?: boolean;
@@ -27,12 +29,13 @@ function OptionButton({
   return (
     <Button
       variant={primary ? "default" : "soft"}
-      className="h-auto w-full justify-start whitespace-normal px-4 py-3 text-left"
+      className="h-auto w-full items-start justify-start gap-3 whitespace-normal px-4 py-3 text-left"
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
       disabled={disabled}
       onClick={onClick}
     >
+      <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
       <span className="flex flex-1 flex-col gap-0.5">
         <span id={`${id}-title`} className="text-sm font-medium">
           {title}
@@ -43,7 +46,7 @@ function OptionButton({
           </span>
         )}
       </span>
-      {busy && <Loader2 className="h-4 w-4 shrink-0 animate-spin" />}
+      {busy && <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin" />}
     </Button>
   );
 }
@@ -125,33 +128,50 @@ export function NewBrowserWallet({
       )}
       <div className="space-y-2.5">
         {linked ? (
-          <OptionButton primary title="Continue" busy={busy} disabled={busy} onClick={recovery.finish} />
+          <OptionButton primary icon={Check} title="Continue" busy={busy} disabled={busy} onClick={recovery.finish} />
         ) : (
           <OptionButton
             primary
+            icon={KeyRound}
             title="Use recovery key"
-            description={linking ? undefined : "Links right away"}
+            description="Paste the saved recovery key. Opens the wallet here right away."
             disabled={busy}
             onClick={() => setView("key")}
           />
         )}
-        {linking ? null : status?.enabled ? (
+        {!linking && status?.enabled && (
           <OptionButton
+            icon={Mail}
             title="Link by email"
-            description={`Takes ${waitDays} ${waitDays === 1 ? "day" : "days"}`}
+            description={`Opens the wallet here after a ${waitDays}-day safety wait. An email confirms each step.`}
             busy={busy}
             disabled={busy}
             onClick={recovery.start}
           />
-        ) : (
+        )}
+        {!linking && (
           <OptionButton
+            icon={Wallet}
             title="Start a new wallet"
-            description="Creates a fresh wallet for this account."
+            description="A fresh, empty wallet. Items in the current wallet stay there."
+            disabled={busy}
             onClick={() => setView("new-wallet")}
           />
         )}
-        <OptionButton title="Use a different email" disabled={busy} onClick={onUseAnotherEmail} />
-        <OptionButton title="Contact support" disabled={busy} onClick={() => setView("support")} />
+        <OptionButton
+          icon={AtSign}
+          title="Use a different email"
+          description="Sign in with another account."
+          disabled={busy}
+          onClick={onUseAnotherEmail}
+        />
+        <OptionButton
+          icon={LifeBuoy}
+          title="Contact support"
+          description="Write to the team for help."
+          disabled={busy}
+          onClick={() => setView("support")}
+        />
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
     </div>
