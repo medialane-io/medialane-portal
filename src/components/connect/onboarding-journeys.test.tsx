@@ -151,13 +151,13 @@ describe("an address that already has an account", () => {
       }
     });
 
-    test("offers linking by email when the account has it on", async () => {
+    test("offers linking by email and a new wallet when the account has email linking on", async () => {
       recoveryStatus = { ...NO_RECOVERY, enabled: true, securityPeriod: 3 * 86_400 };
       await enterEmail("linked@example.com");
       await enterCode();
       expect(await screen.findByRole("button", { name: /Link by email/ })).toBeTruthy();
-      expect(screen.getByText("Takes 3 days")).toBeTruthy();
-      expect(screen.queryByRole("button", { name: /Start a new wallet/ })).toBeNull();
+      expect(screen.getByText("Opens the wallet here after a 3-day safety wait. An email confirms each step.")).toBeTruthy();
+      expect(screen.getByRole("button", { name: /Start a new wallet/ })).toBeTruthy();
     });
   });
 
