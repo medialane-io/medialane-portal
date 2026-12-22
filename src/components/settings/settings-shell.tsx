@@ -23,15 +23,29 @@ export function SettingsPage({
   return (
     <main className="container mx-auto max-w-2xl space-y-6 px-4 py-16">
       <header className="space-y-2">
-        {back ? (
-          <Link href="/settings" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" />
-            Settings
-          </Link>
-        ) : null}
+        {back ? <SettingsBack /> : null}
         <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
         {subtitle ? <p className="text-muted-foreground">{subtitle}</p> : null}
       </header>
+      {children}
+    </main>
+  );
+}
+
+function SettingsBack() {
+  return (
+    <Link href="/settings" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <ArrowLeft className="h-4 w-4" />
+      Settings
+    </Link>
+  );
+}
+
+/** A settings page whose content brings its own header. */
+export function SettingsShowcase({ children }: { children: ReactNode }) {
+  return (
+    <main className="container mx-auto max-w-3xl space-y-8 px-4 py-16">
+      <SettingsBack />
       {children}
     </main>
   );
