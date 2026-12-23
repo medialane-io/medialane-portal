@@ -7,7 +7,9 @@ import type { EmailStatus } from "@medialane/ui";
 
 export function useAccountEmail() {
   const { session } = useSession();
-  const status: EmailStatus | null = session?.email ? { email: session.email, verified: !session.emailDeadline } : null;
+  const status: EmailStatus | null = session?.email
+    ? { email: session.email, verified: !session.emailDeadline, deadline: session.emailDeadline }
+    : null;
 
   const markVerified = useCallback(() => void refreshSession(), []);
 
