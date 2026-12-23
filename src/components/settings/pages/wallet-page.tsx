@@ -1,6 +1,6 @@
 "use client";
 
-import { MediaWalletFeatures, MediaWalletHero } from "@medialane/ui";
+import { MediaWalletActions, MediaWalletFeatures, MediaWalletHero } from "@medialane/ui";
 import { SettingsGate, SettingsShowcase } from "@/components/settings/settings-shell";
 import { useSecurityStatus } from "@/hooks/use-security-status";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
@@ -14,7 +14,8 @@ export default function WalletSettingsPage() {
     <SettingsGate>
       <SettingsShowcase>
         <MediaWalletHero address={address} isDeployed={isDeployed} explorerUrl={EXPLORER_URL} />
-        <MediaWalletFeatures devices={devices} recoveryReady={recovery === "unknown" ? null : recovery === "ready"} />
+        <MediaWalletFeatures />
+        <MediaWalletActions devices={devices} recoveryReady={recovery === "unknown" ? null : recovery === "ready"} />
       </SettingsShowcase>
     </SettingsGate>
   );
