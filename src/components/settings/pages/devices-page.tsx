@@ -1,7 +1,5 @@
 "use client";
 
-import { Smartphone } from "lucide-react";
-import { AccountSection } from "@medialane/ui";
 import { DevicesSection } from "@/components/settings/devices-section";
 import { SettingsGate, SettingsPage } from "@/components/settings/settings-shell";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
@@ -11,14 +9,11 @@ export default function DevicesSettingsPage() {
 
   return (
     <SettingsGate>
-      <SettingsPage title="Devices" subtitle="The devices that can sign for your account.">
-        <AccountSection
-          icon={Smartphone}
-          title="Signing devices"
-          description="Each device you approve can sign for this account. Keep at least two, so losing one never locks you out."
-        >
-          {address ? <DevicesSection walletAddress={address} /> : null}
-        </AccountSection>
+      <SettingsPage
+        title="Devices"
+        subtitle="Each device you approve can sign for this account. Keep at least two, so losing one never locks you out."
+      >
+        {address ? <DevicesSection walletAddress={address} /> : null}
       </SettingsPage>
     </SettingsGate>
   );

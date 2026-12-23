@@ -1,9 +1,8 @@
 "use client";
 
-import { describeError, AccountSection } from "@medialane/ui";
+import { describeError, AccountSection, StatusPill } from "@medialane/ui";
 import { useState } from "react";
-import { CheckCircle2, Clock, Loader2, Mail } from "lucide-react";
-import { Badge } from "@medialane/ui/badge";
+import { Loader2, Mail } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { Input } from "@medialane/ui/input";
 import { SettingsGate, SettingsPage } from "@/components/settings/settings-shell";
@@ -85,13 +84,9 @@ export default function EmailSettingsPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="min-w-0 truncate text-sm text-foreground">{status.email}</span>
                 {status.verified ? (
-                  <Badge variant="soft" className="gap-1 border-emerald-500/40 bg-emerald-500/10 text-[10px] text-emerald-600 dark:text-emerald-400">
-                    <CheckCircle2 className="h-3 w-3" /> Verified
-                  </Badge>
+                  <StatusPill tone="ok">Verified</StatusPill>
                 ) : (
-                  <Badge variant="soft" className="gap-1 border-yellow-500/40 bg-yellow-500/10 text-[10px] text-yellow-700 dark:text-yellow-400">
-                    <Clock className="h-3 w-3" /> Not verified
-                  </Badge>
+                  <StatusPill tone="warn">Not verified</StatusPill>
                 )}
               </div>
               <div className="flex flex-wrap gap-2">
