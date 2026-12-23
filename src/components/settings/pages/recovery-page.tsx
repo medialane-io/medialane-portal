@@ -1,7 +1,7 @@
 "use client";
 
 import { ExportKeySection, AccountSection } from "@medialane/ui";
-import { KeyRound, LifeBuoy } from "lucide-react";
+import { KeyRound } from "lucide-react";
 import { GuardianRecoverySection } from "@/components/settings/guardian-recovery-section";
 import { SettingsGate, SettingsPage } from "@/components/settings/settings-shell";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
@@ -29,13 +29,7 @@ export default function RecoverySettingsPage() {
             }}
           />
         </AccountSection>
-        <AccountSection
-          icon={LifeBuoy}
-          title="Guardian"
-          description="A guardian can return this account to you if you lose every device."
-        >
-          {address ? <GuardianRecoverySection walletAddress={address} /> : null}
-        </AccountSection>
+        {address ? <GuardianRecoverySection walletAddress={address} /> : null}
       </SettingsPage>
     </SettingsGate>
   );
