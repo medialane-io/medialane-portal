@@ -1,22 +1,26 @@
 "use client";
 
-import { MediaWalletActions, MediaWalletFeatures, MediaWalletHero } from "@medialane/ui";
-import { SettingsGate, SettingsShowcase } from "@/components/settings/settings-shell";
-import { useSecurityStatus } from "@/hooks/use-security-status";
+import { WalletSettingsPage, useWalletSecurity } from "@medialane/ui";
+import { SettingsGate } from "@/components/settings/settings-gate";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { EXPLORER_URL } from "@/lib/constants";
+import { mediaWallet } from "@/lib/wallet/client";
+import { unlockOwnerKey } from "@/lib/wallet/passkey";
+import { loadSealedOwner } from "@/lib/wallet/store";
 
-export default function WalletSettingsPage() {
+export default function WalletPage() {
   const { address, isDeployed } = useWalletNativeSession();
-  const { devices, recovery } = useSecurityStatus(address);
-
+  const security = useWalletSecurity(address, mediaWallet);
   return (
     <SettingsGate>
-      <SettingsShowcase>
-        <MediaWalletHero address={address} isDeployed={isDeployed} explorerUrl={EXPLORER_URL} />
-        <MediaWalletFeatures />
-        <MediaWalletActions devices={devices} recoveryReady={recovery === "unknown" ? null : recovery === "ready"} />
-      </SettingsShowcase>
+      <WalletSettingsPage
+        address={address}
+        isDeployed={isDeployed}
+        explorerUrl={EXPLORER_URL}
+        security={security}
+        loadSealed={loadSealedOwner}
+        unlock={unlockOwnerKey}
+      />
     </SettingsGate>
   );
 }

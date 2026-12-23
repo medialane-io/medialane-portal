@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 import { useSession, refreshSession } from "@/hooks/use-session";
 import { getMedialaneClient } from "@/lib/medialane-client";
-import type { EmailStatus } from "@/lib/settings/rows";
+import type { EmailStatus } from "@medialane/ui";
 
 export function useAccountEmail() {
   const { session } = useSession();

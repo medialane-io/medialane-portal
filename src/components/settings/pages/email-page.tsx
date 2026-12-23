@@ -1,130 +1,16 @@
 "use client";
 
-import { describeError, AccountSection, StatusPill } from "@medialane/ui";
-import { useState } from "react";
-import { Loader2, Mail } from "lucide-react";
-import { Button } from "@medialane/ui/button";
-import { Input } from "@medialane/ui/input";
-import { SettingsGate, SettingsPage } from "@/components/settings/settings-shell";
-import { EmailVerifyDialog } from "@/components/settings/email-verify-dialog";
+import { EmailSettingsPage } from "@medialane/ui";
+import { SettingsGate } from "@/components/settings/settings-gate";
 import { useAccountEmail } from "@/hooks/use-account-email";
+import { getMedialaneClient } from "@/lib/medialane-client";
 
-export default function EmailSettingsPage() {
-  const { status, markVerified, changeEmail } = useAccountEmail();
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [codeAlreadySent, setCodeAlreadySent] = useState(false);
-  const [editOpen, setEditOpen] = useState(false);
-  const [input, setInput] = useState("");
-  const [busy, setBusy] = useState<"idle" | "saving">("idle");
-  const [error, setError] = useState<string | null>(null);
+const codeApi = () => getMedialaneClient().api.account;
 
-
-  async function handleChange() {
-    const email = input.trim();
-    if (!email) return;
-    setBusy("saving");
-    setError(null);
-    try {
-      await changeEmail(email);
-      setEditOpen(false);
-      setInput("");
-      setCodeAlreadySent(true);
-      setDialogOpen(true);
-    } catch (err) {
-      setError(describeError(err).message);
-    } finally {
-      setBusy("idle");
-    }
-  }
-
-  function cancelEdit() {
-    setEditOpen(false);
-    setInput("");
-    setError(null);
-  }
-
+export default function EmailPage() {
   return (
     <SettingsGate>
-      <SettingsPage title="Email" subtitle="Used for account notices and signing back in.">
-        <AccountSection
-          icon={Mail}
-          title="Email"
-          description="This is how you sign in on a new device."
-        >
-          {status === null ? (
-            <p className="text-sm text-muted-foreground">Loading…</p>
-          ) : editOpen ? (
-            <div className="space-y-3">
-              <Input
-                type="email"
-                value={input}
-                onChange={(e) => {
-                  setInput(e.target.value);
-                  setError(null);
-                }}
-                placeholder="you@example.com"
-                disabled={busy === "saving"}
-                className="w-full"
-                onKeyDown={(e) => e.key === "Enter" && input.trim() && void handleChange()}
-              />
-              <div className="flex gap-2">
-                <Button onClick={handleChange} disabled={!input.trim() || busy === "saving"} className="flex-1 sm:flex-none">
-                  {busy === "saving" ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : null}
-                  Save
-                </Button>
-                <Button variant="ghost" onClick={cancelEdit} disabled={busy === "saving"}>
-                  Cancel
-                </Button>
-              </div>
-              {error ? <p className="text-sm text-destructive">{error}</p> : null}
-              <p className="text-xs text-muted-foreground">We&apos;ll send a code to the new address. Until you verify it, email sign-in is off.</p>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="min-w-0 truncate text-sm text-foreground">{status.email}</span>
-                {status.verified ? (
-                  <StatusPill tone="ok">Verified</StatusPill>
-                ) : (
-                  <StatusPill tone="warn">Not verified</StatusPill>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {!status.verified ? (
-                  <Button
-                    variant="soft"
-                    onClick={() => {
-                      setCodeAlreadySent(false);
-                      setDialogOpen(true);
-                    }}
-                  >
-                    Verify email
-                  </Button>
-                ) : null}
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    setEditOpen(true);
-                    setInput(status.email);
-                  }}
-                >
-                  Change email
-                </Button>
-              </div>
-            </div>
-          )}
-        </AccountSection>
-
-        {status ? (
-          <EmailVerifyDialog
-            open={dialogOpen}
-            onOpenChange={setDialogOpen}
-            email={status.email}
-            onVerified={markVerified}
-            codeAlreadySent={codeAlreadySent}
-          />
-        ) : null}
-      </SettingsPage>
+      <EmailSettingsPage {...useAccountEmail()} codeApi={codeApi} />
     </SettingsGate>
   );
 }

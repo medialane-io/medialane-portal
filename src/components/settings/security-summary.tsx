@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { accountStatus, useWalletSecurity } from "@medialane/ui";
 import { cn } from "@/lib/utils";
-import { useSecurityStatus } from "@/hooks/use-security-status";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
-import { accountStatus } from "@/lib/settings/status";
+import { mediaWallet } from "@/lib/wallet/client";
 
 export function SecuritySummary() {
   const { address } = useWalletNativeSession();
-  const { devices, recovery } = useSecurityStatus(address);
+  const { devices, recovery } = useWalletSecurity(address, mediaWallet);
   const lines = accountStatus({ address, email: null, walletDeployed: null, devices, recovery }).lines.filter(
     (line) => line.id === "devices" || line.id === "recovery",
   );
