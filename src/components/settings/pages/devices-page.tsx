@@ -1,20 +1,16 @@
 "use client";
 
-import { DevicesSection } from "@/components/settings/devices-section";
-import { SettingsGate, SettingsPage } from "@/components/settings/settings-shell";
+import { DevicesSettingsPage } from "@medialane/ui";
+import { SettingsGate } from "@/components/settings/settings-gate";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
+import { mediaWallet } from "@/lib/wallet/client";
+import { loadSealedOwner } from "@/lib/wallet/store";
 
-export default function DevicesSettingsPage() {
+export default function DevicesPage() {
   const { address } = useWalletNativeSession();
-
   return (
     <SettingsGate>
-      <SettingsPage
-        title="Devices"
-        subtitle="Each device you approve can sign for this account. Keep at least two, so losing one never locks you out."
-      >
-        {address ? <DevicesSection walletAddress={address} /> : null}
-      </SettingsPage>
+      <DevicesSettingsPage address={address} wallet={mediaWallet} loadSealed={loadSealedOwner} />
     </SettingsGate>
   );
 }

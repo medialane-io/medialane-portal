@@ -1,36 +1,33 @@
 "use client";
 
-import { ExportKeySection, AccountSection } from "@medialane/ui";
-import { KeyRound } from "lucide-react";
-import { GuardianRecoverySection } from "@/components/settings/guardian-recovery-section";
-import { SettingsGate, SettingsPage } from "@/components/settings/settings-shell";
+import Link from "next/link";
+import { RecoverySettingsPage } from "@medialane/ui";
+import { Button } from "@medialane/ui/button";
+import { SettingsGate } from "@/components/settings/settings-gate";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
-import { saveRecoveryKeySaved } from "@/lib/settings/recovery";
+import { getMedialaneClient } from "@/lib/medialane-client";
+import { mediaWallet } from "@/lib/wallet/client";
 import { unlockOwnerKey } from "@/lib/wallet/passkey";
 import { loadSealedOwner } from "@/lib/wallet/store";
 
-export default function RecoverySettingsPage() {
-  const { address } = useWalletNativeSession();
+const api = () => getMedialaneClient().api;
 
+export default function RecoveryPage() {
+  const { address } = useWalletNativeSession();
   return (
     <SettingsGate>
-      <SettingsPage title="Recovery" subtitle="How to get back in if you lose every device.">
-        <AccountSection
-          icon={KeyRound}
-          title="Recovery key"
-          description="A copy of the key that controls this account. Store it somewhere safe and offline. Anyone holding it holds the account."
-        >
-          <ExportKeySection
-            loadSealed={loadSealedOwner}
-            unlock={async (sealed) => {
-              const key = await unlockOwnerKey(sealed);
-              saveRecoveryKeySaved(sealed.address);
-              return key;
-            }}
-          />
-        </AccountSection>
-        {address ? <GuardianRecoverySection walletAddress={address} /> : null}
-      </SettingsPage>
+      <RecoverySettingsPage
+        address={address}
+        api={api}
+        wallet={mediaWallet}
+        loadSealed={loadSealedOwner}
+        unlock={unlockOwnerKey}
+        recoverWithKey={
+          <Button asChild size="sm">
+            <Link href="/recover">Enter recovery key</Link>
+          </Button>
+        }
+      />
     </SettingsGate>
   );
 }
