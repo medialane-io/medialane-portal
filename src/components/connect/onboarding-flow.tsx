@@ -7,7 +7,7 @@ import { Alert, AlertDescription } from "@medialane/ui/alert";
 import { Input } from "@medialane/ui/input";
 import { Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { getMedialaneClient } from "@/lib/medialane-client";
-import { loadWalletAddress } from "@/lib/wallet/store";
+import { loadLocalKeys } from "@/lib/wallet/local-keys";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { refreshSession, useSession } from "@/hooks/use-session";
 import { useEmailCode } from "@/hooks/use-email-code";
@@ -133,7 +133,7 @@ export function OnboardingFlow({ start = "email", onDone, onStepChange }: Onboar
     try {
       await refreshSession();
       const wallet = flow.accountExisted ? await getMedialaneClient().api.account.sessionWallet() : null;
-      const next = afterCodeVerified(wallet, loadWalletAddress());
+      const next = afterCodeVerified(wallet, await loadLocalKeys());
       if (next.type === "finish") finish();
       else if (next.type === "restore-key") dispatch({ type: "key-needed" });
       else await runWalletSetup();

@@ -39,7 +39,13 @@ export function useWalletNativeSession(): WalletNativeSession {
       setDeployed(null);
       return;
     }
-    checkIsDeployed(sealed.address).then(setDeployed).catch(() => setDeployed(false));
+    let current = true;
+    checkIsDeployed(sealed.address)
+      .then((result) => current && setDeployed(result))
+      .catch(() => current && setDeployed(null));
+    return () => {
+      current = false;
+    };
   }, [sealed]);
 
   const signer = useMemo(() => (sealed ? starknetVenueSigner(sealed) : null), [sealed]);
