@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import type { NextConfig } from "next";
 
 const BACKEND_ORIGIN =
@@ -104,6 +105,9 @@ const nextConfig: NextConfig = {
     ],
   },
   webpack: (config, { isServer }) => {
+    // Next caches which file each @medialane/ui export lives in and never rechecks it,
+    // so the build cache has to be tied to the installed version.
+    config.cache.buildDependencies.medialaneUi = [resolve("node_modules/@medialane/ui/package.json")];
     if (!isServer) {
       config.resolve.fallback = {
         ...config.resolve.fallback,
