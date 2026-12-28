@@ -1,18 +1,15 @@
 "use client";
 
-import { describeError } from "@medialane/ui";
+import { describeError, safeRelativePath } from "@medialane/ui";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Check, Copy, Loader2 } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { Input } from "@medialane/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@medialane/ui/card";
-import { createOwnerKey, PasskeyCancelledError, type SealedOwner } from "@/lib/wallet/passkey";
-import { saveSealedOwner, notifyWalletChange } from "@/lib/wallet/store";
+import { mediaWallet, ownerStore, passkeyOwner } from "@/lib/wallet/client";
 import { useSession } from "@medialane/ui/utils/use-session";
-import { isOwnerOf } from "@/lib/wallet/devices";
-import { safeRelativePath } from "@/lib/safe-redirect";
-import { encodePairingPayload, parseAccountAddress } from "@medialane/sdk/starknet";
+import { encodePairingPayload, parseAccountAddress, PasskeyCancelledError, type SealedOwner } from "@medialane/sdk/starknet";
 
 type Step = "start" | "creating" | "share" | "checking";
 
@@ -36,7 +33,7 @@ export function LinkDeviceContent() {
     setError(null);
     setStep("creating");
     try {
-      const created = await createOwnerKey();
+      const created = await passkeyOwner.createOwnerKey();
       setPending(created.sealed);
       setCode(
         encodePairingPayload({
@@ -61,14 +58,13 @@ export function LinkDeviceContent() {
     setStep("checking");
     try {
       const account = parseAccountAddress(address);
-      const approved = await isOwnerOf(account, pending.ownerPubKey);
+      const approved = await mediaWallet.isOwnerOf(account, pending.ownerPubKey);
       if (!approved) {
         setError("This device has not been approved yet. Approve it on your other device, then try again.");
         setStep("share");
         return;
       }
-      saveSealedOwner({ ...pending, address: account });
-      notifyWalletChange();
+      ownerStore.save({ ...pending, address: account });
       router.replace(redirectTo);
     } catch (e) {
       setError(describeError(e).message);
