@@ -26,7 +26,7 @@ export const ALLOW: Record<string, RegExp[]> = {
     /^auth\/email\/(request-code|verify-code)$/,
     /^auth\/siws\/nonce$/,
     /^users\/me$/,
-    /^users\/me\/(email|wallet)$/,
+    /^users\/me\/(email|wallet|wallet\/recover-with-key)$/,
     /^users\/me\/support$/,
     /^users\/me\/wallet\/recovery(\/complete)?$/,
     /^portal\/keys$/,

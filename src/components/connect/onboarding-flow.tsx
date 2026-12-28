@@ -1,6 +1,6 @@
 "use client";
 
-import { EmailCodeEntry, describeError, describeWalletFailure, detectPasskeySupport, isPasskeyCancelled } from "@medialane/ui";
+import { EmailCodeEntry, NewBrowserWallet, describeError, describeWalletFailure, detectPasskeySupport, isPasskeyCancelled } from "@medialane/ui";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Button } from "@medialane/ui/button";
 import { Alert, AlertDescription } from "@medialane/ui/alert";
@@ -12,10 +12,9 @@ import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { refreshSession, useSession } from "@medialane/ui/utils/use-session";
 import { useEmailCode } from "@/hooks/use-email-code";
 import { fireConfetti } from "@medialane/ui/utils/media-wallet/confetti";
-import { mediaWallet } from "@/lib/wallet/client";
+import { appWallet, mediaWallet } from "@/lib/wallet/client";
 import { afterCodeVerified, isEmailAddress } from "@/lib/onboarding/decisions";
 import { flowReducer, initialFlow, type OnboardingStep } from "@/lib/onboarding/flow";
-import { NewBrowserWallet } from "./new-browser-wallet";
 
 export type { OnboardingStep };
 
@@ -196,6 +195,7 @@ export function OnboardingFlow({ start = "email", onDone, onStepChange }: Onboar
   if (step === "restore-key") {
     return (
       <NewBrowserWallet
+        wallet={appWallet}
         onRecovered={() => finish()}
         onStartNew={() => void runWalletSetup(true)}
         onUseAnotherEmail={() => void switchEmail()}

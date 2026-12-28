@@ -22,6 +22,11 @@ test("a wallet deploy can ask for the nonce it signs", () => {
   expect(isPathAllowed("POST", "auth/siws/nonce")).toBe(true);
 });
 
+test("an account can switch to another wallet with its recovery key", () => {
+  expect(isPathAllowed("POST", "users/me/wallet/recover-with-key")).toBe(true);
+  expect(isPathAllowed("GET", "users/me/wallet/recover-with-key")).toBe(false);
+});
+
 test("a ticketing run executes through the run routes", () => {
   const run = "portal/runs/run1";
   for (const path of [

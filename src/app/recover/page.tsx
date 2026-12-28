@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@medialane/ui/button";
-import { RecoveryKeyRestore } from "@/components/wallet/recovery-key-restore";
+import { RecoveryKeyRestore } from "@medialane/ui";
+import { appWallet } from "@/lib/wallet/client";
 import { useSession } from "@medialane/ui/utils/use-session";
 
 export default function RecoverPage() {
@@ -30,7 +31,7 @@ export default function RecoverPage() {
           </Link>
           <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
             <h2 className="text-sm font-semibold">I have my recovery key</h2>
-            <RecoveryKeyRestore wallet={session.walletAddress} onRestored={() => router.push("/account")} />
+            <RecoveryKeyRestore wallet={appWallet} onRestored={() => router.push("/account")} />
           </section>
         </>
       ) : (
