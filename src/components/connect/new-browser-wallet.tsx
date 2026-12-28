@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { AtSign, Check, KeyRound, LifeBuoy, Loader2, Mail, Wallet, type LucideIcon } from "lucide-react";
 import { Button } from "@medialane/ui/button";
-import { useSession } from "@/hooks/use-session";
+import { useSession } from "@medialane/ui/utils/use-session";
 import { RecoveryKeyRestore } from "@/components/wallet/recovery-key-restore";
 import { useEmailRecovery } from "@/components/wallet/use-email-recovery";
 import { SupportForm } from "./support-form";

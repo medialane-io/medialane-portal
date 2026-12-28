@@ -8,6 +8,7 @@ const handler = createAppSessionHandler({
   backendUrl: MEDIALANE_BACKEND_URL,
   apiKey: process.env.MEDIALANE_API_KEY,
   appSecret: process.env.MEDIALANE_APP_SECRET,
+  requireEmail: true,
 });
 
 export const GET = (req: Request) => handler.GET(req);

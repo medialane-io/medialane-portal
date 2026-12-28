@@ -2,10 +2,10 @@
 
 import { useCallback } from "react";
 import type { ApiKeyAction, ApiKeyConfirmation } from "@medialane/sdk/starknet";
-import { useSession } from "@/hooks/use-session";
+import { useSession } from "@medialane/ui/utils/use-session";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { signKeyConfirmation } from "@/lib/wallet/key-confirmation";
-import { lockVenueSigner } from "@/lib/wallet/venue-signer";
+import { mediaWallet } from "@/lib/wallet/client";
 
 /** Asks the account's wallet to approve one API key change. Null when it cannot. */
 export function useKeyConfirmation(): (change: { action: ApiKeyAction; key: string }) => Promise<ApiKeyConfirmation | null> {
@@ -17,7 +17,7 @@ export function useKeyConfirmation(): (change: { action: ApiKeyAction; key: stri
       try {
         return await signKeyConfirmation(signer, session.publicId, change);
       } finally {
-        lockVenueSigner(signer.address);
+        mediaWallet.lock(signer.address);
       }
     },
     [session, signer],

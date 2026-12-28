@@ -9,7 +9,7 @@ import { Input } from "@medialane/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@medialane/ui/card";
 import { createOwnerKey, PasskeyCancelledError, type SealedOwner } from "@/lib/wallet/passkey";
 import { saveSealedOwner, notifyWalletChange } from "@/lib/wallet/store";
-import { useSession } from "@/hooks/use-session";
+import { useSession } from "@medialane/ui/utils/use-session";
 import { isOwnerOf } from "@/lib/wallet/devices";
 import { safeRelativePath } from "@/lib/safe-redirect";
 import { encodePairingPayload, parseAccountAddress } from "@medialane/sdk/starknet";

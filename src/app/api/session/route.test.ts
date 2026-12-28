@@ -49,6 +49,12 @@ test("a valid session returns the account, asked with the app's key and the sess
   expect(calls[0]!.headers.get("x-app-id")).toBe("MEDIALANE_PORTAL");
 });
 
+test("a session without an email is signed out: the portal signs people in by email", async () => {
+  backend = () => Response.json({ accountId: "acc_1", publicId: "p1", walletAddress: "0x1", email: null, emailDeadline: null });
+  const res = await GET(withCookie());
+  expect(await res.json()).toBeNull();
+});
+
 test("an expired or inactive session is signed out and the cookie is cleared", async () => {
   for (const [status, code] of [[401, "sign_in_required"], [403, "account_inactive"]] as const) {
     backend = () => Response.json({ error: "x", code }, { status });

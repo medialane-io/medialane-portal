@@ -14,7 +14,7 @@ import { NavThemeToggle } from "@medialane/ui/nav-theme-toggle";
 import { NavConnectButton } from "@/components/nav-connect-button";
 import { HeaderWalletTrigger } from "@/components/nav-wallet-trigger";
 import { WalletStatusContext } from "@/components/wallet/wallet-status";
-import { useSession } from "@/hooks/use-session";
+import { useSession } from "@medialane/ui/utils/use-session";
 import { SiteFooter } from "@medialane/ui/site-footer";
 import { PORTAL_FOOTER_LINK_GROUPS } from "@medialane/ui/data/site-footer";
 

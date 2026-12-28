@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Button } from "@medialane/ui/button";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
-import { useSession } from "@/hooks/use-session";
+import { useSession } from "@medialane/ui/utils/use-session";
 
 export function useMissingKey(): boolean {
   const { hasWallet } = useWalletNativeSession();
