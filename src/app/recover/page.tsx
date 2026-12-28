@@ -11,7 +11,7 @@ export default function RecoverPage() {
   const { session, isLoading } = useSession();
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 px-5 pb-32 pt-6">
+    <main className="mx-auto flex max-w-md flex-col gap-6 px-5 pb-32 pt-24">
       <div className="flex items-center gap-3">
         <Link href="/settings" className="text-sm text-muted-foreground hover:text-foreground">← Back</Link>
         <h1 className="text-2xl font-extrabold tracking-tight">Recover a wallet</h1>
