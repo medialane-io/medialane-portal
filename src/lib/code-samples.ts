@@ -61,12 +61,12 @@ export const CREATE_LISTING: Sample[] = [
     label: "TypeScript",
     code: `import { executeIntent } from "@medialane/sdk/starknet";
 
-const intent = await medialane.api.intents.create("listing", {
+const intent = await medialane.createIntent("listing", {
   offerer: account.address,
   nftContract: "0x...",
   tokenId: "42",
   currency: "0x033068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb", // USDC
-  price: "1000000", // 1 USDC
+  price: "1", // 1 USDC
   endTime: Math.floor(Date.now() / 1000) + 86400 * 30,
 });
 
