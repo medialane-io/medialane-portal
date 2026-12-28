@@ -10,10 +10,13 @@ let recoveryStatus: WalletRecovery = NO_RECOVERY;
 const completeDeployment = mock<(onStep: (s: string) => void, opts?: { replace?: boolean }) => Promise<{ sealed: object }>>(async () => ({ sealed: {} }));
 const getSessionWallet = mock<() => Promise<{ walletAddress: string; needsKeySetup: boolean } | null>>(async () => null);
 let localAddress: string | null = null;
+let pendingAddress: string | null = null;
+let ownerCheck: () => Promise<boolean> = async () => true;
 
 const real = {
   client: await import("@/lib/wallet/client"),
   store: await import("@/lib/wallet/store"),
+  devices: await import("@/lib/wallet/devices"),
   confetti: await import("@medialane/ui/utils/media-wallet/confetti"),
   session: await import("@/hooks/use-wallet-native-session"),
   sessionHook: await import("@/hooks/use-session"),
@@ -21,7 +24,8 @@ const real = {
 
 mock.module("@/lib/medialane-client", () => ({ getMedialaneClient: () => ({ api }) }));
 mock.module("@/lib/wallet/client", () => ({ ...real.client, mediaWallet: { ...real.client.mediaWallet, completeDeployment } }));
-mock.module("@/lib/wallet/store", () => ({ ...real.store, loadWalletAddress: () => localAddress }));
+mock.module("@/lib/wallet/store", () => ({ ...real.store, loadSealedOwner: () => (localAddress ? { address: localAddress, ownerPubKey: "0xabc" } : null), loadPendingWalletAddress: () => pendingAddress }));
+mock.module("@/lib/wallet/devices", () => ({ ...real.devices, isOwnerOf: () => ownerCheck() }));
 mock.module("@medialane/ui/utils/media-wallet/confetti", () => ({ ...real.confetti, fireConfetti: () => {} }));
 mock.module("@/hooks/use-wallet-native-session", () => ({ ...real.session, useWalletNativeSession: () => ({ hasWallet: false }) }));
 let session: { email: string; walletAddress: string | null } | null = null;
@@ -35,6 +39,8 @@ const onDone = (result: { celebrated: boolean }) => void done.push(result);
 beforeEach(() => {
   done.length = 0;
   localAddress = null;
+  pendingAddress = null;
+  ownerCheck = async () => true;
   session = null;
   for (const m of [api.account.emailExists, api.account.requestEmailCode, api.account.verifyEmailCode, api.account.upsertMyWallet]) m.mockClear();
   completeDeployment.mockClear();
@@ -105,6 +111,38 @@ describe("an address that already has an account", () => {
     await enterCode();
     await waitFor(() => expect(done).toEqual([{ celebrated: false }]));
     expect(completeDeployment).not.toHaveBeenCalled();
+  });
+
+  test("still finishes when the network cannot say whether the key is on the wallet", async () => {
+    localAddress = WALLET;
+    ownerCheck = async () => {
+      throw new TypeError("Failed to fetch");
+    };
+    getSessionWallet.mockImplementation(async () => ({ walletAddress: WALLET, needsKeySetup: false }));
+    await enterEmail("offline@example.com");
+    await enterCode();
+    await waitFor(() => expect(done).toEqual([{ celebrated: false }]));
+    expect(completeDeployment).not.toHaveBeenCalled();
+  });
+
+  test("a key taken off the wallet is offered the ways back in", async () => {
+    localAddress = WALLET;
+    ownerCheck = async () => false;
+    getSessionWallet.mockImplementation(async () => ({ walletAddress: WALLET, needsKeySetup: false }));
+    await enterEmail("removed@example.com");
+    await enterCode();
+    await waitFor(() => expect(document.querySelector("input[data-input-otp]")).toBeNull());
+    expect(done).toEqual([]);
+    expect(completeDeployment).not.toHaveBeenCalled();
+  });
+
+  test("an interrupted replacement picks up where it stopped", async () => {
+    pendingAddress = WALLET;
+    getSessionWallet.mockImplementation(async () => ({ walletAddress: WALLET, needsKeySetup: false }));
+    await enterEmail("resume@example.com");
+    await enterCode();
+    await waitFor(() => expect(completeDeployment).toHaveBeenCalledTimes(1));
+    expect(completeDeployment.mock.calls[0]?.[1]).toEqual({ replace: false });
   });
 
   describe("on a browser with no key", () => {

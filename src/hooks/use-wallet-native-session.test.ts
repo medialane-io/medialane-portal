@@ -4,10 +4,11 @@ import { renderHook, waitFor } from "@testing-library/react";
 
 if (!GlobalRegistrator.isRegistered) GlobalRegistrator.register();
 
+let deployedCheck: () => Promise<boolean> = async () => false;
 const realAccountOps = await import("@/lib/wallet/account-ops");
 mock.module("@/lib/wallet/account-ops", () => ({
   ...realAccountOps,
-  isDeployed: async () => false,
+  isDeployed: () => deployedCheck(),
 }));
 
 let sessionWallet: string | null = null;
@@ -27,6 +28,7 @@ const FAKE = {
 beforeEach(() => {
   localStorage.clear();
   sessionWallet = null;
+  deployedCheck = async () => false;
 });
 
 test("returns no wallet when nothing is stored", async () => {
@@ -47,6 +49,26 @@ test("returns the stored wallet's address and a signer when it is the signed-in 
   expect(result.current.signer?.address).toBe("0xdeadbeef");
 
   await waitFor(() => expect(result.current.isDeployed).toBe(false));
+  clearSealedOwner();
+});
+
+test("a check that fails says nothing about the wallet, and never that it is not deployed", async () => {
+  sessionWallet = "0xdeadbeef";
+  saveSealedOwner(FAKE);
+  const seen: Array<boolean | null> = [];
+  const check = mock(async (): Promise<boolean> => {
+    throw new TypeError("Failed to fetch");
+  });
+  deployedCheck = check;
+  const { result } = renderHook(() => {
+    const session = useWalletNativeSession();
+    seen.push(session.isDeployed);
+    return session;
+  });
+  await waitFor(() => expect(check).toHaveBeenCalled());
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  expect(result.current.hasWallet).toBe(true);
+  expect(seen).not.toContain(false);
   clearSealedOwner();
 });
 

@@ -14,8 +14,14 @@ export const isEmailAddress = (value: string): boolean => z.email().safeParse(va
 
 const sameAddress = (a: string, b: string): boolean => normalizeWalletAddress(a) === normalizeWalletAddress(b);
 
-export function afterCodeVerified(wallet: SessionWallet | null, localAddress: string | null): AfterCode {
+export interface LocalKeys {
+  owner: { address: string; onWallet: boolean } | null;
+  pendingAddress: string | null;
+}
+
+export function afterCodeVerified(wallet: SessionWallet | null, { owner, pendingAddress }: LocalKeys): AfterCode {
   if (!wallet) return { type: "wallet-setup" };
-  if (localAddress && sameAddress(localAddress, wallet.walletAddress)) return { type: "finish" };
+  if (owner?.onWallet && sameAddress(owner.address, wallet.walletAddress)) return { type: "finish" };
+  if (pendingAddress && sameAddress(pendingAddress, wallet.walletAddress)) return { type: "wallet-setup" };
   return { type: "restore-key" };
 }
