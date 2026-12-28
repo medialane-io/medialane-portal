@@ -4,27 +4,6 @@
 
 /* Theme, brand colors, panel, scrollbars and price come from @medialane/ui/styles, as on medialane.io. */
 
-@keyframes scroll-strip {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.value-prop-track {
-  animation: scroll-strip 70s linear infinite;
-}
-.value-prop-track[data-paused="true"] {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .value-prop-track { animation: none; }
-}
-
-.value-prop-fade {
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-}
-
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
