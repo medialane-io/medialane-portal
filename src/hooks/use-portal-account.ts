@@ -4,7 +4,7 @@ import useSWR from "swr";
 import { MedialaneApiError, type ApiPortalMe, type ApiPortalKey, type ApiCreditPayment } from "@medialane/sdk";
 import { getMedialaneClient } from "@/lib/medialane-client";
 import { useWalletNativeSession } from "./use-wallet-native-session";
-import { useSession } from "./use-session";
+import { useSession } from "@medialane/ui/utils/use-session";
 
 async function orNull<T>(request: Promise<T>): Promise<T | null> {
   try {

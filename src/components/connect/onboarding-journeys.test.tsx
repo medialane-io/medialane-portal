@@ -19,7 +19,7 @@ const real = {
   devices: await import("@/lib/wallet/devices"),
   confetti: await import("@medialane/ui/utils/media-wallet/confetti"),
   session: await import("@/hooks/use-wallet-native-session"),
-  sessionHook: await import("@/hooks/use-session"),
+  sessionHook: await import("@medialane/ui/utils/use-session"),
 };
 
 mock.module("@/lib/medialane-client", () => ({ getMedialaneClient: () => ({ api }) }));
@@ -29,7 +29,7 @@ mock.module("@/lib/wallet/devices", () => ({ ...real.devices, isOwnerOf: () => o
 mock.module("@medialane/ui/utils/media-wallet/confetti", () => ({ ...real.confetti, fireConfetti: () => {} }));
 mock.module("@/hooks/use-wallet-native-session", () => ({ ...real.session, useWalletNativeSession: () => ({ hasWallet: false }) }));
 let session: { email: string; walletAddress: string | null } | null = null;
-mock.module("@/hooks/use-session", () => ({ ...real.sessionHook, useSession: () => ({ session, isLoading: false }), refreshSession: async () => undefined }));
+mock.module("@medialane/ui/utils/use-session", () => ({ ...real.sessionHook, useSession: () => ({ session, isLoading: false }), refreshSession: async () => undefined }));
 
 const { OnboardingFlow } = await import("./onboarding-flow");
 

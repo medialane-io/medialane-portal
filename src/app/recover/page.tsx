@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@medialane/ui/button";
 import { RecoveryKeyRestore } from "@/components/wallet/recovery-key-restore";
-import { useSession } from "@/hooks/use-session";
+import { useSession } from "@medialane/ui/utils/use-session";
 
 export default function RecoverPage() {
   const router = useRouter();

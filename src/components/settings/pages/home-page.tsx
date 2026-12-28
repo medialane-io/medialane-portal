@@ -2,13 +2,13 @@
 
 import { AccountSettingsRows, AccountStatus, SettingsPage, useWalletSecurity } from "@medialane/ui";
 import { SettingsGate } from "@/components/settings/settings-gate";
-import { useAccountEmail } from "@/hooks/use-account-email";
+import { useSessionEmail } from "@medialane/ui/utils/use-session";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { mediaWallet } from "@/lib/wallet/client";
 
 export default function SettingsHomePage() {
   const { address, isDeployed } = useWalletNativeSession();
-  const { status: email } = useAccountEmail();
+  const email = useSessionEmail();
   const { devices, recovery } = useWalletSecurity(address, mediaWallet);
 
   return (
