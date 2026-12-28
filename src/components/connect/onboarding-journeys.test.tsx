@@ -23,7 +23,7 @@ const real = {
 };
 
 mock.module("@/lib/medialane-client", () => ({ getMedialaneClient: () => ({ api }) }));
-mock.module("@/lib/wallet/client", () => ({ ...real.client, mediaWallet: { ...real.client.mediaWallet, completeDeployment } }));
+mock.module("@/lib/wallet/client", () => ({ ...real.client, mediaWallet: { ...real.client.mediaWallet, completeDeployment }, appWallet: { ...real.client.appWallet, getClient: () => ({ api }) } }));
 mock.module("@/lib/wallet/store", () => ({ ...real.store, loadSealedOwner: () => (localAddress ? { address: localAddress, ownerPubKey: "0xabc" } : null), loadPendingWalletAddress: () => pendingAddress }));
 mock.module("@/lib/wallet/devices", () => ({ ...real.devices, isOwnerOf: () => ownerCheck() }));
 mock.module("@medialane/ui/utils/media-wallet/confetti", () => ({ ...real.confetti, fireConfetti: () => {} }));
