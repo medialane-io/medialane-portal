@@ -34,10 +34,20 @@ function toFriendlyToastMessage(err: unknown): string {
   return msg;
 }
 
+/**
+ * The page can still be arriving when React starts. React resumes correctly from a component, but not from an
+ * element such as `<main>`: there it discards the server's HTML and draws the page again (error #418).
+ */
+function PageContent({ children }: { children: React.ReactNode }) {
+  return children;
+}
+
 function StandaloneShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        <PageContent>{children}</PageContent>
+      </main>
     </div>
   );
 }
@@ -59,7 +69,9 @@ function MainShell({ children }: { children: React.ReactNode }) {
         <div className="fixed top-4 right-4 sm:right-6 lg:right-8 z-50">
           <HeaderWalletTrigger />
         </div>
-        <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
+        <main className="min-w-0 flex-1 overflow-x-hidden">
+          <PageContent>{children}</PageContent>
+        </main>
         <SiteFooter linkGroups={PORTAL_FOOTER_LINK_GROUPS} />
       </div>
     </>
