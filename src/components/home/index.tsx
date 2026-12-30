@@ -1,17 +1,21 @@
 import {
+  ArrowLeftRight,
   Bot,
   Briefcase,
   CircleDollarSign,
   Code,
+  EyeOff,
   FileText,
   Fingerprint,
   Globe,
   Landmark,
   Music,
+  Network,
   Newspaper,
   Rocket,
   Scale,
   ShieldCheck,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -98,6 +102,15 @@ const INDUSTRIES = [
     title: "Platforms and developers",
     description: "Registration and licensing inside an existing product, through an API.",
   },
+];
+
+const FOUNDATIONS: { icon: LucideIcon; title: string; description: string }[] = [
+  { icon: Network, title: "Decentralized", description: "Records live on a public blockchain and on decentralized storage." },
+  { icon: ShieldCheck, title: "Censorship resistant", description: "Assets and ownership are kept on an open network shared by many participants." },
+  { icon: EyeOff, title: "Private by design", description: "Creators keep ownership of their information, and profile details are optional." },
+  { icon: ArrowLeftRight, title: "Atomic settlement", description: "Payment and ownership transfer together, in a single transaction." },
+  { icon: Wallet, title: "Self-custody", description: "Assets and payments stay in the owner's wallet." },
+  { icon: Code, title: "Open source", description: "The code is public and open to audit." },
 ];
 
 const SERVICES: { icon: LucideIcon; hue: Hue; title: string; href: string; description: ReactNode }[] = [
@@ -239,6 +252,22 @@ export async function HomePage() {
       />
 
       <Wide className="space-y-12">
+        <Heading title="Foundations">The principles that give each record its integrity.</Heading>
+        <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {FOUNDATIONS.map((item) => (
+            <li key={item.title}>
+              <item.icon aria-hidden className="h-7 w-7 text-[hsl(var(--brand-purple))]" strokeWidth={1.7} />
+              <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{item.title}</h3>
+              <p className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{item.description}</p>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <TextLink href="/infrastructure" className="text-[0.9375rem] font-medium">Open infrastructure</TextLink>
+        </p>
+      </Wide>
+
+      <Wide className="space-y-12">
         <Heading title="Services">Available in the Medialane apps and through the API.</Heading>
         <ul className="grid gap-x-16 gap-y-9 md:grid-cols-2">
           {SERVICES.map((service) => (
@@ -261,7 +290,7 @@ export async function HomePage() {
             <Heading title="For developers and AI agents" />
             <Text>
               <p>
-                The services are available through a public API and a TypeScript SDK. A product can register works and read their licenses, and pays per call with credits.
+                The services are available through a public API and an open-source TypeScript SDK. A product can register works and read their licenses, and pays per call with credits.
               </p>
               <p>AI agents use the same API with an account of their own.</p>
               <p>

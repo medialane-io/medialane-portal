@@ -3,7 +3,7 @@ import {
   Home, Zap, Briefcase, Database, Ticket, Award,
   KeyRound, Wallet, Settings, Smartphone, ShieldCheck,
   BookOpen, FileText, ScrollText, Tag, Mail,
-  Globe, LayoutGrid, Code2, Bot,   Search, Coins, Scale, Fingerprint, BrainCircuit, Boxes, BookA,
+  Globe, LayoutGrid, Code2, Bot,   Search, Coins, Scale, Fingerprint, BrainCircuit, Boxes, BookA, Server,
 } from "lucide-react";
 
 export const NAV_COMMANDS: NavCommandGroup[] = [
@@ -40,6 +40,7 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
     items: [
       { id: "developers-nav", label: "Developers", icon: Code2, href: "/developers", keywords: ["api", "sdk", "integration", "build"] },
       { id: "agents-nav",     label: "AI agents",  icon: Bot,   href: "/agents",     keywords: ["x402", "agent", "pay-per-call"] },
+      { id: "infrastructure-nav", label: "Open infrastructure", icon: Server, href: "/infrastructure", keywords: ["services", "api", "protocols", "open source", "dao"] },
     ],
   },
   {

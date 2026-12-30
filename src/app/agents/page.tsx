@@ -8,7 +8,7 @@ import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { DOCS_URL } from "@/lib/site";
 
 const title = "AI agents";
-const description = "Access to Medialane services for AI agents, through the API and with credits.";
+const description = "Access to Medialane services for AI agents, through the API, with a wallet and credits of their own.";
 
 export const metadata: Metadata = {
   title,

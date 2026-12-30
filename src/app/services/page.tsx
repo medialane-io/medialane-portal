@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { CircleDollarSign, Code, FileText, MonitorSmartphone, Rocket, Store, Ticket, type LucideIcon } from "lucide-react";
+import { CircleDollarSign, Code, FileText, MonitorSmartphone, Rocket, Store, Ticket, Wallet, type LucideIcon } from "lucide-react";
 import { Heading, TextLink } from "@/components/site/content";
 import { NextStep, Page, Wide, type Hue } from "@/components/site/visuals";
+import { StandardGlyph } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL } from "@/lib/site";
+import { CONSUMER_APP_URL, DAPP_URL } from "@/lib/site";
 
 const title = "Services";
 const description =
@@ -19,12 +20,13 @@ export const metadata: Metadata = {
 
 const SERVICES: Record<string, { name: string; does: string; href?: string }> = {
   "ip-erc721": { name: "Single works", does: "Registration of an individual work and its license." },
-  "mip-erc721": { name: "Collections", does: "A group of registered works with their license terms." },
+  "mip-erc721": { name: "Collections", does: "A group of registered works, in a contract owned by its creator." },
   "data-tokenization-erc721": { name: "Data Tokenization", does: "Registration of a whole catalog, with a record for each item.", href: "/launchpad/data-tokenization" },
   "mip-erc1155": { name: "Limited editions", does: "A work released in a set number of identical copies." },
   "drop-collection": { name: "Timed releases", does: "A collection offered for a limited time, with an optional list of approved buyers." },
   "ip-club": { name: "Memberships", does: "Membership tiers, with a card for each member." },
   "ip-sponsorship": { name: "Sponsorship", does: "Sponsorship of an existing work in exchange for a license." },
+  "creator-coin": { name: "Creator coins", does: "Coins with a fixed supply and permanently locked liquidity." },
   "ip-tickets": { name: "Event tickets", does: "Tickets with a set supply and validity dates." },
   "ip-ticketing": { name: "IP Ticketing", does: "Delivery of event tickets to a list of recipients.", href: "/launchpad/ip-ticketing" },
   "pop-protocol": { name: "Proof of attendance", does: "A record that someone attended an event, claimed by the attendee and kept in their account." },
@@ -52,7 +54,7 @@ const GROUPS: { id: string; title: string; hue: Hue; icon: LucideIcon; summary: 
     summary: "Releases, memberships and sponsorship",
     intro: "Monetization options for creative work.",
     href: "/monetization",
-    ids: ["drop-collection", "ip-club", "ip-sponsorship"],
+    ids: ["drop-collection", "ip-club", "ip-sponsorship", "creator-coin"],
   },
   {
     id: "tickets",
@@ -83,6 +85,13 @@ const ENTRY_POINTS: { icon: LucideIcon; hue: Hue; title: string; href: string; d
     description: "The app for creators and buyers, with sign-in by email.",
   },
   {
+    icon: Wallet,
+    hue: "purple",
+    title: "Medialane Dapp",
+    href: DAPP_URL,
+    description: "The permissionless app, for people who use their own wallet.",
+  },
+  {
     icon: Rocket,
     hue: "maeve",
     title: "Portal Launchpad",
@@ -96,6 +105,12 @@ const ENTRY_POINTS: { icon: LucideIcon; hue: Hue; title: string; href: string; d
     href: "/developers",
     description: "Medialane services inside an existing product or website.",
   },
+];
+
+const STANDARDS: { name: string; kind: "unique" | "edition" | "coin"; title: string; description: string }[] = [
+  { name: "ERC-721", kind: "unique", title: "One of a kind", description: "Single works, certificates and sponsorship licenses." },
+  { name: "ERC-1155", kind: "edition", title: "Editions", description: "Limited editions, tickets and membership cards." },
+  { name: "ERC-20", kind: "coin", title: "Coins", description: "Creator coins." },
 ];
 
 const hueVar = (hue: Hue) => ({ "--h": `var(--brand-${hue})` }) as CSSProperties;
@@ -176,6 +191,19 @@ export default function ServicesPage() {
 
       <section className="band">
         <div className="mx-auto w-full max-w-6xl space-y-14 px-5 py-20 sm:px-8 lg:py-28">
+          <div className="space-y-8">
+            <Heading title="Open standards">Formats that marketplaces and wallets already read.</Heading>
+            <ul className="grid gap-10 md:grid-cols-3">
+              {STANDARDS.map((standard) => (
+                <li key={standard.name} className="space-y-3">
+                  <StandardGlyph kind={standard.kind} />
+                  <p className="pt-2 text-sm font-medium text-foreground/55">{standard.name}</p>
+                  <h3 className="font-display text-xl font-semibold text-foreground">{standard.title}</h3>
+                  <p className="text-pretty text-[0.9375rem] leading-relaxed text-foreground/70">{standard.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="space-y-8">
             <Heading title="Apps and access">
               Ways to use the services. Registered works are visible in each of them.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeftRight, Bot, Clock, Globe, Handshake, Image as ImageIcon, Layers, ShieldCheck, Ticket, Users } from "lucide-react";
+import { ArrowLeftRight, Bot, Clock, Coins, Globe, Handshake, Image as ImageIcon, Layers, ShieldCheck, Ticket, Users } from "lucide-react";
 import { Heading } from "@/components/site/content";
 import { AsideHeader, Band, NextStep, Page, PhotoSplit, Wide } from "@/components/site/visuals";
 import { AlwaysOpenDial } from "./visuals";
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 const ALWAYS_ON = [
   { icon: Clock, title: "Open around the clock", text: "Listings are available at any time." },
   { icon: Globe, title: "Accessible worldwide", text: "The marketplace is available online." },
-  { icon: Handshake, title: "Direct between parties", text: "The buyer pays the owner." },
-  { icon: ArrowLeftRight, title: "One exchange", text: "The asset and the payment change hands together." },
+  { icon: Handshake, title: "Direct between parties", text: "Payment goes to the owner's wallet." },
+  { icon: ArrowLeftRight, title: "Atomic settlement", text: "Payment and ownership transfer in a single transaction." },
 ];
 
 const TRADED: { icon: typeof Bot; hue: string; title: string; description: string; kind: string }[] = [
@@ -30,12 +30,21 @@ const TRADED: { icon: typeof Bot; hue: string; title: string; description: strin
   { icon: Users, hue: "maeve", title: "Memberships", description: "Cards that give access to a creator's community." , kind: "Edition" },
   { icon: Ticket, hue: "orange", title: "Tickets", description: "Event tickets, which holders can offer for resale when the organizer allows it." , kind: "Edition" },
   { icon: Bot, hue: "purple", title: "Works for AI training", description: "Catalogs with a recorded AI policy." , kind: "One of a kind" },
+  { icon: Coins, hue: "blue", title: "Creator coins", description: "Coins with a fixed supply and permanently locked liquidity." , kind: "Coin" },
 ];
 
 const PROPERTIES = [
   {
-    title: "Shared rules",
-    text: "The marketplace rules are published and apply to everyone.",
+    title: "Censorship resistant",
+    text: "The market runs on smart contracts, on a public and decentralized network.",
+  },
+  {
+    title: "Permissionless",
+    text: "Anyone with a wallet can create, list, buy and sell.",
+  },
+  {
+    title: "Immutable rules",
+    text: "Marketplace rules are fixed at deployment and apply equally to everyone.",
   },
   {
     title: "Public history",
@@ -110,12 +119,12 @@ export default function GlobalMarketsPage() {
       </Wide>
 
       <Band
-        title="Compatible marketplaces"
+        title="Open standards"
         hue="purple"
         description={
           <>
             <p>
-              An asset can be listed on Medialane and on other compatible marketplaces, with its record and license attached.
+              An asset can be listed on Medialane, shown on other marketplaces and held in any compatible wallet, with its record and license attached.
             </p>
             <p>Prices are shown in US dollars.</p>
           </>

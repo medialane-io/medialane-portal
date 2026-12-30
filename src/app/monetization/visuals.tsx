@@ -1,3 +1,5 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
 /* Visuals that belong to the Monetization page only. */
 
 const SHARES: { name: string; note: string; tone: string; width: string }[] = [
@@ -33,6 +35,45 @@ export function SaleSplit() {
           </span>
         ))}
       </p>
+    </figure>
+  );
+}
+
+/** The asset and the payment cross in a single transaction: both move, or neither does. */
+export function SettlementLanes() {
+  const lane = "flex items-center gap-3 rounded-2xl px-5 py-4 text-white";
+  return (
+    <figure aria-label="Atomic settlement" className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_minmax(0,1fr)] md:items-stretch">
+      <div className="grid gap-4">
+        <div className={`${lane} bg-[hsl(var(--brand-blue))]`}>
+          <span className="font-display text-lg font-semibold">Owner</span>
+          <span className="ml-auto text-sm text-white/80">sends the asset</span>
+          <ArrowRight aria-hidden className="h-5 w-5" />
+        </div>
+        <div className={`${lane} bg-[hsl(var(--brand-purple))]`}>
+          <ArrowLeft aria-hidden className="h-5 w-5" />
+          <span className="text-sm text-white/80">receives the payment</span>
+          <span className="ml-auto font-display text-lg font-semibold">Owner</span>
+        </div>
+      </div>
+      <div className="scene-hero on-dark grid place-items-center rounded-2xl px-6 py-6 text-center">
+        <div>
+          <p className="font-display text-xl font-semibold">One transaction</p>
+          <p className="mt-1 text-sm text-white/70">Asset and payment, together</p>
+        </div>
+      </div>
+      <div className="grid gap-4">
+        <div className={`${lane} bg-[hsl(var(--brand-blue))]`}>
+          <ArrowRight aria-hidden className="h-5 w-5" />
+          <span className="text-sm text-white/80">receives the asset</span>
+          <span className="ml-auto font-display text-lg font-semibold">Buyer</span>
+        </div>
+        <div className={`${lane} bg-[hsl(var(--brand-purple))]`}>
+          <span className="font-display text-lg font-semibold">Buyer</span>
+          <span className="ml-auto text-sm text-white/80">sends the payment</span>
+          <ArrowLeft aria-hidden className="h-5 w-5" />
+        </div>
+      </div>
     </figure>
   );
 }
