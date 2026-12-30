@@ -3,12 +3,12 @@ import type { ReactNode } from "react";
 import { Heading, Text, TextLink } from "@/components/site/content";
 import { RecordCheck } from "@/components/site/lookup-form";
 import { Band, NextStep, Page, PhotoSplit, Questions, Wide } from "@/components/site/visuals";
-import { AuthorshipCertificate, BerneTimeline, EvidenceContrast } from "./visuals";
+import { AuthorshipCertificate, BerneTimeline } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { BERNE_COUNTRIES } from "@/lib/site";
 
 const title = "IP protection";
-const description = "A Medialane record is timestamped evidence of who created a work and when, and anyone can check it.";
+const description = "A public, dated record that can be presented as evidence of authorship.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +21,7 @@ const BERNE_FACTS: { label: string; value: string }[] = [
   { label: "Adopted", value: "1886, in Bern, Switzerland" },
   { label: "Administered by", value: "WIPO, the World Intellectual Property Organization" },
   { label: "Members", value: `${BERNE_COUNTRIES} countries` },
-  { label: "Covers", value: "Literary, scientific and artistic works in any form: writing, music, images, photographs, film, choreography, architecture and more" },
+  { label: "Covers", value: "Literary, scientific and artistic works in any form, including writing, music, photographs, film and architecture" },
   { label: "Minimum term", value: "The author's life plus 50 years. Many countries protect works longer, often life plus 70 years" },
   { label: "Moral rights", value: "The author can claim authorship and object to changes that harm their honor or reputation" },
 ];
@@ -29,94 +29,78 @@ const BERNE_FACTS: { label: string; value: string }[] = [
 const BERNE_PRINCIPLES = [
   {
     title: "Automatic protection",
-    description: "Copyright applies from the moment a work is created and fixed. No registration, notice or fee is needed for the work to be protected.",
+    description: "Copyright applies from the moment a work is created and fixed.",
   },
   {
     title: "Equal treatment",
-    description: "Each member country protects works from the other members as it protects works by its own citizens, under its own copyright law.",
+    description: "A member country gives works from other members the protection it gives to works by its own citizens.",
   },
   {
     title: "Independent protection",
-    description: "Protection in one country does not depend on protection in the work's country of origin, or in any other member.",
+    description: "Protection in each country is determined by the law of that country.",
   },
 ];
 
 const USES = [
-  { title: "Photographers and illustrators", description: "Prove a picture was theirs, and when, before it circulates online without credit." },
-  { title: "Musicians and producers", description: "Record compositions and recordings before release, demos included, with the date fixed." },
-  { title: "Writers and publishers", description: "Put manuscripts, articles and scripts on record when they are shared with editors or studios." },
-  { title: "Agencies and studios", description: "Document who created each deliverable for a client, and under which license it was handed over." },
-  { title: "Archives and institutions", description: "Give every item of a collection a verifiable record of origin and terms." },
-  { title: "Data owners", description: "Establish ownership of datasets before they are licensed, shared or offered for AI training." },
+  { title: "Photographers and illustrators", description: "A dated record of a picture before it circulates online." },
+  { title: "Musicians and producers", description: "A dated record of compositions and demos before release." },
+  { title: "Writers and publishers", description: "A record of manuscripts and scripts before they are shared with editors." },
+  { title: "Agencies and studios", description: "A record of the creator and license of work delivered to a client." },
+  { title: "Archives and institutions", description: "A record of origin and terms for the items of a collection." },
+  { title: "Researchers", description: "A dated record of papers and findings before publication." },
 ];
 
 const RECORD: { title: string; description: ReactNode }[] = [
   {
-    title: "A record on a public network",
-    description: "The record is stored on a public blockchain and on decentralized storage. It stays valid and readable if the platform stops operating.",
+    title: "A public record",
+    description: "The record of a work is open to the public.",
   },
   {
     title: "Terms fixed at creation",
     description:
-      "License terms are fixed when the asset is created. To offer different terms, the owner creates a new version with its own license, and the original terms stay on record.",
+      "License terms are set at registration. The owner can offer different terms by registering a new version, and the original stays on record.",
   },
   {
-    title: "Evidence and the law",
+    title: "Copyright notices",
     description: (
       <>
-        The record is evidence of who declared the work and when. Disputes are settled under the law of each country, as they are for copyright today. The platform
-        follows the Berne Convention and the WIPO Copyright Treaty, and runs a DMCA procedure for its own interface at{" "}
+        Copyright notices about content on Medialane are received at{" "}
         <a href="mailto:dmca@medialane.io" className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4">
           dmca@medialane.io
         </a>
-        . Formal copyright registration and legal advice are outside its services.
+        .
       </>
     ),
   },
   {
-    title: "Mediolano",
-    description:
-      "Registration runs on Mediolano, an independent registration protocol aligned with the Berne Convention that charges no fee. Mediolano is separate from the platform's commercial services.",
+    title: "Record lookup",
+    description: "The record of an asset is open to the public on the lookup page.",
   },
 ];
 
 const QUESTIONS = [
   {
-    question: "Is a Medialane record a copyright registration?",
+    question: "How is a record checked?",
     answer: (
       <p>
-        No. Copyright already exists from the moment a work is created. A Medialane record is evidence of who declared the work and when, not a filing with a
-        national copyright office. Where a country requires registration, for example before a lawsuit, that step is still needed.
+        The <TextLink href="/lookup">asset lookup</TextLink> shows the record from the link of an asset. The API returns the same information.
       </p>
     ),
   },
   {
-    question: "Would the record hold up in a dispute?",
+    question: "What does registration cost?",
     answer: (
       <p>
-        It is timestamped by a public blockchain, cannot be altered and can be checked by anyone, which makes it strong evidence of authorship and date. How
-        evidence is weighed is decided under the law of each country. For legal matters, consult an intellectual property lawyer.
+        Launchpad and API services are paid with credits, at $0.01 each. The price of each step is on <TextLink href="/pricing">Pricing</TextLink>.
       </p>
     ),
-  },
-  {
-    question: "Can anyone check a record?",
-    answer: (
-      <p>
-        Yes, without an account. Paste the link of an asset into the <TextLink href="/lookup">asset lookup</TextLink>, or read it through the API.
-      </p>
-    ),
-  },
-  {
-    question: "Does registration have a cost?",
-    answer: <p>Registration runs on Mediolano, an independent protocol that charges no fee. Launchpad and API services are paid with credits.</p>,
   },
 ];
 
 export default function IpProtectionPage() {
   return (
     <Page>
-      <Band heading="h1" hue="rose" title={title} description={<p>{description}</p>} aside={<AuthorshipCertificate />} />
+      <Band heading="h1" hue="rose" title={title} description={<p>{description}</p>} aside={<AuthorshipCertificate />} actions={[{ label: "Look up an asset", href: "/lookup" }, { label: "Register a catalog", href: "/launchpad/data-tokenization" }]} />
 
       <Wide className="space-y-16">
         <section className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -128,8 +112,7 @@ export default function IpProtectionPage() {
                 sets the rules member countries follow when they protect creative work, including works by authors from other countries.
               </p>
               <p>
-                Its central idea is that creators should not have to register or file anything to own the rights to their work. Copyright exists as soon as the
-                work does, in all {BERNE_COUNTRIES} member countries at once.
+                Under the convention, copyright exists from the moment a work is created, in the {BERNE_COUNTRIES} member countries.
               </p>
             </Text>
           </div>
@@ -160,18 +143,13 @@ export default function IpProtectionPage() {
       <Wide className="space-y-10">
         <PhotoSplit image="/img/creators-ip.webp">
           <Heading title="The value of a record">
-            Copyright is automatic, but proving it is not. When a work is copied or its authorship is disputed, the creator has to show that they made it, and when.
+            A dated public record shows who registered a work and when. Creators can share it with clients, publishers and partners.
           </Heading>
         </PhotoSplit>
-        <EvidenceContrast />
-        <p className="max-w-3xl text-pretty text-[0.9375rem] leading-relaxed text-foreground/60">
-          Some countries add their own steps. In the United States, for example, a US work must be registered with the Copyright Office before its owner can sue
-          for infringement. A Medialane record does not replace those national procedures.
-        </p>
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Sectors">Proof of authorship for every business that creates, commissions or holds creative work and data.</Heading>
+        <Heading title="Sectors">Examples of uses for an authorship record.</Heading>
         <dl className="grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
           {USES.map((use) => (
             <div key={use.title}>
@@ -183,7 +161,7 @@ export default function IpProtectionPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="The record and the law" />
+        <Heading title="About the record" />
         <dl className="grid gap-x-16 gap-y-10 md:grid-cols-2">
           {RECORD.map((item) => (
             <div key={item.title}>
@@ -201,8 +179,8 @@ export default function IpProtectionPage() {
       <Questions items={QUESTIONS} />
 
       <NextStep
-        title="Records at scale"
-        description="Register entire catalogs on the Launchpad, or add registration to an existing product through the API."
+        title="Catalog registration"
+        description="Catalogs can be registered on the Launchpad, or from an existing product through the API."
         actions={[
           { label: "Register a catalog", href: "/launchpad/data-tokenization" },
           { label: "Explore the API", href: "/developers" },

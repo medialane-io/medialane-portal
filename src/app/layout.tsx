@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Medialane",
   },
   description:
-    "Tokenization, IP protection, content licensing and monetization for creative work and data, through the Launchpad or one API for products and AI agents.",
+    "Registration and licensing for creative work, in the Medialane apps and through an API.",
   keywords: ["IP protection", "licensing", "AI data licensing", "tokenization", "Launchpad", "API", "programmable IP", "Berne Convention"],
   authors: [{ name: "Medialane" }],
   icons: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     title: "Medialane",
-    description: "Tokenization, IP protection, content licensing and monetization for creative work and data.",
+    description: "Registration and licensing for creative work.",
     siteName: "Medialane",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Medialane" }],
   },

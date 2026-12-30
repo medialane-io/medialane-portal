@@ -18,7 +18,7 @@ export function RecordSpecimen() {
       <div className="relative rounded-[1.75rem] bg-background p-8 shadow-[0_30px_80px_-40px_hsl(var(--brand-purple)/0.6)]">
         <div className="flex items-center justify-between">
           <p className="font-display text-xl font-semibold text-foreground">Record</p>
-          <span className="rounded-full bg-[hsl(var(--brand-purple))] px-3 py-1 text-xs font-semibold text-white">Written once</span>
+          <span className="rounded-full bg-[hsl(var(--brand-purple))] px-3 py-1 text-xs font-semibold text-white">Permanent</span>
         </div>
         <dl className="mt-7 space-y-4">
           {FIELDS.map((field) => (

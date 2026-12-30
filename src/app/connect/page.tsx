@@ -1,25 +1,20 @@
 "use client";
 
-import {
-  ScanFace, Ticket, Users, Layers, Coins, ShieldCheck, Scale,
-  Receipt, Bot, Gauge, Fingerprint, Globe,
-} from "lucide-react";
+import { Award, Bot, Code, Fingerprint, Layers, Receipt, ScanFace, Scale, Ticket, Users } from "lucide-react";
 import { ConnectAccount, type ValueProp } from "@medialane/ui";
 import { appWallet } from "@/lib/wallet/client";
 
 const VALUE_PROPS: ValueProp[] = [
-  { label: "Tickets", icon: Ticket },
-  { label: "Memberships", icon: Users },
-  { label: "Editions", icon: Layers },
-  { label: "Coins", icon: Coins },
-  { label: "Programmable IP", icon: Fingerprint },
+  { label: "Catalog registration", icon: Fingerprint },
   { label: "Licensing", icon: Scale },
-  { label: "Worldwide protection", icon: ShieldCheck },
-  { label: "Sign in with a glance", icon: ScanFace },
-  { label: "Pay per call", icon: Receipt },
-  { label: "Priced up front", icon: Gauge },
-  { label: "Built for agents", icon: Bot },
-  { label: "Open to anyone", icon: Globe },
+  { label: "Limited editions", icon: Layers },
+  { label: "Memberships", icon: Users },
+  { label: "Event tickets", icon: Ticket },
+  { label: "Certificates", icon: Award },
+  { label: "API access", icon: Code },
+  { label: "AI agents", icon: Bot },
+  { label: "Published prices", icon: Receipt },
+  { label: "Passkey sign-in", icon: ScanFace },
 ];
 
 export default function ConnectPage() {

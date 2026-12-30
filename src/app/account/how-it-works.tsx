@@ -3,15 +3,15 @@ import Link from "next/link";
 const STEPS = [
   {
     title: "Create a key",
-    body: "An API key identifies you when you use Medialane.",
+    body: "An API key identifies the account in each request.",
   },
   {
     title: "Add credits",
-    body: "Credits pay for what your key does. One credit is one cent, and credits don't expire.",
+    body: "Credits pay for the requests made with the key. One credit is one cent, and credits don't expire.",
   },
   {
     title: "Use the key",
-    body: "Send it with every request. Each request is paid from your credits.",
+    body: "Send it with every request. Each request is paid with credits.",
   },
 ] as const;
 
@@ -34,7 +34,7 @@ export function HowItWorks() {
         ))}
       </ol>
       <p className="text-sm text-muted-foreground">
-        When credits run out, requests stop until you add more.{" "}
+        When credits run out, requests stop until more are added.{" "}
         <Link href="/pricing" className="font-medium text-foreground underline underline-offset-4">
           See what each action costs
         </Link>

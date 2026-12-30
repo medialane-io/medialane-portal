@@ -9,12 +9,12 @@ function policyOf(index: number): 0 | 1 | 2 {
   return value < 6 ? 0 : value < 10 ? 1 : 2;
 }
 
-/** A dataset as a grid of items, each square coloured by its own AI policy. */
-export function DatasetGrid() {
+/** A catalog as a grid of items, each square coloured by its own AI policy. */
+export function CatalogGrid() {
   const items = Array.from({ length: 140 }, (_, index) => policyOf(index));
   return (
-    <figure aria-label="A dataset where every item carries its own AI policy" className="w-full max-w-[34rem] rounded-[1.75rem] bg-background p-7 shadow-[0_30px_80px_-40px_hsl(var(--brand-purple)/0.55)] sm:p-9">
-      <p className="font-display text-2xl font-semibold text-foreground">One dataset, item by item</p>
+    <figure aria-label="A catalog with an AI policy for each item" className="w-full max-w-[34rem] rounded-[1.75rem] bg-background p-7 shadow-[0_30px_80px_-40px_hsl(var(--brand-purple)/0.55)] sm:p-9">
+      <p className="font-display text-2xl font-semibold text-foreground">AI policy by item</p>
       <p className="mt-1 text-sm text-foreground/55">Each square is one registered item with its own policy</p>
       <div aria-hidden className="mt-7 grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1.5">
         {items.map((policy, index) => (
@@ -37,20 +37,20 @@ const SPECTRUM: { name: string; tone: string; meaning: string; suits: string }[]
   {
     name: "Allowed",
     tone: "bg-[hsl(var(--brand-blue))]",
-    meaning: "AI systems may use the work, for training and any other AI purpose, within the terms of its license.",
-    suits: "Open archives, public datasets, works released for reuse.",
+    meaning: "AI systems may use the work, within the terms of its license.",
+    suits: "Open archives and works released for reuse.",
   },
   {
     name: "Training Only",
     tone: "bg-[hsl(var(--brand-purple))]",
-    meaning: "The work may train AI models, and serve no other AI use, such as being reproduced in generated output.",
+    meaning: "The permission covers the training of AI models. Other AI uses are agreed with the owner.",
     suits: "Catalogs licensed to model builders under agreed terms.",
   },
   {
     name: "Not Allowed",
     tone: "bg-[hsl(var(--brand-rose))]",
-    meaning: "AI systems may not use the work. The refusal is on public record from the moment the work is registered.",
-    suits: "Premium content, unreleased work, sensitive material.",
+    meaning: "The owner reserves the work from AI use, and the policy is on public record.",
+    suits: "Unreleased work and sensitive material.",
   },
 ];
 

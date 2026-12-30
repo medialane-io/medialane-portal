@@ -10,7 +10,7 @@ const CATALOG_COLUMNS = [
   { title: "name", description: "The item's title." },
   { title: "ip_type", description: "The type of work, such as Photography, Audio or Documents." },
   { title: "file", description: "The name of the item's file." },
-  { title: "image", description: "The name of a cover image, for items that are not images." },
+  { title: "image", description: "The name of a cover image, for audio, documents and other files." },
 ];
 
 export function LaunchpadIntro({ about: key, returnTo }: { about: keyof typeof LAUNCHPAD_ABOUT; returnTo?: string }) {

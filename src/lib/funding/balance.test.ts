@@ -71,29 +71,29 @@ describe("checking a wallet holds an amount before anything starts", () => {
 
 describe("what a person is told when the wallet is short", () => {
   test("names the wallet, and says what they have and what the top-up is", () => {
-    expect(insufficientFundsCopy(new InsufficientFundsError("STRK", "0.190247", "2.3"), "your Braavos wallet")).toEqual({
-      title: "Not enough STRK in your Braavos wallet",
-      body: "You have 0.190247 STRK and this top-up is 2.3 STRK. Add more, lower the amount, or pay with another token.",
+    expect(insufficientFundsCopy(new InsufficientFundsError("STRK", "0.190247", "2.3"), "the Braavos wallet")).toEqual({
+      title: "Not enough STRK in the Braavos wallet",
+      body: "The balance is 0.190247 STRK and this top-up is 2.3 STRK. Add more, lower the amount, or pay with another currency.",
     });
   });
 
   test("a wallet with none of it says so plainly", () => {
-    expect(insufficientFundsCopy(new InsufficientFundsError("USDC", "0", "10"), "your Media Wallet")).toEqual({
-      title: "No USDC in your Media Wallet",
-      body: "This top-up is 10 USDC. Add USDC to it, lower the amount, or pay with another token.",
+    expect(insufficientFundsCopy(new InsufficientFundsError("USDC", "0", "10"), "the Media Wallet")).toEqual({
+      title: "No USDC in the Media Wallet",
+      body: "This top-up is 10 USDC. Add USDC to it, lower the amount, or pay with another currency.",
     });
   });
 
   test("a token we cannot name still gets a helpful message", () => {
-    expect(insufficientFundsCopy(new InsufficientFundsError(null, null, null), "your Braavos wallet")).toEqual({
-      title: "Not enough funds in your Braavos wallet",
-      body: "Add funds to it, lower the amount, or pay with another token.",
+    expect(insufficientFundsCopy(new InsufficientFundsError(null, null, null), "the Braavos wallet")).toEqual({
+      title: "Not enough funds in the Braavos wallet",
+      body: "Add funds to it, lower the amount, or pay with another currency.",
     });
   });
 
   test("the words never say 'needs'", () => {
     for (const err of [new InsufficientFundsError("ETH", "0.001", "0.05"), new InsufficientFundsError("ETH", "0", "0.05"), new InsufficientFundsError(null, null, null)]) {
-      const { title, body } = insufficientFundsCopy(err, "your Braavos wallet");
+      const { title, body } = insufficientFundsCopy(err, "the Braavos wallet");
       expect(`${title} ${body}`).not.toMatch(/needs?\b/i);
     }
   });

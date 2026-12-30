@@ -10,7 +10,7 @@ export class MissingFilesError extends Error {
 
 export class StillConfirmingError extends Error {
   constructor() {
-    super("Your last step is still being confirmed. Come back in a few minutes to continue.");
+    super("The last step is still being confirmed. It can be continued in a few minutes.");
   }
 }
 

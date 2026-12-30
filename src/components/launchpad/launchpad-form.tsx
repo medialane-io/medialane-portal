@@ -129,7 +129,7 @@ export function LaunchpadForm({
                 {live ? "Save changes" : "Save and review"}
               </Button>
               {live?.quote && task.unsaved(spec) ? (
-                <p className="text-muted-foreground">Save your changes to see the new total.</p>
+                <p className="text-muted-foreground">Save the changes to see the new total.</p>
               ) : live?.quote ? (
                 <CheckoutPanel run={live} size={size} quote={live.quote} balance={task.balance} signer={task.signer} client={task.client} onPaid={task.paid} />
               ) : null}
@@ -139,7 +139,7 @@ export function LaunchpadForm({
           {live && (status === "PAID" || status === "RUNNING") ? (
             <section className="space-y-4">
               <h2 className="text-lg font-semibold">This service is paid for</h2>
-              <p className="text-muted-foreground">{size}. You can continue at any time from where it stopped.</p>
+              <p className="text-muted-foreground">{size}. The service can be continued from where it stopped.</p>
               {missing.length > 0 ? <AttachFiles names={missing} onFiles={task.attach} disabled={busy} /> : null}
               <div className="flex flex-wrap gap-3">
                 <Button onClick={() => task.start(live)} disabled={busy || missing.length > 0} size="lg">

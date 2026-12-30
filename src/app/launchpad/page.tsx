@@ -8,7 +8,7 @@ import { buildSocialMetadata, canonical } from "@/lib/seo";
 
 const title = "Launchpad";
 const description =
-  "Tools for creating digital assets at volume: whole catalogs and datasets, event tickets and certificates, from one portal account and without writing code.";
+  "Tools for registering catalogs and sending tickets or certificates to a list of recipients.";
 
 export const metadata: Metadata = {
   title,
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
 };
 
 const OPERATION = [
-  { title: "Recipients without a wallet", text: "Recipients who have no wallet get one automatically, along with their ticket or certificate." },
+  { title: "New recipients", text: "An account is created for new recipients, along with their ticket or certificate." },
   {
     title: "Pause and resume",
-    text: "Progress is saved, so a service can be paused and resumed, and more items or recipients added to the same collection later.",
+    text: "Progress is saved, and items can be added to the same collection later.",
   },
-  { title: "Owned collections", text: "Each collection is a smart contract owned by its creator, not by Medialane." },
+  { title: "Owned collections", text: "Each collection belongs to its creator." },
 ];
 
 const KEYS = Object.keys(LAUNCHPAD_ABOUT) as (keyof typeof LAUNCHPAD_ABOUT)[];
@@ -40,13 +40,12 @@ export default function LaunchpadPage() {
       <Wide>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
           <p className="text-balance font-display text-[1.6rem] font-medium leading-snug text-foreground sm:text-[2rem]">
-            Creating one digital asset is simple. Creating thousands, or sending one to every attendee of an event, is a project.
+            A guided process for catalogs and events.
           </p>
           <div className="space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">
-            <p>The Launchpad turns that project into a guided process: upload the material, set the terms once, review, and approve.</p>
+            <p>The Launchpad applies the same terms to a whole catalog or list, with a review before the service starts.</p>
             <p>
-              Every asset belongs to its owner or its recipients, never to Medialane. Each one carries its own permanent record, and the work is paid with
-              credits, with the total shown before anything is created.
+              Services are paid with credits, and the total is shown before payment.
             </p>
           </div>
         </div>
@@ -103,7 +102,7 @@ export default function LaunchpadPage() {
 
       <NextStep
         title="Plan a launch with the team"
-        description="Catalogs, events and programs of any size. The team can help prepare the material and choose the right service."
+        description="The team can help prepare the material and choose a service."
         actions={[
           { label: "Contact the team", href: "/contact" },
           { label: "Register a catalog", href: LAUNCHPAD_ABOUT.dataTokenization.service.href },

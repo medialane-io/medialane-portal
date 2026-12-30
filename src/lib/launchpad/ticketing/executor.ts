@@ -21,17 +21,17 @@ export type TicketingEvent =
 export function describeTicketingEvent(event: TicketingEvent): string {
   switch (event.kind) {
     case "collection":
-      return "Confirm your new group in your wallet";
+      return "Confirm the new group in the wallet";
     case "upload":
       return `Uploading ${event.name} (${event.done + 1} of ${event.total})`;
     case "ticket-metadata":
       return "Preparing ticket";
     case "tier":
-      return "Confirm ticket in your wallet";
+      return "Confirm ticket in the wallet";
     case "wallets":
       return `Preparing recipient ${event.done + 1} of ${event.total}`;
     case "batch":
-      return `Confirm tickets ${event.index + 1} in your wallet`;
+      return `Confirm tickets ${event.index + 1} in the wallet`;
     case "confirming":
       return "Waiting for confirmation";
     case "done":

@@ -40,13 +40,14 @@ export function Actions({ items, className = "" }: { items: readonly Action[]; c
 }
 
 /** The home page's opening: light streaks on navy, after medialane.com.br. */
-export function SceneHero({ title, description, children }: { title: string; description: string; children?: ReactNode }) {
+export function SceneHero({ title, description, actions, children }: { title: string; description: string; actions?: readonly Action[]; children?: ReactNode }) {
   return (
     <header className="scene-hero on-dark">
       <SceneCanvas />
       <div className={`${WIDE} flex min-h-[min(92svh,54rem)] flex-col items-center justify-center pb-16 pt-32 text-center lg:pt-36`}>
         <h1 className={`${TITLE} max-w-4xl text-balance`}>{title}</h1>
         <p className={`${LEAD} mt-6 max-w-2xl text-white/80`}>{description}</p>
+        {actions ? <Actions items={actions} className="mt-8 justify-center" /> : null}
         {children ? <div className="mt-14 w-full">{children}</div> : null}
       </div>
     </header>
@@ -81,6 +82,7 @@ export function Band({
   hue = "blue",
   heading = "h2",
   aside,
+  actions,
   children,
 }: {
   title: string;
@@ -88,6 +90,7 @@ export function Band({
   hue?: Hue;
   heading?: "h1" | "h2";
   aside?: ReactNode;
+  actions?: readonly Action[];
   children?: ReactNode;
 }) {
   const Heading = heading;
@@ -99,6 +102,7 @@ export function Band({
           <div className="max-w-2xl">
             <Heading className={`${size} text-balance text-foreground`}>{title}</Heading>
             {description ? <div className="mt-6 space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70 sm:text-lg [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/30 [&_a]:underline-offset-4">{description}</div> : null}
+            {actions ? <Actions items={actions} className="mt-8" /> : null}
           </div>
           {aside ? <div className="flex justify-center lg:justify-end">{aside}</div> : null}
         </div>
@@ -125,13 +129,14 @@ export function MediaHeader({ image, title, description, children }: { image: st
 }
 
 /** Title, text and actions on the left, any illustration (a record card, a diagram) on the right. */
-export function AsideHeader({ title, description, aside }: { title: string; description: string; aside: ReactNode }) {
+export function AsideHeader({ title, description, aside, actions }: { title: string; description: string; aside: ReactNode; actions?: readonly Action[] }) {
   return (
     <header className={`${WIDE} pt-32 lg:pt-40`}>
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <h1 className={`${TITLE} text-balance text-foreground`}>{title}</h1>
           <p className={`${LEAD} mt-6 max-w-xl text-foreground/70`}>{description}</p>
+          {actions ? <Actions items={actions} className="mt-8" /> : null}
         </div>
         <div className="flex justify-center lg:justify-end">{aside}</div>
       </div>

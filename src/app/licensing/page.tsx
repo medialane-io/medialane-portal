@@ -6,7 +6,7 @@ import { buildSocialMetadata, canonical } from "@/lib/seo";
 
 const title = "Content licensing";
 const description =
-  "Every asset carries its license: who may use the work, for what, and on which terms. The license is part of the asset itself, so it travels with the work wherever it goes.";
+  "License terms recorded with each work, from Creative Commons presets to custom conditions.";
 
 export const metadata: Metadata = {
   title,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: title }),
 };
 
-type Rule = "yes" | "no" | "alike" | "owner";
+type Rule = "yes" | "no" | "alike" | "owner" | "agreed";
 
 const PRESETS: { name: string; summary: string; commercial: Rule; derivatives: Rule; attribution: Rule; isDefault?: boolean }[] = [
   {
@@ -28,7 +28,7 @@ const PRESETS: { name: string; summary: string; commercial: Rule; derivatives: R
   },
   { name: "Creative Commons Attribution (CC BY)", summary: "Anyone can use and adapt the work for any purpose, as long as they credit the creator.", commercial: "yes", derivatives: "yes", attribution: "yes" },
   { name: "Creative Commons Attribution-NonCommercial (CC BY-NC)", summary: "Anyone can use and adapt the work for non-commercial purposes, with credit.", commercial: "no", derivatives: "yes", attribution: "yes" },
-  { name: "Creative Commons Attribution-NoDerivatives (CC BY-ND)", summary: "Anyone can share the work, including commercially, with credit, but not change it.", commercial: "yes", derivatives: "no", attribution: "yes" },
+  { name: "Creative Commons Attribution-NoDerivatives (CC BY-ND)", summary: "Sharing of the unchanged work, including commercially, with credit.", commercial: "yes", derivatives: "no", attribution: "yes" },
   {
     name: "Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA)",
     summary: "Non-commercial use and adaptation, with credit, and adaptations shared under the same license.",
@@ -36,24 +36,24 @@ const PRESETS: { name: string; summary: string; commercial: Rule; derivatives: R
     derivatives: "alike",
     attribution: "yes",
   },
-  { name: "Creative Commons Attribution-NonCommercial-NoDerivatives (CC BY-NC-ND)", summary: "Non-commercial sharing only, with credit and without changes.", commercial: "no", derivatives: "no", attribution: "yes" },
-  { name: "Creative Commons Zero, Public Domain (CC0)", summary: "No rights reserved: anyone can use the work for any purpose, without credit.", commercial: "yes", derivatives: "yes", attribution: "no" },
-  { name: "MIT", summary: "A permissive license common for code: use, change and sell, keeping the copyright notice.", commercial: "yes", derivatives: "yes", attribution: "yes" },
+  { name: "Creative Commons Attribution-NonCommercial-NoDerivatives (CC BY-NC-ND)", summary: "Non-commercial sharing of the unchanged work, with credit.", commercial: "no", derivatives: "no", attribution: "yes" },
+  { name: "Creative Commons Zero, Public Domain (CC0)", summary: "Use of the work for any purpose. Credit is optional.", commercial: "yes", derivatives: "yes", attribution: "no" },
+  { name: "MIT", summary: "A permissive license common for code, with the copyright notice kept.", commercial: "yes", derivatives: "yes", attribution: "yes" },
   { name: "Apache License 2.0", summary: "A permissive license for code, like MIT, that also grants the right to use any related patents.", commercial: "yes", derivatives: "yes", attribution: "yes" },
   {
     name: "All Rights Reserved",
-    summary: "No use without the owner's permission. Licenses are agreed one at a time, through license requests.",
-    commercial: "no",
-    derivatives: "no",
-    attribution: "yes",
+    summary: "Use with the owner's permission, agreed through license requests.",
+    commercial: "agreed",
+    derivatives: "agreed",
+    attribution: "agreed",
   },
   { name: "Custom", summary: "Terms written by the owner, with a link to their own legal text.", commercial: "owner", derivatives: "owner", attribution: "owner" },
 ];
 
 const RULE_TEXT: Record<"commercial" | "derivatives" | "attribution", Record<Rule, string>> = {
-  commercial: { yes: "Commercial use", no: "Non-commercial", alike: "", owner: "Set by the owner" },
-  derivatives: { yes: "Adaptations allowed", no: "No adaptations", alike: "Share-alike", owner: "Set by the owner" },
-  attribution: { yes: "Credit required", no: "No credit needed", alike: "", owner: "Set by the owner" },
+  commercial: { yes: "Commercial use", no: "Non-commercial", alike: "", owner: "Set by the owner", agreed: "By agreement" },
+  derivatives: { yes: "Adaptations allowed", no: "No adaptations", alike: "Share-alike", owner: "Set by the owner", agreed: "By agreement" },
+  attribution: { yes: "Credit required", no: "Credit optional", alike: "", owner: "Set by the owner", agreed: "By agreement" },
 };
 
 const RULE_DOT: Record<Rule, string> = {
@@ -61,82 +61,66 @@ const RULE_DOT: Record<Rule, string> = {
   alike: "bg-[hsl(var(--brand-purple))]",
   no: "bg-[hsl(var(--brand-rose))]",
   owner: "bg-foreground/30",
+  agreed: "bg-foreground/30",
 };
 
 const ASSET_PROPERTIES = [
   {
-    word: "Recorded",
-    text: "License, AI policy, territory and royalty are stored in the asset's metadata, next to its name, file, author and date. When the asset is sold or transferred, its license goes with it.",
+    word: "Attached to the work",
+    text: "The license is part of the asset's record and stays with it after a transfer.",
   },
   {
-    word: "Decentralized",
-    text: "The metadata is stored on decentralized storage and the ownership record on a public blockchain. Neither depends on a Medialane server, so the terms stay readable if the platform stops operating.",
-  },
-  {
-    word: "Immutable",
-    text: "The metadata is addressed by its own content, so any change would produce a different address. The terms a buyer reads today are the ones the owner set at creation.",
+    word: "Permanent",
+    text: "A buyer reads the terms the owner set at registration.",
   },
 ];
 
 const TERMS: { label: string; value: string }[] = [
   { label: "Territory", value: "Worldwide, or one of five regions: North America, Europe, Asia-Pacific, Latin America, Middle East and Africa." },
   { label: "AI policy", value: "Whether AI systems may use the work: Allowed, Training Only or Not Allowed." },
-  { label: "Royalty", value: "The share of each sale the marketplace pays to the creator, every time the asset changes hands there." },
+  { label: "Royalty", value: "The share of a resale on the Medialane marketplace that goes to the creator, when one is set." },
   { label: "Optional terms", value: "Exclusivity, a time limit, sublicensing rules, revocability and a link to the owner's legal text." },
 ];
 
 const QUESTIONS = [
   {
-    question: "Is one license right for every work?",
+    question: "How is a license chosen?",
     answer: (
       <>
         <p>
-          No. The choice depends on how the work should be used. Creative Commons Attribution-ShareAlike (CC BY-SA), the default, lets anyone reuse and adapt it with credit, keeping adaptations open. A
-          non-commercial license (NC) stops others from making money with it. All Rights Reserved means every use needs the owner&apos;s permission, which the owner can then
-          sell through license requests.
+          The choice depends on the uses the owner wants to allow. Creative Commons Attribution-ShareAlike (CC BY-SA), the default, allows reuse and adaptation with credit, under the same license. Non-commercial licenses (NC) allow use outside commercial activity. With All Rights Reserved, uses are agreed with the owner through license requests.
         </p>
       </>
     ),
   },
   {
-    question: "Can licenses to a work be sold?",
+    question: "How are paid licenses agreed?",
     answer: (
       <p>
-        Yes. Anyone can send the owner a license request with terms and a fee, and the owner decides whether to accept. Sponsors can also pay for a license, which they
-        receive as an asset of their own.
+        An interested party sends the owner a license request with terms and a fee, and the owner can accept or decline it. Sponsors can also pay for a license, which they receive as a digital asset.
       </p>
     ),
   },
   {
-    question: "Is there recourse if a license is ignored?",
-    answer: (
-      <p>
-        The record is public, timestamped evidence of the terms the owner set and when, which supports the owner in a dispute. Disputes are settled under the law of each
-        country, as for any license. Medialane does not provide legal advice.
-      </p>
-    ),
-  },
-  {
-    question: "Can a license be changed later?",
-    answer: <p>No. The terms are fixed when the work is registered. To offer different terms, the owner registers a new version, and the original stays on record.</p>,
+    question: "How are license terms updated?",
+    answer: <p>The owner can offer different terms by registering a new version of the work. The original stays on record.</p>,
   },
 ];
 
 export default function LicensingPage() {
   return (
     <Page>
-      <AsideHeader title={title} description={description} aside={<TermSheet />} />
+      <AsideHeader title={title} description={description} aside={<TermSheet />} actions={[{ label: "Register a catalog", href: "/launchpad/data-tokenization" }, { label: "Contact the team", href: "/contact" }]} />
 
       <Wide>
         <section className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
           <p className="text-balance font-display text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.015em] text-foreground sm:text-[2.25rem]">
-            A license is the permission an owner gives others to use a work: whether they may earn from it, change it or must credit the creator, and where.
+            A license is the permission an owner gives others to use a work, with conditions such as credit or territory.
           </p>
           <div className="space-y-5 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70 lg:pt-2 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4">
-            <p>Usually that permission sits in a contract or a line of small print that software cannot read.</p>
+            <p>Medialane records these conditions in the same structure for each work.</p>
             <p>
-              On Medialane every work carries its license in its own record, in the same structure every time. A person understands it at a glance, and an app or
-              AI agent reads it automatically. The <TextLink href="/glossary">glossary</TextLink> explains each term.
+              People can read them on the page of the asset, and applications through the API. The <TextLink href="/glossary">glossary</TextLink> explains the terms used here.
             </p>
           </div>
         </section>
@@ -146,9 +130,9 @@ export default function LicensingPage() {
         <section className="scene-hero on-dark rounded-[2rem] p-8 sm:p-12">
           <h2 className="max-w-2xl font-display text-[1.7rem] font-semibold leading-tight sm:text-[2.2rem]">The license is part of the asset</h2>
           <p className="mt-3 max-w-2xl text-pretty text-[1.0625rem] leading-relaxed text-white/70">
-            Terms are not kept in a separate contract or on a website that can change. They are written into the asset when it is created.
+            The terms are written into the record at registration.
           </p>
-          <dl className="mt-10 grid gap-10 md:grid-cols-3">
+          <dl className="mt-10 grid gap-10 md:grid-cols-2">
             {ASSET_PROPERTIES.map((property) => (
               <div key={property.word}>
                 <dt className="font-display text-[1.6rem] font-semibold">{property.word}</dt>
@@ -161,8 +145,7 @@ export default function LicensingPage() {
 
       <Wide className="space-y-10">
         <Heading title="License presets">
-          Each asset carries one of these presets, or custom terms. Creative Commons Attribution-ShareAlike (CC BY-SA) is selected by default. Marketplaces, wallets and AI agents read the choice
-          directly from the asset.
+          An asset carries one of these presets or custom terms. Creative Commons Attribution-ShareAlike (CC BY-SA) is selected by default.
         </Heading>
         <ul className="space-y-3 md:hidden">
           {PRESETS.map((preset) => (
@@ -219,7 +202,7 @@ export default function LicensingPage() {
       </Wide>
 
       <Wide className="space-y-10">
-        <Heading title="Further terms">Beyond the preset, each asset records these terms, so a buyer or an AI agent knows exactly what the owner granted.</Heading>
+        <Heading title="Further terms">Additional terms recorded with the license.</Heading>
         <PhotoSplit image="/img/streaming-content-gamer.webp">
           <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {TERMS.map((term) => (
@@ -239,19 +222,19 @@ export default function LicensingPage() {
             image="/img/music.webp"
             tall
             title="Remixes"
-            description="Anyone can create a derivative of an asset. The derivative records its parent and, when the parent's license requires it, the original creator's attribution, so any work can be traced back through its derivatives to its origin."
+            description="A new work based on an existing one. Its record names the original and, when the license requires it, credits the creator."
           />
           <ImageCard
             image="/img/business.webp"
             tall
             title="License requests"
-            description="Anyone can propose terms and a fee to an owner. When the owner accepts, the licensed work is created for the requester. Paid commercial licenses are agreed this way, and so is permission to build on a work marked no-derivatives."
+            description="A proposal of terms and a fee, sent to the owner. When the owner accepts, the licensed work is created for the requester."
           />
           <ImageCard
             image="/img/sponsorship.webp"
             tall
             title="Sponsorship"
-            description="An owner can invite sponsorship bids on a work, or a sponsor can propose terms on any work. When a deal is accepted, the payment goes to the owner and the sponsor receives the license as an asset of its own. If the sponsor later resells it, the owner earns a royalty."
+            description="A sponsor and an owner agree terms for a work. The sponsor pays the owner and receives a license as a digital asset."
           />
         </div>
       </Wide>
@@ -259,7 +242,7 @@ export default function LicensingPage() {
 
       <NextStep
         title="Licensing for catalogs and products"
-        description="Set terms across a whole catalog on the Launchpad, or read and grant licenses from a product through the API."
+        description="License terms can be set for a whole catalog on the Launchpad, or managed through the API."
         actions={[
           { label: "Contact the team", href: "/contact" },
           { label: "Explore the API", href: "/developers" },

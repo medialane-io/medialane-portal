@@ -42,7 +42,7 @@ export function mediaWalletFundingWallet(
         result = await sponsored(signer, [intent]);
       } catch (err) {
         if (err instanceof PasskeyCancelledError) {
-          throw new FundingTransferNotSentError("You cancelled the transfer.");
+          throw new FundingTransferNotSentError("The transfer was cancelled.");
         }
         throw err;
       }
@@ -83,7 +83,7 @@ export async function connectExternalWallet(
       try {
         return stark.signatureToHexArray(await account.signMessage(typedData));
       } catch (err) {
-        if (isUserRejection(err)) throw new FundingTransferNotSentError("You declined the signature request.");
+        if (isUserRejection(err)) throw new FundingTransferNotSentError("The signature request was declined.");
         throw err;
       }
     },
@@ -93,7 +93,7 @@ export async function connectExternalWallet(
         const { transaction_hash } = await account.execute([call]);
         return { txHash: transaction_hash };
       } catch (err) {
-        if (isUserRejection(err)) throw new FundingTransferNotSentError("You declined the transfer.");
+        if (isUserRejection(err)) throw new FundingTransferNotSentError("The transfer was declined.");
         throw err;
       }
     },

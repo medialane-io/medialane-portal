@@ -63,7 +63,7 @@ export function CheckoutPanel({
         amountUsdc: topUpUsdcFor(shortfall > 0 ? shortfall : quote.total),
       });
       if (funded.status !== "SETTLED") {
-        throw new Error("Your payment is on chain and will be credited shortly. Pay with credits once it lands.");
+        throw new Error("The payment was sent and will be credited shortly. Pay with credits once it arrives.");
       }
       onPaid(await client.checkoutFromWallet(run.id, funded.intentId));
     } catch (e) {
@@ -77,7 +77,7 @@ export function CheckoutPanel({
     <section className="space-y-5 rounded-2xl bg-muted/40 p-6">
       <div>
         <h2 className="text-lg font-semibold">Checkout for {size}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">You pay once for the service. Credits it does not use come back to your balance.</p>
+        <p className="mt-1 text-sm text-muted-foreground">The service is paid once. Unused credits return to the balance.</p>
       </div>
 
       <dl className="space-y-2 text-sm">
@@ -92,7 +92,7 @@ export function CheckoutPanel({
           <dd className="tabular-nums">{quote.total.toLocaleString()} credits</dd>
         </div>
         <div className="flex justify-between gap-4 text-muted-foreground">
-          <dt>Your credits</dt>
+          <dt>Available credits</dt>
           <dd className="tabular-nums">{balance === undefined ? "Loading" : balance.toLocaleString()}</dd>
         </div>
       </dl>
@@ -104,7 +104,7 @@ export function CheckoutPanel({
         </Button>
         <Button variant="soft" onClick={payFromWallet} disabled={busy !== null || !signer}>
           {busy === "wallet" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-          {shortfall > 0 ? "Pay the difference from your wallet" : "Pay from your wallet"}
+          {shortfall > 0 ? "Pay the difference from the wallet" : "Pay from the wallet"}
         </Button>
       </div>
 

@@ -3,8 +3,7 @@ import {
   Home, Zap, Briefcase, Database, Ticket, Award,
   KeyRound, Wallet, Settings, Smartphone, ShieldCheck,
   BookOpen, FileText, ScrollText, Tag, Mail,
-  Globe, LayoutGrid, Code2, Bot, Server,
-  Search, Coins, Scale, Fingerprint, BrainCircuit, Boxes, BookA,
+  Globe, LayoutGrid, Code2, Bot,   Search, Coins, Scale, Fingerprint, BrainCircuit, Boxes, BookA,
 } from "lucide-react";
 
 export const NAV_COMMANDS: NavCommandGroup[] = [
@@ -22,10 +21,10 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
       { id: "tokenization-nav",   label: "Tokenization",         icon: Boxes,        href: "/tokenization",   keywords: ["register", "asset", "mint", "catalog"] },
       { id: "ip-protection-nav",  label: "IP protection",        icon: Fingerprint,  href: "/ip-protection",  keywords: ["copyright", "berne", "authorship", "evidence"] },
       { id: "licensing-nav",      label: "Content licensing",    icon: Scale,        href: "/licensing",      keywords: ["license", "creative commons", "remix", "sponsorship"] },
-      { id: "ai-data-nav",        label: "Data for AI training", icon: BrainCircuit, href: "/ai-data",        keywords: ["ai", "dataset", "training", "policy"] },
+      { id: "ai-data-nav",        label: "Data for AI training", icon: BrainCircuit, href: "/ai-data",        keywords: ["ai", "data", "training", "policy"] },
       { id: "monetization-nav",   label: "Monetization",         icon: Coins,        href: "/monetization",   keywords: ["marketplace", "sell", "royalties", "editions", "drops"] },
-      { id: "global-markets-nav", label: "Global markets",       icon: Globe,        href: "/global-markets", keywords: ["onchain", "digital assets", "marketplace", "trade", "censorship resistant"] },
-      { id: "services-nav",       label: "All services",         icon: LayoutGrid,   href: "/services",       keywords: ["registry", "standard", "actions"] },
+      { id: "global-markets-nav", label: "Global markets",       icon: Globe,        href: "/global-markets", keywords: ["digital assets", "marketplace", "buy", "sell"] },
+      { id: "services-nav",       label: "All services",         icon: LayoutGrid,   href: "/services",       keywords: ["catalog", "tickets", "memberships", "certificates"] },
     ],
   },
   {
@@ -46,7 +45,6 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
   {
     heading: "Medialane",
     items: [
-      { id: "infrastructure-nav", label: "Open infrastructure", icon: Server, href: "/infrastructure", keywords: ["services", "api", "protocols", "open source", "dao"] },
       { id: "lookup-nav",         label: "Look up an asset",    icon: Search, href: "/lookup",         keywords: ["verify", "check", "license", "record"] },
       { id: "contact-nav",        label: "Contact",             icon: Mail,   href: "/contact",        keywords: ["talk", "partnership", "integration", "email"] },
     ],

@@ -33,7 +33,7 @@ export class InsufficientFundsError extends FundingTransferNotSentError {
   ) {
     super(
       symbol
-        ? `Not enough ${symbol} in this wallet. You have ${have} ${symbol} and this top-up is ${amount} ${symbol}.`
+        ? `Not enough ${symbol} in this wallet. The balance is ${have} ${symbol} and this top-up is ${amount} ${symbol}.`
         : "Not enough funds in this wallet for this top-up.",
     );
     this.name = "InsufficientFundsError";
@@ -41,7 +41,7 @@ export class InsufficientFundsError extends FundingTransferNotSentError {
 }
 
 export function insufficientFundsCopy(err: InsufficientFundsError, where: string): { title: string; body: string } {
-  const next = "lower the amount, or pay with another token.";
+  const next = "lower the amount, or pay with another currency.";
   if (!err.symbol) {
     return { title: `Not enough funds in ${where}`, body: `Add funds to it, ${next}` };
   }
@@ -53,7 +53,7 @@ export function insufficientFundsCopy(err: InsufficientFundsError, where: string
   }
   return {
     title: `Not enough ${err.symbol} in ${where}`,
-    body: `You have ${err.have} ${err.symbol} and this top-up is ${err.amount} ${err.symbol}. Add more, ${next}`,
+    body: `The balance is ${err.have} ${err.symbol} and this top-up is ${err.amount} ${err.symbol}. Add more, ${next}`,
   };
 }
 

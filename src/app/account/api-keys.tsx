@@ -10,7 +10,7 @@ import { useKeyConfirmation } from "@/hooks/use-key-confirmation";
 import { getMedialaneClient } from "@/lib/medialane-client";
 import { MedialaneApiError } from "@medialane/sdk";
 
-const NOT_CONFIRMED = "We could not confirm it is you. Please try again.";
+const NOT_CONFIRMED = "The confirmation did not go through. Please try again.";
 const REPLACE_WARNING =
   "Replacing the key stops the current key working right away. Anything that uses it must be updated with the new key. Continue?";
 
@@ -67,7 +67,7 @@ export function ApiKeys() {
         <div>
           <h2 className="text-lg font-semibold">API key</h2>
           <p className="text-sm text-muted-foreground">
-            Your key identifies you to Medialane. Every request made with it is paid from this account&apos;s credits.
+            The key identifies this account to Medialane. Requests made with it are paid from this account&apos;s credits.
             An account has one key.
           </p>
         </div>
@@ -79,7 +79,7 @@ export function ApiKeys() {
       {plaintext ? (
         <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 space-y-2">
           <p className="text-sm font-medium">Copy this now. It is not shown again.</p>
-          <p className="text-sm text-muted-foreground">Keep it secret: anyone who has it can spend your credits.</p>
+          <p className="text-sm text-muted-foreground">Keep it secret: anyone who has it can spend the credits of this account.</p>
           <div className="flex items-center gap-2">
             <code className="flex-1 break-all rounded-lg bg-background px-3 py-2 font-mono text-xs">
               {plaintext}

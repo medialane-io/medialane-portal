@@ -15,8 +15,7 @@ export function MissingKeyNotice({ returnTo }: { returnTo: string }) {
   return (
     <div className="mt-5 flex flex-col items-center gap-3">
       <p className="max-w-sm text-sm text-muted-foreground">
-        This device doesn&apos;t hold your account&apos;s key yet. Approve it from a device you already use, or
-        restore the key with your recovery key.
+        This device doesn&apos;t hold the account key yet. Approve it from a device already in use, or restore the key with the recovery key.
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         <Button asChild>

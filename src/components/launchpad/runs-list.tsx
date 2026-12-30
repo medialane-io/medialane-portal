@@ -26,7 +26,7 @@ export function RunsList() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold">Your services</h2>
+      <h2 className="text-lg font-semibold">Launchpad activity</h2>
       <ul className="divide-y divide-border rounded-2xl bg-muted/40">
         {runs.map((run) => {
           const service = launchpadServiceFor(run.service)!;
