@@ -174,15 +174,27 @@ export default function TokenizationPage() {
       <Wide>
         <div className="grid gap-12 md:grid-cols-2 md:gap-20">
           <section className="space-y-4">
-            <h2 className="font-display text-[1.7rem] font-semibold leading-tight text-foreground sm:text-[2rem]">Open format</h2>
+            <h2 className="font-display text-[1.7rem] font-semibold leading-tight text-foreground sm:text-[2rem]">Open standards</h2>
             <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">
-              Assets can also be listed on other compatible marketplaces.
+              Assets follow ERC-721 for unique works and ERC-1155 for editions, the formats that marketplaces, wallets and explorers already read.
             </p>
           </section>
           <section className="space-y-4">
             <h2 className="font-display text-[1.7rem] font-semibold leading-tight text-foreground sm:text-[2rem]">Ownership</h2>
             <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">
-              The asset is created in the owner&apos;s account, inside a collection the owner controls. The owner decides how it is used.
+              The asset is created in the owner&apos;s wallet, inside a collection the owner controls.
+            </p>
+          </section>
+          <section className="space-y-4">
+            <h2 className="font-display text-[1.7rem] font-semibold leading-tight text-foreground sm:text-[2rem]">Decentralized storage</h2>
+            <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">
+              The file and its details are kept on decentralized storage, at an address derived from their content.
+            </p>
+          </section>
+          <section className="space-y-4">
+            <h2 className="font-display text-[1.7rem] font-semibold leading-tight text-foreground sm:text-[2rem]">Public blockchain</h2>
+            <p className="text-pretty text-[1.0625rem] leading-relaxed text-foreground/70">
+              Ownership and the registration date are recorded on a public blockchain, timestamped by the network.
             </p>
           </section>
         </div>

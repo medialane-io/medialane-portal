@@ -72,7 +72,11 @@ const GROUPS: { title: string; terms: Term[] }[] = [
     title: "Accounts and records",
     terms: [
       { term: "Account", meaning: "The place where a person or company holds digital assets and approves actions on them." },
-      { term: "Public record", meaning: "An entry open to the public, such as the record of a registered work." },
+      { term: "Public record", meaning: "An entry on a public blockchain, open for anyone to read." },
+      { term: "Decentralized storage", meaning: "A network of independent computers that keeps files at an address derived from their content." },
+      { term: "Atomic settlement", meaning: "An exchange in which payment and ownership transfer together, in a single transaction." },
+      { term: "Self-custody", meaning: "Assets and payments held in the owner's own wallet." },
+      { term: "Censorship resistance", meaning: "The strength of a record kept on an open network shared by many participants." },
       { term: "Personal asset", meaning: "An asset that stays with the person it was issued to, such as a certificate." },
     ],
   },

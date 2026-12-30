@@ -52,8 +52,8 @@ const USES = [
 
 const RECORD: { title: string; description: ReactNode }[] = [
   {
-    title: "A public record",
-    description: "The record of a work is open to the public.",
+    title: "Decentralized records",
+    description: "The record is kept on a public blockchain and on decentralized storage, and remains readable independently of Medialane.",
   },
   {
     title: "Terms fixed at creation",
@@ -91,7 +91,7 @@ const QUESTIONS = [
     question: "What does registration cost?",
     answer: (
       <p>
-        Launchpad and API services are paid with credits, at $0.01 each. The price of each step is on <TextLink href="/pricing">Pricing</TextLink>.
+        Registration runs on Mediolano, an independent protocol aligned with the Berne Convention and free to use. Launchpad and API services are paid with credits, at $0.01 each. The price of each step is on <TextLink href="/pricing">Pricing</TextLink>.
       </p>
     ),
   },

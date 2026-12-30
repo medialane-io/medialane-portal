@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Handshake, Layers, ShoppingBag, Ticket, Users } from "lucide-react";
+import { Coins, Handshake, Layers, ShoppingBag, Ticket, Users } from "lucide-react";
 import { Heading } from "@/components/site/content";
 import { AsideHeader, Band, NextStep, Page, PhotoSplit, Questions, Wide } from "@/components/site/visuals";
-import { SaleSplit } from "./visuals";
+import { SaleSplit, SettlementLanes } from "./visuals";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
 
 const title = "Monetization";
@@ -47,12 +47,18 @@ const WAYS = [
     title: "Licenses and sponsorship",
     description: "Paid licenses agreed with the owner, and sponsorships in exchange for a license.",
   },
+  {
+    icon: Coins,
+    hue: "blue" as const,
+    title: "Creator coins",
+    description: "Coins with a fixed supply and permanently locked liquidity.",
+  },
 ];
 
 const QUESTIONS = [
   {
     question: "When does the owner receive the payment?",
-    answer: <p>When the asset goes to the buyer.</p>,
+    answer: <p>In the same transaction that delivers the asset to the buyer.</p>,
   },
   {
     question: "Which currencies are accepted?",
@@ -68,7 +74,7 @@ const QUESTIONS = [
   },
   {
     question: "Where else can works be listed?",
-    answer: <p>Assets use an open format, and owners can list them on other compatible marketplaces.</p>,
+    answer: <p>Assets follow open standards, so owners can list them on other marketplaces and hold them in any compatible wallet.</p>,
   },
 ];
 
@@ -109,10 +115,15 @@ export default function MonetizationPage() {
         </ul>
       </Wide>
 
+      <Wide className="space-y-10">
+        <Heading title="Atomic settlement">Payment and ownership transfer together, in a single transaction.</Heading>
+        <SettlementLanes />
+      </Wide>
+
       <Band
         title="Fees"
         hue="orange"
-        description={<p>Monetization services in the Medialane apps have a 1% fee, which goes to the Creators Fund.</p>}
+        description={<p>The smart contracts are free to use. Monetization services in the Medialane apps have a 1% fee, which goes to the Creators Fund.</p>}
       />
 
       <Wide>

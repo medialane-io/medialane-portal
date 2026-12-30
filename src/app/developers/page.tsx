@@ -5,11 +5,11 @@ import { AsideHeader, NextStep, Page, PhotoSplit, Wide } from "@/components/site
 import { CREATE_LISTING, LIST_COLLECTIONS, READ_ASSET } from "@/lib/code-samples";
 import { apiStatus } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { CONSUMER_APP_URL, DOCS_URL, WORDPRESS_PLUGIN_URL } from "@/lib/site";
+import { CONSUMER_APP_URL, DAPP_URL, DOCS_URL, WORDPRESS_PLUGIN_URL } from "@/lib/site";
 
 const title = "Developers";
 const description =
-  "Registration and licensing of creative work inside other products, with a public API and a TypeScript SDK.";
+  "Registration and licensing of creative work inside other products, with a public API and an open-source TypeScript SDK.";
 
 export const metadata: Metadata = {
   title,
@@ -17,6 +17,25 @@ export const metadata: Metadata = {
   alternates: canonical("/developers"),
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane for developers" }),
 };
+
+const REGISTRY = [
+  {
+    label: "TypeScript",
+    code: `import { listServices } from "@medialane/sdk";
+
+const services = listServices();`,
+  },
+  {
+    label: "Entry",
+    code: `{
+  "id": "certificate-emission",
+  "displayName": "Certificate Emission",
+  "standard": "ERC721",
+  "provenance": "MEDIALANE",
+  "capabilities": ["mint", "airdrop"]
+}`,
+  },
+];
 
 const BUILDS = [
   { title: "Content management", uses: "Uploads, Actions, Assets", description: "Registration of articles and media with their license, from a CMS or a digital asset manager." },
@@ -29,6 +48,7 @@ const BUILDS = [
 
 const BUILT_ON = [
   { title: "medialane.io", href: CONSUMER_APP_URL, description: "The Medialane app for creators and buyers." },
+  { title: "Medialane Dapp", href: DAPP_URL, description: "The permissionless app, for people who use their own wallet." },
   {
     title: "WordPress plugin",
     href: WORDPRESS_PLUGIN_URL,
@@ -43,16 +63,16 @@ const BUILT_ON = [
 
 
 const AREAS = [
-  { title: "Assets", description: "Each asset with its details, license, AI policy and owner, and whether an account holds it." },
+  { title: "Assets", description: "Each asset with its details, license, AI policy and owner, and whether a wallet holds it." },
   { title: "Collections", description: "Collections with their supply, owner and the service that created them." },
   { title: "Orders", description: "Listings and offers, open and filled, with their prices and currencies." },
   { title: "Activity", description: "New assets, transfers, sales and offers, by asset, collection or account." },
   { title: "Search", description: "Assets, collections and creators found by name." },
   { title: "Creator profiles", description: "The profile of a creator and the works they created." },
-  { title: "Actions", description: "Listings, offers, purchases, cancellations, new assets and new collections, prepared for the owner to sign." },
-  { title: "Uploads", description: "Files and details stored before an asset is created." },
+  { title: "Actions", description: "Listings, offers, purchases, cancellations, new assets and new collections, prepared for the owner's wallet to sign." },
+  { title: "Uploads", description: "Files and details stored on IPFS, a decentralized storage network." },
   { title: "Remix and licensing", description: "Derivatives with their lineage, and license requests between owners and requesters." },
-  { title: "Releases and sponsorship", description: "Timed releases and sponsorship deals, with their sales and offers." },
+  { title: "Releases, coins and sponsorship", description: "Timed releases, creator coins and sponsorship deals, with their activity." },
 ];
 
 export default async function DevelopersPage() {
@@ -123,6 +143,20 @@ export default async function DevelopersPage() {
               <p>The API prepares each action and the owner signs it. Offers, purchases and new assets follow the same steps as this listing.</p>
             </Text>
             <CodeSample samples={CREATE_LISTING} />
+          </div>
+        </Split>
+      </Wide>
+
+      <Wide>
+        <Split title="Service registry">
+          <div className="space-y-8">
+            <Text>
+              <p>
+                The open-source SDK lists each Medialane service with its token standard and the actions it supports. The services are described on{" "}
+                <TextLink href="/services">Services</TextLink>.
+              </p>
+            </Text>
+            <CodeSample samples={REGISTRY} />
           </div>
         </Split>
       </Wide>

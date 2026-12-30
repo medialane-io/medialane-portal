@@ -50,7 +50,6 @@ const nextConfig: NextConfig = {
       { source: "/privacy",        destination: "https://docs.medialane.io/guidelines/privacy",        permanent: true },
       { source: "/platform", destination: "/", permanent: true },
       { source: "/business", destination: "/", permanent: true },
-      { source: "/infrastructure", destination: "/launchpad", permanent: true },
       { source: "/questions", destination: "/", permanent: true },
       { source: "/partners", destination: "/developers", permanent: true },
       { source: "/services/ip", destination: "/ip-protection", permanent: true },

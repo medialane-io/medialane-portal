@@ -70,8 +70,16 @@ const ASSET_PROPERTIES = [
     text: "The license is part of the asset's record and stays with it after a transfer.",
   },
   {
-    word: "Permanent",
-    text: "A buyer reads the terms the owner set at registration.",
+    word: "Immutable",
+    text: "The terms stay as the owner set them at registration.",
+  },
+  {
+    word: "Decentralized",
+    text: "Terms and ownership are kept on decentralized storage and a public blockchain.",
+  },
+  {
+    word: "Machine-readable",
+    text: "People, marketplaces and AI agents read the same terms.",
   },
 ];
 
