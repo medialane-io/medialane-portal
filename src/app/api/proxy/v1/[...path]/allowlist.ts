@@ -1,20 +1,17 @@
-export const ALLOW: Record<string, RegExp[]> = {
+import { MEDIA_WALLET_ALLOW, extendAllow } from "@medialane/sdk";
+
+const PORTAL_ROUTES: Record<string, RegExp[]> = {
   GET: [
     /^portal\/me$/,
     /^portal\/keys$/,
     /^portal\/credits\/history$/,
-    /^credits\/brl-price$/,
     /^portal\/funding\/methods$/,
     /^portal\/funding\/[^/]+$/,
     /^prices$/,
     /^pricing$/,
     /^collections$/,
-    /^auth\/email\/exists$/,
-    /^users\/me$/,
-    /^users\/me\/wallet\/recovery$/,
     /^tokens\/owned\/[^/]+$/,
     /^activities\/[^/]+$/,
-    /^wallet-activity$/,
     /^portal\/runs$/,
     /^portal\/runs\/[^/]+$/,
     /^portal\/runs\/[^/]+\/batches\/[^/]+$/,
@@ -22,16 +19,10 @@ export const ALLOW: Record<string, RegExp[]> = {
 
   POST: [
     /^rpc$/,
-    /^paymaster\/(invoke|deploy)\/(build|execute)$/,
     /^intents\/(transfer-token|funding-transfer|wallet-manage)$/,
-    /^auth\/email\/(request-code|verify-code)$/,
     /^auth\/siws\/nonce$/,
     /^users\/me$/,
-    /^users\/me\/(email|wallet|wallet\/recover-with-key)$/,
-    /^users\/me\/support$/,
-    /^users\/me\/wallet\/recovery(\/complete)?$/,
     /^portal\/keys$/,
-    /^credits\/orders$/,
     /^portal\/funding$/,
     /^portal\/funding\/[^/]+\/(challenge|authorize|submit|cancel)$/,
     /^portal\/runs$/,
@@ -49,6 +40,8 @@ export const ALLOW: Record<string, RegExp[]> = {
 
   DELETE: [/^portal\/keys\/[^/]+$/],
 };
+
+export const ALLOW = extendAllow(MEDIA_WALLET_ALLOW, PORTAL_ROUTES);
 
 export function isPathAllowed(method: string, path: string): boolean {
   return (ALLOW[method.toUpperCase()] ?? []).some((re) => re.test(path));
