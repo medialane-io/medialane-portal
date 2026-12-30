@@ -22,17 +22,17 @@ const RUN_ACTIONS: [label: string, actions: string[]][] = [
   ["Create a collection", ["intent:create-collection", ...TRANSACTION]],
   ["Create a ticket type", ["intent:create-tier", ...TRANSACTION]],
   ["Store a file", ["metadata:upload-file"]],
-  ["Store an item's metadata", ["metadata:upload-json"]],
+  ["Store an item's details", ["metadata:upload-json"]],
   ["Create an item", ["intent:mint"]],
   ["Send an asset to a recipient", ["issuance:emission"]],
-  ["Create a wallet for a new recipient", NEW_WALLET],
-  ["Transaction for each batch of up to 25", TRANSACTION],
+  ["Create an account for a new recipient", NEW_WALLET],
+  ["Processing for each batch of up to 25", TRANSACTION],
 ];
 
 const API_ACTIONS: [label: string, actions: string[]][] = [
   ["Read or query", ["read"]],
-  ["Deploy a coin", ["intent:create-coin"]],
-  ["Launch a coin on Ekubo", ["intent:launch-coin"]],
+  ["Create a coin", ["intent:create-coin"]],
+  ["Launch a coin", ["intent:launch-coin"]],
   ["List an asset for sale", ["intent:listing"]],
   ["Make an offer", ["intent:offer"]],
   ["Cancel an order", ["intent:cancel"]],

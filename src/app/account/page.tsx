@@ -4,7 +4,7 @@ import { AccountContent } from "./account-content";
 
 export const metadata: Metadata = {
   title: "Account",
-  description: "Your credits, your API key, and what you have spent.",
+  description: "Credits, API key and spending.",
   alternates: canonical("/account"),
 };
 

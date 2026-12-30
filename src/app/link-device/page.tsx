@@ -5,7 +5,7 @@ import { LinkDeviceContent } from "./link-device-content";
 
 export const metadata: Metadata = {
   title: "Add this device",
-  description: "Approve this device from one you already use, so it can sign for your account.",
+  description: "Approval of this device from one already in use, so it can sign for the account.",
   alternates: canonical("/link-device"),
   robots: { index: false, follow: false },
 };

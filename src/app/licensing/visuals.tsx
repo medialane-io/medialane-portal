@@ -3,7 +3,7 @@
 const SHEET: { term: string; options: string[]; selected: number }[] = [
   { term: "Commercial use", options: ["Yes", "No"], selected: 0 },
   { term: "Adaptations", options: ["Allowed", "Share-Alike", "Not allowed"], selected: 1 },
-  { term: "Credit", options: ["Required", "Not required"], selected: 0 },
+  { term: "Credit", options: ["Required", "Optional"], selected: 0 },
   { term: "Territory", options: ["Worldwide", "By region"], selected: 0 },
   { term: "AI policy", options: ["Allowed", "Training Only", "Not Allowed"], selected: 0 },
 ];
@@ -36,7 +36,7 @@ export function TermSheet() {
           </div>
         ))}
       </dl>
-      <p className="mt-7 rounded-2xl bg-[hsl(var(--brand-purple)/0.08)] px-4 py-3 text-sm text-foreground/75">Royalty on every resale, set by the owner.</p>
+      <p className="mt-7 rounded-2xl bg-[hsl(var(--brand-purple)/0.08)] px-4 py-3 text-sm text-foreground/75">Resale royalty, set by the owner.</p>
     </figure>
   );
 }

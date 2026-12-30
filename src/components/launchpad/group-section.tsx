@@ -109,7 +109,7 @@ export function GroupSection({
             {group.linkProblem ? (
               <p className="text-xs text-destructive">{group.linkProblem}</p>
             ) : (
-              <p className="text-xs text-muted-foreground">Defaults to your Medialane account page.</p>
+              <p className="text-xs text-muted-foreground">Defaults to the Medialane account page.</p>
             )}
           </Field>
         </div>

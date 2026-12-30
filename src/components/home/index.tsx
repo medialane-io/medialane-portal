@@ -25,32 +25,39 @@ import { BERNE_COUNTRIES } from "@/lib/site";
 
 export const HOME_TITLE = "Programmable IP provider";
 const HOME_LEAD =
-  "Prove who owns creative work and data, set its license, and get paid for it. Through ready-made apps, or one API for products and AI agents.";
+  "Registration and licensing for creative work, available in the Medialane apps and through an API.";
 
 export const HOME_DESCRIPTION =
-  "Programmable IP is intellectual property whose license terms are recorded with the work, in a form software reads and acts on. An application can read who created a work and what its license allows, then buy the work or a license to it, with payment going directly to the owner.";
+  "Programmable IP is intellectual property with its license terms recorded in a form software can read. An application can see who created a work and what its license allows, then buy the work or request a license from the owner.";
 
 const OUTCOMES: { icon: LucideIcon; hue: Hue; title: string; href: string; description: string }[] = [
   {
     icon: Fingerprint,
     hue: "blue",
-    title: "Prove authorship",
+    title: "Authorship records",
     href: "/ip-protection",
-    description: "Every work gets a permanent, public record of who created it and when, which anyone can check and no one can alter.",
+    description: "A public, dated record of the creator of each work.",
   },
   {
     icon: Scale,
     hue: "purple",
-    title: "Set the terms",
+    title: "License terms",
     href: "/licensing",
-    description: "Choose how each work may be used, commercially, in remixes or by AI, in a license that people and software can read.",
+    description: "Conditions for commercial use and adaptations, readable by people and software.",
+  },
+  {
+    icon: Bot,
+    hue: "maeve",
+    title: "AI policy",
+    href: "/ai-data",
+    description: "A statement of the AI uses the owner allows, recorded with the work.",
   },
   {
     icon: CircleDollarSign,
     hue: "rose",
-    title: "Get paid",
+    title: "Monetization",
     href: "/monetization",
-    description: "Sell works, editions, memberships, tickets and licenses. Payment goes straight to the owner, with a royalty on every resale.",
+    description: "Services such as memberships and licensing.",
   },
 ];
 
@@ -59,37 +66,37 @@ const INDUSTRIES = [
     icon: Newspaper,
     hue: "blue" as const,
     title: "Media and publishing",
-    description: "Register articles, photographs and video with their license, and sell reuse rights directly. The Tokenize & Protect plugin for WordPress registers every post as it is published.",
+    description: "Registration of articles and photographs with their license. A WordPress plugin registers posts from the editor.",
   },
   {
     icon: Music,
     hue: "purple" as const,
     title: "Music, events and entertainment",
-    description: "Labels, studios and promoters release limited editions, sell memberships and event tickets, and receive a royalty each time a work is resold.",
+    description: "Limited editions and memberships for labels and studios, and tickets for event promoters.",
   },
   {
     icon: Landmark,
     hue: "maeve" as const,
     title: "Institutions and education",
-    description: "Register archives and collections with each object's author, date and terms, and issue certificates anyone can verify.",
+    description: "Registration of archives with the author and date of each object, and certificates with a public record.",
   },
   {
     icon: Bot,
     hue: "rose" as const,
-    title: "AI and data companies",
-    description: "Source training data whose origin and AI permissions are documented item by item, or license proprietary datasets.",
+    title: "AI companies",
+    description: "Licensed works for AI training, with the origin and permissions of each item.",
   },
   {
     icon: Briefcase,
     hue: "orange" as const,
     title: "Agencies and studios",
-    description: "Document who created each deliverable and under which license it was handed over, and offer Medialane services to clients.",
+    description: "A record of the creator and license of each deliverable, for studios and their clients.",
   },
   {
     icon: Code,
     hue: "blue" as const,
     title: "Platforms and developers",
-    description: "Add registration, licensing and sales to any product through one API, without building or running smart contracts.",
+    description: "Registration and licensing inside an existing product, through an API.",
   },
 ];
 
@@ -100,49 +107,49 @@ const SERVICES: { icon: LucideIcon; hue: Hue; title: string; href: string; descr
     title: "Tokenization",
     href: "/tokenization",
     description:
-      "Register any work, from images, audio and video to documents and datasets, as a digital asset with its author, date and license on permanent record. Assets follow open standards, so other marketplaces and wallets display them.",
+      "Registration of a work as a digital asset, with a public record.",
   },
   {
     icon: ShieldCheck,
     hue: "rose",
     title: "IP protection",
     href: "/ip-protection",
-    description: `Copyright applies automatically in ${BERNE_COUNTRIES} countries. A Medialane record adds public, timestamped evidence of who created a work and when.`,
+    description: `Public, dated evidence of the creator of a work, alongside the copyright that applies in ${BERNE_COUNTRIES} countries.`,
   },
   {
     icon: Scale,
     hue: "purple",
     title: "Content licensing",
     href: "/licensing",
-    description: "A license on every work, from Creative Commons to all rights reserved, plus paid licenses and sponsorships agreed directly with buyers.",
+    description: "Standard licenses such as Creative Commons, and paid licenses agreed with the owner.",
   },
   {
     icon: Bot,
     hue: "maeve",
     title: "Data for AI training",
     href: "/ai-data",
-    description: "Each work states whether AI may use it. AI teams get data with a traceable origin and clear permissions.",
+    description: "Works with a recorded AI policy and a traceable origin.",
   },
   {
     icon: CircleDollarSign,
     hue: "orange",
     title: "Monetization",
     href: "/monetization",
-    description: "Sales, editions, drops, memberships, tickets, sponsorships and creator coins, paid in stablecoins or crypto, straight to the owner.",
+    description: "Listings, limited editions, memberships and sponsorships, with payment from the buyer to the owner.",
   },
   {
     icon: Globe,
     hue: "blue",
     title: "Global markets",
     href: "/global-markets",
-    description: "Reach buyers in every country, around the clock, on open markets that no intermediary can close.",
+    description: "An online marketplace for registered works, open to international buyers.",
   },
   {
     icon: Rocket,
     hue: "purple",
     title: "Launchpad for digital assets",
     href: "/launchpad",
-    description: "Register a whole catalog, or send tickets and certificates to a list of recipients, from the portal in a few steps.",
+    description: "Registration of whole catalogs, and delivery of tickets and certificates to a list of recipients.",
   },
 ];
 
@@ -151,13 +158,20 @@ export async function HomePage() {
   const totals = figures
     ? [
         { value: figures.collections.toLocaleString("en-US"), label: "collections" },
-        { value: figures.assets.toLocaleString("en-US"), label: "assets registered" },
+        { value: figures.assets.toLocaleString("en-US"), label: "assets" },
       ]
     : [];
 
   return (
     <Page>
-      <SceneHero title={HOME_TITLE} description={HOME_LEAD}>
+      <SceneHero
+        title={HOME_TITLE}
+        description={HOME_LEAD}
+        actions={[
+          { label: "Explore the services", href: "/services" },
+          { label: "Contact the team", href: "/contact" },
+        ]}
+      >
         {totals.length ? (
           <dl aria-label="Medialane today" className="flex justify-center gap-12 sm:gap-20">
             {totals.map((item) => (
@@ -173,23 +187,21 @@ export async function HomePage() {
       <Wide>
         <PhotoSplit image="/img/creator-intellectual-property-tokenization-medialane.webp">
           <h2 className="text-balance font-display text-[2rem] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[2.75rem]">
-            Programmable IP writes the terms of a work into the work itself.
+            Programmable IP keeps the terms of a work with the work.
           </h2>
           <div className="mt-8 space-y-5 text-pretty text-[1.0625rem] leading-relaxed text-foreground/70 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/25 [&_a]:underline-offset-4">
             <p>
-              Today the rights to a photo, a song or a dataset live in contracts, emails and spreadsheets. Software cannot read them, so works get copied without
-              credit and licensing takes weeks.
+              A programmable license records the rights to a photo or a song in a form that people and applications can read.
             </p>
             <p>
-              With programmable IP, anyone, and any application or AI agent, can see who created a work, when, and what its license allows, then buy the work or a
-              license to it with payment going straight to the owner. The <TextLink href="/glossary">glossary</TextLink> explains every term.
+              People and applications can read the license of a work, and send a purchase or a license request to its owner. The <TextLink href="/glossary">glossary</TextLink> explains the terms used here.
             </p>
           </div>
         </PhotoSplit>
       </Wide>
 
       <Wide>
-        <ul className="grid overflow-hidden rounded-[2rem] md:grid-cols-3">
+        <ul className="grid overflow-hidden rounded-[2rem] sm:grid-cols-2 lg:grid-cols-4">
           {OUTCOMES.map((outcome) => (
             <li key={outcome.title} style={{ background: `hsl(var(--brand-${outcome.hue}))` }} className="flex flex-col gap-4 p-8 text-white sm:p-10">
               <outcome.icon aria-hidden className="h-8 w-8" strokeWidth={1.8} />
@@ -203,7 +215,7 @@ export async function HomePage() {
       </Wide>
 
       <Wide className="space-y-12">
-        <Heading title="Sectors">Businesses of every size, institutions, independent professionals, developers and AI agents that work with content and data.</Heading>
+        <Heading title="Sectors">Examples of organizations that work with creative content.</Heading>
         <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {INDUSTRIES.map((sector) => (
             <li key={sector.title}>
@@ -216,19 +228,18 @@ export async function HomePage() {
       </Wide>
 
       <Band
-        title="One record, carried by the work"
+        title="The record of a work"
         hue="purple"
         description={
           <p>
-            When a work is registered, its record is written once and never changes: the title, the file, the creator, the date, the license and the AI policy.
-            It is stored on decentralized networks, outside Medialane&apos;s servers, and goes with the work wherever it is sold or shared.
+            Registration creates a permanent record with the title, file, creator, date, license and AI policy of a work. The record stays with the work when it is transferred or shared.
           </p>
         }
         aside={<RecordSpecimen />}
       />
 
       <Wide className="space-y-12">
-        <Heading title="Services">Everything Medialane offers, each available in the apps and through the API.</Heading>
+        <Heading title="Services">Available in the Medialane apps and through the API.</Heading>
         <ul className="grid gap-x-16 gap-y-9 md:grid-cols-2">
           {SERVICES.map((service) => (
             <li key={service.title} className="grid grid-cols-[0.875rem_minmax(0,1fr)] gap-4">
@@ -250,13 +261,11 @@ export async function HomePage() {
             <Heading title="For developers and AI agents" />
             <Text>
               <p>
-                Everything above is available through one public API and an open-source TypeScript SDK. A product can register works, read licenses and
-                sell assets without building contracts of its own, paying per call with credits.
+                The services are available through a public API and a TypeScript SDK. A product can register works and read their licenses, and pays per call with credits.
               </p>
-              <p>AI agents use the same API with their own account, read the terms of every work before using it, and pay for what they use.</p>
+              <p>AI agents use the same API with an account of their own.</p>
               <p>
-                <TextLink href="/developers">For developers</TextLink> · <TextLink href="/agents">For AI agents</TextLink> ·{" "}
-                <TextLink href="/infrastructure">Open infrastructure</TextLink>
+                <TextLink href="/developers">For developers</TextLink> · <TextLink href="/agents">For AI agents</TextLink>
               </p>
             </Text>
           </div>
@@ -266,7 +275,7 @@ export async function HomePage() {
 
       <NextStep
         title="Medialane for business and developers"
-        description="The Launchpad for catalogs, events and certificates, one API for products and AI agents, and a team to plan each integration."
+        description="The team can help plan a catalog registration or an API integration."
         actions={[
           { label: "Contact the team", href: "/contact" },
           { label: "Explore the API", href: "/developers" },

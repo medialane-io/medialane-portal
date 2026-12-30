@@ -26,7 +26,7 @@ export default function RecoverPage() {
           >
             <p className="text-sm font-semibold">I still have another device</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Approve this one from a phone or browser you already use.
+              Approve this one from a phone or browser already in use.
             </p>
           </Link>
           <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
@@ -36,7 +36,7 @@ export default function RecoverPage() {
         </>
       ) : (
         <div className="flex flex-col items-start gap-3">
-          <p className="text-sm text-muted-foreground">Sign in first, so the key can be matched to your account.</p>
+          <p className="text-sm text-muted-foreground">Sign in first, so the key can be matched to the account.</p>
           <Button asChild>
             <Link href="/connect?redirect_url=/recover">Sign in</Link>
           </Button>

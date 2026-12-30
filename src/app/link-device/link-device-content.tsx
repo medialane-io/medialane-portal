@@ -60,7 +60,7 @@ export function LinkDeviceContent() {
       const account = parseAccountAddress(address);
       const approved = await mediaWallet.isOwnerOf(account, pending.ownerPubKey);
       if (!approved) {
-        setError("This device has not been approved yet. Approve it on your other device, then try again.");
+        setError("This device has not been approved yet. Approve it on the other device, then try again.");
         setStep("share");
         return;
       }
@@ -84,15 +84,14 @@ export function LinkDeviceContent() {
         <CardHeader>
           <CardTitle>Use this account here</CardTitle>
           <CardDescription>
-            Your wallet stays on the devices that hold its key. Approve this one from a device where you
-            are already signed in, and it will sign for itself from then on.
+            The wallet stays on the devices that hold its key. Approve this one from a device that is already signed in, and it can sign from then on.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {step === "share" || step === "checking" ? (
             <>
               <div>
-                <p className="mb-2 text-sm font-medium">1. Paste this code on your other device</p>
+                <p className="mb-2 text-sm font-medium">1. Paste this code on the other device</p>
                 <div className="rounded-xl bg-muted/50 p-3">
                   <p className="break-all font-mono text-xs text-muted-foreground">{code}</p>
                 </div>
@@ -101,12 +100,12 @@ export function LinkDeviceContent() {
                   {copied ? "Copied" : "Copy code"}
                 </Button>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  On your other device, open Settings, then Devices, and paste it there.
+                  On the other device, open Settings, then Devices, and paste it there.
                 </p>
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-medium">2. Then confirm your account address</p>
+                <p className="mb-2 text-sm font-medium">2. Then confirm the account address</p>
                 <Input
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}

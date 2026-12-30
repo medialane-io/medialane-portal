@@ -20,7 +20,7 @@ export type CertificateEmissionEvent =
 export function describeCertificateEvent(event: CertificateEmissionEvent): string {
   switch (event.kind) {
     case "collection":
-      return "Confirm your new collection in your wallet";
+      return "Confirm the new collection in the wallet";
     case "upload":
       return `Uploading ${event.name} (${event.done + 1} of ${event.total})`;
     case "certificate-metadata":
@@ -28,7 +28,7 @@ export function describeCertificateEvent(event: CertificateEmissionEvent): strin
     case "wallets":
       return `Preparing recipient ${event.done + 1} of ${event.total}`;
     case "batch":
-      return `Confirm certificates ${event.index + 1} in your wallet`;
+      return `Confirm certificates ${event.index + 1} in the wallet`;
     case "confirming":
       return "Waiting for confirmation";
     case "done":

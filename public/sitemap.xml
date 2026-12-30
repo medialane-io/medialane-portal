@@ -9,10 +9,13 @@
   <url><loc>https://portal.medialane.io/global-markets</loc></url>
   <url><loc>https://portal.medialane.io/services</loc></url>
   <url><loc>https://portal.medialane.io/launchpad</loc></url>
+  <url><loc>https://portal.medialane.io/launchpad/data-tokenization</loc></url>
+  <url><loc>https://portal.medialane.io/launchpad/ip-ticketing</loc></url>
+  <url><loc>https://portal.medialane.io/launchpad/certificate-emission</loc></url>
   <url><loc>https://portal.medialane.io/developers</loc></url>
   <url><loc>https://portal.medialane.io/agents</loc></url>
-  <url><loc>https://portal.medialane.io/infrastructure</loc></url>
   <url><loc>https://portal.medialane.io/pricing</loc></url>
+  <url><loc>https://portal.medialane.io/glossary</loc></url>
   <url><loc>https://portal.medialane.io/lookup</loc></url>
   <url><loc>https://portal.medialane.io/contact</loc></url>
 </urlset>

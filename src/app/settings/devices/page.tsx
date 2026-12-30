@@ -4,7 +4,7 @@ import Content from "@/components/settings/pages/devices-page";
 
 export const metadata: Metadata = {
   title: "Devices",
-  description: "The devices that can sign for your account.",
+  description: "The devices that can sign for the account.",
   alternates: canonical("/settings/devices"),
   robots: { index: false, follow: false },
 };

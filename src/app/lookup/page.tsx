@@ -58,11 +58,10 @@ export default async function LookupPage(props: Props) {
       <Stacked title="Reading the record">
         <Text>
           <p>
-            The creator sets the terms when the asset is created, and they stay as recorded. Assets created on another platform show the terms that platform
-            recorded, when it recorded any.
+            The terms shown are the ones recorded by the creator at registration. Assets created on another platform show the terms recorded there.
           </p>
           <p>
-            Applications read the same record through the <TextLink href="/developers">API</TextLink>.
+            The same record is available through the <TextLink href="/developers">API</TextLink>.
           </p>
         </Text>
       </Stacked>

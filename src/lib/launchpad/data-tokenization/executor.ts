@@ -20,7 +20,7 @@ export type RunEvent =
 export function describeRunEvent(event: RunEvent): string {
   switch (event.kind) {
     case "collection":
-      return "Confirm your new collection in your wallet";
+      return "Confirm the new collection in the wallet";
     case "upload":
       return `Uploading ${event.name} (${event.done + 1} of ${event.total})`;
     case "metadata":
@@ -28,7 +28,7 @@ export function describeRunEvent(event: RunEvent): string {
     case "wallets":
       return `Preparing recipient ${event.done + 1} of ${event.total}`;
     case "batch":
-      return `Confirm batch ${event.index + 1} in your wallet`;
+      return `Confirm batch ${event.index + 1} in the wallet`;
     case "confirming":
       return "Waiting for confirmation";
     case "done":

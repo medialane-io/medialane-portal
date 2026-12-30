@@ -61,7 +61,7 @@ export function useRunExecution<E>({ client, signer, address, describe, onRun, o
   const save = useCallback(
     async (action: () => Promise<LaunchpadRun>) => {
       setPhase("running");
-      setDetail("Saving your service");
+      setDetail("Saving the service");
       setError(null);
       try {
         onRun(await action());

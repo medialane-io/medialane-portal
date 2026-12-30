@@ -36,7 +36,7 @@ export function AccountContent() {
     return (
       <main className="container mx-auto max-w-2xl px-4 py-24 text-center">
         <h1 className="text-2xl font-bold tracking-tight">Account</h1>
-        <p className="mt-3 text-sm text-muted-foreground">Couldn&apos;t load your account.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Couldn&apos;t load the account.</p>
         <Button className="mt-5" onClick={() => refreshAccount()}>
           Retry
         </Button>
@@ -49,7 +49,7 @@ export function AccountContent() {
       <main className="container mx-auto max-w-2xl space-y-8 px-4 py-24">
         <header className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight">Account</h1>
-          <p className="text-muted-foreground">Sign in to see your credits, your API key and your Launchpad services.</p>
+          <p className="text-muted-foreground">Sign in to see credits, the API key and Launchpad services.</p>
         </header>
         <HowItWorks />
         {missingKey ? (
@@ -67,7 +67,7 @@ export function AccountContent() {
     <main className="container mx-auto max-w-3xl space-y-10 px-4 pb-16 pt-24">
       <header className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Account</h1>
-        <p className="text-muted-foreground">Your credits, API key and Launchpad services.</p>
+        <p className="text-muted-foreground">Credits, API key and Launchpad services.</p>
         <nav aria-label="Next steps" className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm font-medium">
           <Link href="/launchpad" className="underline underline-offset-4">
             Launchpad
@@ -93,7 +93,7 @@ export function AccountContent() {
           {account ? usd(account.creditBalance) : "Loading"}
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Credits pay for Launchpad services and for the requests your key makes.
+          Credits pay for Launchpad services and for the requests made with the API key.
         </p>
       </section>
 

@@ -3,25 +3,25 @@ import { BadgeCheck } from "lucide-react";
 /* Visuals that belong to the IP protection page only. */
 
 const EVIDENCE: { label: string; value: string }[] = [
-  { label: "Author", value: "The registering account, public and permanent" },
-  { label: "Registered", value: "Timestamped by a public blockchain" },
-  { label: "Content fingerprint", value: "Derived from the file itself" },
-  { label: "Terms", value: "License and AI policy, fixed at creation" },
+  { label: "Author", value: "The registering account" },
+  { label: "Registered", value: "The date of registration" },
+  { label: "Work", value: "The title and the registered file" },
+  { label: "Terms", value: "License and AI policy" },
 ];
 
-/** A certificate of authorship: what a registration proves, set like a formal document. */
+/** A certificate of authorship: what a registration records, set like a formal document. */
 export function AuthorshipCertificate() {
   return (
     <figure
-      aria-label="What a registration proves"
+      aria-label="What a registration records"
       className="relative w-full max-w-[32rem] overflow-hidden rounded-[1.75rem] bg-background p-8 shadow-[0_30px_80px_-40px_hsl(var(--brand-rose)/0.55)] sm:p-10"
     >
       <div aria-hidden className="pointer-events-none absolute inset-3 rounded-[1.25rem] border-2 border-[hsl(var(--brand-rose)/0.18)]" />
       <div className="relative">
         <div className="flex items-start justify-between gap-6">
           <div>
-            <p className="font-display text-2xl font-semibold leading-tight text-foreground">Proof of authorship</p>
-            <p className="mt-1 text-sm text-foreground/60">Issued at registration, verifiable by anyone</p>
+            <p className="font-display text-2xl font-semibold leading-tight text-foreground">Record of authorship</p>
+            <p className="mt-1 text-sm text-foreground/60">Issued at registration, open to the public</p>
           </div>
           <span aria-hidden className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[hsl(var(--brand-rose))] text-white ring-4 ring-[hsl(var(--brand-rose)/0.2)] ring-offset-4 ring-offset-background">
             <BadgeCheck className="h-8 w-8" strokeWidth={1.8} />
@@ -47,7 +47,7 @@ export function AuthorshipCertificate() {
 
 const MILESTONES: { year: string; text: string }[] = [
   { year: "1886", text: "Ten countries sign the Berne Convention in Bern, Switzerland." },
-  { year: "1908", text: "The Berlin revision removes formalities: protection no longer depends on registration." },
+  { year: "1908", text: "The Berlin revision makes protection automatic." },
   { year: "1967", text: "WIPO is founded and later takes over administration of the Convention." },
   { year: "1971", text: "The Paris Act sets the text most members apply today." },
   { year: "1996", text: "The WIPO Copyright Treaty extends the Convention to software, databases and the digital environment." },
@@ -66,46 +66,5 @@ export function BerneTimeline() {
         </li>
       ))}
     </ol>
-  );
-}
-
-const WITHOUT = [
-  "Drafts, emails and file dates, all easy to question",
-  "Evidence held privately, and lost when a device or account is",
-  "Authorship argued after the dispute begins",
-];
-const WITH = [
-  "A public record made at the moment of registration",
-  "Kept on networks no single company controls",
-  "Checked by anyone, at any time, without an account",
-];
-
-/** Two columns contrasting evidence of authorship without and with a record. */
-export function EvidenceContrast() {
-  return (
-    <div className="grid gap-5 md:grid-cols-2">
-      <section className="rounded-[1.75rem] bg-foreground/[0.04] p-8 sm:p-10">
-        <h3 className="font-display text-2xl font-semibold text-foreground/60">Without a record</h3>
-        <ul className="mt-6 space-y-4">
-          {WITHOUT.map((item) => (
-            <li key={item} className="flex gap-3 text-[1.0625rem] leading-relaxed text-foreground/60">
-              <span aria-hidden className="mt-3 h-0.5 w-3 shrink-0 bg-foreground/40" />
-              {item}
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="rounded-[1.75rem] bg-[hsl(var(--brand-rose))] p-8 text-white sm:p-10">
-        <h3 className="font-display text-2xl font-semibold">With a Medialane record</h3>
-        <ul className="mt-6 space-y-4">
-          {WITH.map((item) => (
-            <li key={item} className="flex gap-3 text-[1.0625rem] leading-relaxed text-white/90">
-              <BadgeCheck aria-hidden className="mt-1 h-5 w-5 shrink-0" strokeWidth={2} />
-              {item}
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
   );
 }

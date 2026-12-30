@@ -1,7 +1,7 @@
 {
   "name": "Medialane",
   "short_name": "Medialane",
-  "description": "Protect, license and monetize your IP onchain.",
+  "description": "Register, license and sell creative work and data.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

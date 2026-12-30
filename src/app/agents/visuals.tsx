@@ -2,7 +2,7 @@
 
 const EXCHANGE: { from: "agent" | "api"; status?: string; text: string }[] = [
   { from: "agent", text: "Request the license and AI policy of a work." },
-  { from: "api", status: "402 Payment Required", text: "Credits needed. Price in USDC, token and address attached." },
+  { from: "api", status: "402 Payment Required", text: "Credits needed. Price in USDC and payment address attached." },
   { from: "agent", text: "Send USDC from its own wallet, then repeat the request with proof of payment." },
   { from: "api", status: "200 OK", text: "The license and AI policy, plus credits left for the next calls." },
 ];

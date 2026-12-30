@@ -40,7 +40,7 @@ test("a saved run can be paid for", () => {
 test("changes are saved before the run can be paid for", () => {
   show({ name: "y" }, true);
   expect(screen.queryByRole("button", { name: "Pay with credits" })).toBeNull();
-  expect(screen.getByText("Save your changes to see the new total.")).toBeTruthy();
+  expect(screen.getByText("Save the changes to see the new total.")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
   expect(save).toHaveBeenCalledWith({ name: "y" });
 });

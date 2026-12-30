@@ -16,7 +16,7 @@ function CatalogDrop({ onFiles, disabled }: { onFiles: (files: FileList | null) 
     >
       <input type="file" multiple className="sr-only" disabled={disabled} onChange={(e) => onFiles(e.target.files)} />
       <Upload className="h-5 w-5 text-muted-foreground" />
-      <span className="text-sm text-muted-foreground">Drop your CSV and files here, or click to choose them</span>
+      <span className="text-sm text-muted-foreground">Drop the CSV and files here, or click to choose them</span>
     </label>
   );
 }
@@ -38,7 +38,7 @@ export function CatalogSection({
     <section className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">Your catalog</h2>
+          <h2 className="text-lg font-semibold">Catalog</h2>
           <p className="mt-1 text-sm text-muted-foreground">Add a CSV with one row per item, together with the files it names.</p>
         </div>
         <CatalogTemplateButton />

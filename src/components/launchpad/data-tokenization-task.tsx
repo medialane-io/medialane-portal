@@ -21,8 +21,8 @@ import { RecipientsSection } from "./recipients-section";
 
 const WORDS = {
   title: LAUNCHPAD.dataTokenization.label,
-  subtitle: "Register a catalog in your own collection, with license terms recorded for each item.",
-  working: "Creating your items",
+  subtitle: "Register a catalog in a collection, with license terms recorded for each item.",
+  working: "Creating the items",
   unit: "item",
   done: "created",
 };
@@ -30,7 +30,7 @@ const WORDS = {
 const INCLUDED = [
   { icon: FileCheck2, title: "Authorship", desc: "The author and date are recorded with every item." },
   { icon: Scale, title: "License terms", desc: "Each item carries its license and AI policy." },
-  { icon: Users, title: "Recipients", desc: "Items can be created in your wallet or sent to a list of people." },
+  { icon: Users, title: "Recipients", desc: "Items can stay in the account or go to a list of people." },
 ];
 
 const COLLECTION_WORDS = {
@@ -118,7 +118,7 @@ export function DataTokenizationTask() {
 
       <RecipientsSection
         heading="Recipients (optional)"
-        note="Leave it empty to receive the items in your own wallet. With a list, every recipient receives each item."
+        note="Leave it empty to keep the items in this account. With a list, each recipient receives every item."
         value={recipientList}
         onChange={setRecipientList}
         problem={sizeProblem}

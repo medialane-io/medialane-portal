@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Architecture } from "@/components/site/architecture";
 import { CodeSample } from "@/components/site/code-sample";
 import { Heading, Split, Text, TextLink } from "@/components/site/content";
 import { AsideHeader, NextStep, Page, PhotoSplit, Wide } from "@/components/site/visuals";
 import { CREATE_LISTING, LIST_COLLECTIONS, READ_ASSET } from "@/lib/code-samples";
 import { apiStatus } from "@/lib/live-data";
 import { buildSocialMetadata, canonical } from "@/lib/seo";
-import { DAPP_URL, DOCS_URL } from "@/lib/site";
+import { CONSUMER_APP_URL, DOCS_URL, WORDPRESS_PLUGIN_URL } from "@/lib/site";
 
 const title = "Developers";
 const description =
-  "Add registration, licensing and sales of creative work to any product with one public API and the open-source TypeScript SDK. No smart contracts to write, deploy or run.";
+  "Registration and licensing of creative work inside other products, with a public API and a TypeScript SDK.";
 
 export const metadata: Metadata = {
   title,
@@ -19,61 +18,41 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane for developers" }),
 };
 
-const REGISTRY = [
-  {
-    label: "TypeScript",
-    code: `import { listServices } from "@medialane/sdk";
-
-const services = listServices();`,
-  },
-  {
-    label: "Entry",
-    code: `{
-  "id": "certificate-emission",
-  "displayName": "Certificate Emission",
-  "standard": "ERC721",
-  "provenance": "MEDIALANE",
-  "capabilities": ["mint", "airdrop"]
-}`,
-  },
-];
-
 const BUILDS = [
-  { title: "Content management", uses: "Uploads, Actions, Assets", description: "Register articles, media and documents with their license as they are published, from a CMS or a digital asset manager." },
-  { title: "Marketplaces and storefronts", uses: "Orders, Actions, Activity", description: "List, sell and resell works and editions inside an existing store, with settlement and royalties handled by the marketplace." },
-  { title: "Licensing portals", uses: "Assets, Remix and licensing", description: "Show the terms of every work in a catalog and accept license requests and sponsorships from buyers." },
-  { title: "Ticketing and credentials", uses: "Collections, Actions, Assets", description: "Issue tickets and certificates to lists of recipients, and check ownership at the door or in an app." },
-  { title: "AI data pipelines", uses: "Search, Assets", description: "Filter training data by license and AI policy, and keep the provenance of every item." },
-  { title: "Agent tools", uses: "Assets, Actions, Remix and licensing", description: "Give AI agents the ability to read terms, pay per call and buy licenses on their own." },
+  { title: "Content management", uses: "Uploads, Actions, Assets", description: "Registration of articles and media with their license, from a CMS or a digital asset manager." },
+  { title: "Marketplaces and storefronts", uses: "Orders, Actions, Activity", description: "Marketplace features inside an existing store." },
+  { title: "Licensing portals", uses: "Assets, Remix and licensing", description: "A catalog with the terms of each work, and license requests from buyers." },
+  { title: "Ticketing and credentials", uses: "Collections, Actions, Assets", description: "Tickets and certificates for lists of recipients, with ownership checks in an app." },
+  { title: "AI data pipelines", uses: "Assets, Collections", description: "The license and AI policy of each item, available before training." },
+  { title: "Agent tools", uses: "Assets, Actions, Remix and licensing", description: "License information and actions for AI agents, paid per call." },
 ];
 
 const BUILT_ON = [
-  { title: "medialane.io", href: "", description: "The Medialane app for creating and trading assets." },
-  { title: "Medialane Dapp", href: DAPP_URL, description: "The permissionless Web3 app, for people who connect a wallet they already use." },
+  { title: "medialane.io", href: CONSUMER_APP_URL, description: "The Medialane app for creators and buyers." },
   {
-    title: "Tokenize & Protect for WordPress",
-    href: "",
-    description: "Registers every published post as a digital asset owned by its author, with its title, date, categories, license and AI policy on record.",
+    title: "WordPress plugin",
+    href: WORDPRESS_PLUGIN_URL,
+    description: "Registers posts and pages from the editor. Each becomes a digital asset of its author, with its license and AI policy on record.",
   },
   {
     title: "Cellular Automata Genesis",
     href: "https://github.com/medialane-io/cellular-automata-genesis",
-    description: "A generative collection created and minted by a program that pays for its calls with credits.",
+    description: "A generative art collection created by a program that pays for its calls with credits.",
   },
 ];
 
 
 const AREAS = [
-  { title: "Assets", description: "Each asset with its metadata, license, AI policy and owner, and whether a wallet holds it." },
+  { title: "Assets", description: "Each asset with its details, license, AI policy and owner, and whether an account holds it." },
   { title: "Collections", description: "Collections with their supply, owner and the service that created them." },
   { title: "Orders", description: "Listings and offers, open and filled, with their prices and currencies." },
-  { title: "Activity", description: "Mints, transfers, sales and offers, by asset, collection or wallet." },
-  { title: "Search", description: "Assets, collections and creators found by name or by terms." },
+  { title: "Activity", description: "New assets, transfers, sales and offers, by asset, collection or account." },
+  { title: "Search", description: "Assets, collections and creators found by name." },
   { title: "Creator profiles", description: "The profile of a creator and the works they created." },
-  { title: "Actions", description: "Listings, offers, purchases, cancellations, mints and new collections, prepared for the owner's wallet to sign." },
-  { title: "Uploads", description: "Files and metadata stored on IPFS before an asset is created." },
+  { title: "Actions", description: "Listings, offers, purchases, cancellations, new assets and new collections, prepared for the owner to sign." },
+  { title: "Uploads", description: "Files and details stored before an asset is created." },
   { title: "Remix and licensing", description: "Derivatives with their lineage, and license requests between owners and requesters." },
-  { title: "Drops, coins and sponsorship", description: "The revenue services, with their sales, claims and offers." },
+  { title: "Releases and sponsorship", description: "Timed releases and sponsorship deals, with their sales and offers." },
 ];
 
 export default async function DevelopersPage() {
@@ -92,7 +71,7 @@ export default async function DevelopersPage() {
       />
 
       <Wide className="space-y-10">
-        <Heading title="Integrations">The same API powers Medialane&apos;s own apps, so anything they do is available to any product.</Heading>
+        <Heading title="Integrations">Examples of products and the parts of the API they use.</Heading>
         <ul className="space-y-3 md:hidden">
           {BUILDS.map((build) => (
             <li key={build.title} className="rounded-[1.5rem] bg-foreground/[0.035] p-5">
@@ -126,28 +105,6 @@ export default async function DevelopersPage() {
         </div>
       </Wide>
 
-      <Wide className="space-y-10">
-        <Heading title="Architecture">
-          Products and agents call the API. The owner&apos;s wallet signs each action, smart contracts and decentralized storage keep the record, and the API
-          reads every change back from the chain.
-        </Heading>
-        <Architecture />
-      </Wide>
-
-      <Wide>
-        <Split title="Service registry">
-          <div className="space-y-8">
-            <Text>
-              <p>
-                The SDK&apos;s service registry lists every Medialane service with its token standard and the actions it supports, in a form code and agents can
-                read. The full list is on <TextLink href="/services">Services</TextLink>.
-              </p>
-            </Text>
-            <CodeSample samples={REGISTRY} />
-          </div>
-        </Split>
-      </Wide>
-
       <Wide>
         <Split title="Reading an asset">
           <div className="space-y-8">
@@ -163,7 +120,7 @@ export default async function DevelopersPage() {
         <Split title="Actions signed by the owner">
           <div className="space-y-8">
             <Text>
-              <p>The API prepares each action and the owner&apos;s wallet signs it. Offers, purchases and mints follow the same steps as this listing.</p>
+              <p>The API prepares each action and the owner signs it. Offers, purchases and new assets follow the same steps as this listing.</p>
             </Text>
             <CodeSample samples={CREATE_LISTING} />
           </div>
@@ -189,7 +146,7 @@ export default async function DevelopersPage() {
             <Text>
               <p>
                 An API key is created in the portal <TextLink href="/account">account</TextLink> and sent in the <code>x-api-key</code> header. Each call costs credits.
-                One credit is $0.01, bought with USDC, and the <code>X-Credits-Remaining</code> header shows the balance.
+                One credit is $0.01, and the <code>X-Credits-Remaining</code> header shows the balance.
               </p>
               <p>
                 Prices per call are on{" "}
@@ -201,8 +158,7 @@ export default async function DevelopersPage() {
             <Heading title="Integration model" />
             <Text>
               <p>
-                The product keeps its own screens and accounts, and the API handles the assets. Customers create and trade with their own wallet, and the product
-                reads ownership, sales and offers to show portfolios and galleries.
+                The product keeps its own screens, and the API handles the assets. Customers approve actions with their own Medialane account.
               </p>
               <p>
                 Agencies and platforms that offer these services to their own clients can reach the team through <TextLink href="/contact">Contact</TextLink>.
@@ -215,7 +171,7 @@ export default async function DevelopersPage() {
       <Wide className="space-y-10">
         <Heading title="Built on the API" />
         <PhotoSplit image="/img/developer-medialane.webp" photo="left">
-          <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+          <ul className="grid gap-y-10">
             {BUILT_ON.map((app, index) => (
               <li key={app.title} className="space-y-3">
                 <span aria-hidden style={{ background: `hsl(var(--brand-${["blue", "purple", "orange", "maeve"][index]}))` }} className="block h-2 w-12 rounded-full" />
@@ -250,7 +206,7 @@ export default async function DevelopersPage() {
 
       <NextStep
         title="Start building"
-        description="Create an API key in minutes and make the first call. Credits are bought with USDC and charged per call."
+        description="An API key is created from the account page. Calls are paid with credits."
         actions={[
           { label: "Create an API key", href: "/account" },
           { label: "Contact the team", href: "/contact" },

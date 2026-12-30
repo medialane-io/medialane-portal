@@ -24,10 +24,10 @@ import {
 } from "@/lib/funding/wallets";
 
 const STEP_COPY: Record<FundingStep, string> = {
-  creating: "Starting your top-up",
-  signing: "Confirm in your wallet",
-  authorizing: "Checking your wallet",
-  paying: "Approve the transfer in your wallet",
+  creating: "Starting the top-up",
+  signing: "Confirm in the wallet",
+  authorizing: "Checking the wallet",
+  paying: "Approve the transfer in the wallet",
   confirming: "Waiting for the transfer to land",
 };
 
@@ -72,8 +72,8 @@ export function AddCredits({ balance, onCredited }: { balance: number | undefine
   }, []);
 
   const options = [
-    ...(signer ? [{ id: MEDIA_WALLET, label: "Media Wallet", where: "your Media Wallet" }] : []),
-    ...external.map((w) => ({ id: w.id, label: w.name, where: `your ${w.name} wallet` })),
+    ...(signer ? [{ id: MEDIA_WALLET, label: "Media Wallet", where: "the Media Wallet" }] : []),
+    ...external.map((w) => ({ id: w.id, label: w.name, where: `the ${w.name} wallet` })),
   ];
   const selectedId = chosen && options.some((o) => o.id === chosen) ? chosen : (options[0]?.id ?? null);
   const selected = options.find((o) => o.id === selectedId) ?? null;
@@ -130,7 +130,7 @@ export function AddCredits({ balance, onCredited }: { balance: number | undefine
         toast.success(`${(result.credited ?? credits ?? 0).toLocaleString()} credits added`);
         onCredited();
       } else {
-        setMessage("Your transfer is on chain and will be credited shortly. You can close this.");
+        setMessage("The transfer was sent and will be credited shortly. This window can be closed.");
       }
     } catch (err) {
       if (err instanceof InsufficientFundsError) setShortAtPayment(err);
@@ -143,7 +143,7 @@ export function AddCredits({ balance, onCredited }: { balance: number | undefine
   const copy = short && selected ? insufficientFundsCopy(short, selected.where) : null;
   const canPay = valid && selected !== null && selectedOwner !== null && !busy && !short;
   const status = connecting
-    ? `Connecting to ${external.find((w) => w.id === connecting)?.name ?? "your wallet"}`
+    ? `Connecting to ${external.find((w) => w.id === connecting)?.name ?? "the wallet"}`
     : step
       ? STEP_COPY[step]
       : null;
@@ -157,7 +157,7 @@ export function AddCredits({ balance, onCredited }: { balance: number | undefine
         <div>
           <h2 className="text-base font-bold">Add credits</h2>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            One credit is one cent. {balance !== undefined ? `You have ${balance.toLocaleString()} credits.` : ""}
+            One credit is one cent. {balance !== undefined ? `Balance: ${balance.toLocaleString()} credits.` : ""}
           </p>
         </div>
       </div>
@@ -203,7 +203,7 @@ export function AddCredits({ balance, onCredited }: { balance: number | undefine
         {credits !== null && credits > 0 ? (
           <p className="text-sm text-muted-foreground tabular-nums">≈ {credits.toLocaleString()} credits</p>
         ) : null}
-        <p className="text-xs text-muted-foreground">Credits are added at the value when your payment arrives.</p>
+        <p className="text-xs text-muted-foreground">Credits are added at the value when the payment arrives.</p>
       </div>
 
       <div className="space-y-1.5">

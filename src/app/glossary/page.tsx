@@ -4,7 +4,7 @@ import { buildSocialMetadata, canonical } from "@/lib/seo";
 import { BERNE_COUNTRIES } from "@/lib/site";
 
 const title = "Glossary";
-const description = "The terms used across Medialane, explained in plain language for business readers, with the technical name for developers.";
+const description = "Definitions of the terms used across Medialane.";
 
 export const metadata: Metadata = {
   title,
@@ -22,26 +22,24 @@ const GROUPS: { title: string; terms: Term[] }[] = [
       {
         term: "Programmable IP",
         meaning:
-          "Intellectual property whose terms are written into the work itself, in a form software can read. Anyone, or any application or AI agent, can see who created it, what its license allows, and buy it or a license to it.",
+          "Intellectual property with its license terms recorded in a form software can read.",
       },
       {
         term: "Digital asset",
-        technical: "Token, NFT",
-        meaning: "A unique, ownable record of a work on a public blockchain. Whoever holds it owns that copy of the work and can sell or transfer it.",
+        meaning: "A public record of a work that a person or company can hold and transfer. The rights to use the work are the ones its license grants.",
       },
       {
         term: "Registering a work",
-        technical: "Tokenization, minting",
-        meaning: "Creating the digital asset for a work, with its title, file, creator, date and license written into its record.",
+        technical: "Tokenization",
+        meaning: "Creating the digital asset for a work, with a public record of its details.",
       },
       {
         term: "Record",
-        technical: "Metadata",
-        meaning: "The details stored with an asset: its title, file, creator, creation date, license, AI policy and royalty. It is fixed when the asset is created.",
+        meaning: "The details stored with an asset, such as its title, creator, date and license.",
       },
       {
         term: "Berne Convention",
-        meaning: `The international copyright treaty, with ${BERNE_COUNTRIES} member countries. Copyright exists from the moment a work is created, with no registration needed.`,
+        meaning: `The international copyright treaty, with ${BERNE_COUNTRIES} member countries. Under the convention, copyright exists from the moment a work is created.`,
       },
       {
         term: "Collection",
@@ -52,51 +50,39 @@ const GROUPS: { title: string; terms: Term[] }[] = [
   {
     title: "Licensing",
     terms: [
-      { term: "License", meaning: "The terms under which others may use a work: commercially or not, with or without changes, with or without credit, and where." },
-      { term: "AI policy", meaning: "Part of every license: whether AI systems may use the work. Allowed, Training Only or Not Allowed." },
-      { term: "Royalty", meaning: "The share of each sale through the marketplace that goes back to the creator, every time the asset is resold." },
-      { term: "Remix", technical: "Derivative", meaning: "A new work built on an existing one. It records the original it comes from, so its origin can always be traced." },
-      { term: "Sponsorship", meaning: "A payment to the owner of a work in exchange for a license, which the sponsor receives as an asset of its own." },
+      { term: "License", meaning: "The conditions under which others may use a work, such as credit, territory or commercial use." },
+      { term: "AI policy", meaning: "The part of a license that covers use by AI systems. Allowed, Training Only or Not Allowed." },
+      { term: "Royalty", meaning: "The share of a resale on the Medialane marketplace that goes to the creator, when the creator sets one." },
+      { term: "Remix", technical: "Derivative", meaning: "A new work based on an existing one, with the original named in its record." },
+      { term: "Sponsorship", meaning: "A payment to the owner of a work in exchange for a license, which the sponsor receives as a digital asset." },
       { term: "Creative Commons", meaning: "A family of standard public licenses, such as Creative Commons Attribution (CC BY) or Creative Commons Attribution-ShareAlike (CC BY-SA), that say how a work may be shared and reused." },
     ],
   },
   {
-    title: "Selling and earning",
+    title: "Monetization",
     terms: [
-      { term: "Listing", meaning: "An asset put up for sale at a fixed price. Buyers can purchase it at that price or make an offer." },
-      { term: "Edition", meaning: "One of a set number of identical copies of a work. Each copy is owned and resold on its own." },
-      { term: "Drop", meaning: "The release of a new collection for sale, at a fixed price or for free, within a set window of time." },
-      { term: "Membership", technical: "IP Club", meaning: "A card that gives access to a creator's community or content, which members own and can resell." },
-      { term: "Creator coin", meaning: "A coin with a fixed supply, launched by a creator, that can be bought and sold at any time." },
-      { term: "Stablecoin", meaning: "A digital currency that tracks the US dollar, such as USDC or USDT, used to set and pay prices." },
+      { term: "Listing", meaning: "An asset offered on the marketplace at a fixed price. Buyers can purchase it at that price or make an offer." },
+      { term: "Edition", meaning: "One of a set number of identical copies of a work. Each copy has its own owner." },
+      { term: "Timed release", meaning: "The release of a new collection, at a fixed price or for free, within a set window of time." },
+      { term: "Membership", technical: "IP Club", meaning: "A card that gives access to a creator's community or content, held by the member." },
+      { term: "Digital currency", meaning: "The form of payment used on Medialane, such as USDC, which tracks the US dollar." },
     ],
   },
   {
-    title: "Technology",
+    title: "Accounts and records",
     terms: [
-      { term: "Blockchain", meaning: "A public, shared record of transactions that no single company controls and that cannot be changed after the fact." },
-      { term: "Onchain", meaning: "Recorded on a blockchain, and so public, permanent and verifiable by anyone." },
-      {
-        term: "Smart contract",
-        meaning: "Software that runs on a blockchain and carries out its rules automatically, such as transferring an asset and its payment together.",
-      },
-      { term: "Wallet", meaning: "The account that holds digital assets and approves transactions. Medialane can create one for people who do not have one." },
-      { term: "Decentralized storage", technical: "IPFS", meaning: "Storage spread across many independent computers, where a file's address is derived from its content, so it cannot be changed unnoticed." },
-      {
-        term: "Open token standards",
-        technical: "ERC-721, ERC-1155, ERC-20",
-        meaning: "Shared formats for unique assets, editions and coins, so any compatible marketplace or wallet can display and trade them.",
-      },
-      { term: "Non-transferable", technical: "Soulbound", meaning: "An asset that stays with the person it was issued to, such as a certificate or proof of attendance." },
+      { term: "Account", meaning: "The place where a person or company holds digital assets and approves actions on them." },
+      { term: "Public record", meaning: "An entry open to the public, such as the record of a registered work." },
+      { term: "Personal asset", meaning: "An asset that stays with the person it was issued to, such as a certificate." },
     ],
   },
   {
     title: "Building with Medialane",
     terms: [
-      { term: "API", meaning: "The interface through which software uses Medialane's services: reading records and licenses, creating assets and trading." },
-      { term: "SDK", meaning: "A software library, @medialane/sdk, that makes the API easier to use from TypeScript and JavaScript." },
-      { term: "Credits", meaning: "The unit that pays for API calls and Launchpad services. One credit costs $0.01, bought with USDC." },
-      { term: "AI agent", meaning: "A program that acts on its own. Agents use the same API as people, with their own wallet and credits." },
+      { term: "API", meaning: "The interface through which other software uses Medialane's services." },
+      { term: "SDK", meaning: "A software library, @medialane/sdk, for using the API from TypeScript and JavaScript." },
+      { term: "Credits", meaning: "The unit that pays for API calls and Launchpad services. One credit costs $0.01." },
+      { term: "AI agent", meaning: "A program that carries out tasks for a person or company. Agents can use the API with their own account and credits." },
     ],
   },
 ];
@@ -131,8 +117,8 @@ export default function GlossaryPage() {
         ))}
       </Wide>
       <NextStep
-        title="Still have a question?"
-        description="The documentation goes deeper into every topic, and the team can help with any project."
+        title="More information"
+        description="The documentation covers these topics in more detail, and the team can help with specific questions."
         actions={[
           { label: "Read the docs", href: "https://docs.medialane.io" },
           { label: "Contact the team", href: "/contact" },

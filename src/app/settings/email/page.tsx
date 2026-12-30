@@ -4,7 +4,7 @@ import Content from "@/components/settings/pages/email-page";
 
 export const metadata: Metadata = {
   title: "Email",
-  description: "Change or verify the email used to sign in to your account.",
+  description: "Change or verify the email used to sign in.",
   alternates: canonical("/settings/email"),
   robots: { index: false, follow: false },
 };

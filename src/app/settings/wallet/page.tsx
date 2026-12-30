@@ -4,7 +4,7 @@ import Content from "@/components/settings/pages/wallet-page";
 
 export const metadata: Metadata = {
   title: "Wallet",
-  description: "Your wallet's address and deployment status.",
+  description: "Wallet address and status.",
   alternates: canonical("/settings/wallet"),
   robots: { index: false, follow: false },
 };

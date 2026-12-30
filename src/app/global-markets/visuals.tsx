@@ -38,7 +38,7 @@ export function AlwaysOpenDial() {
       <figcaption className="absolute inset-0 grid place-items-center text-center">
         <span>
           <span className="block font-display text-5xl font-semibold text-foreground">Open</span>
-          <span className="mt-1 block text-sm text-foreground/60">Every hour, every day</span>
+          <span className="mt-1 block text-sm text-foreground/60">24 hours a day</span>
         </span>
       </figcaption>
     </figure>

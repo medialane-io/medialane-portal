@@ -34,10 +34,10 @@ export function RecordCheck() {
       <div className="grid items-center gap-10 p-7 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14 lg:p-14">
         <div>
           <h2 id="record-check" className="font-display text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.4rem]">
-            Check any record
+            Record lookup
           </h2>
           <p className="mt-4 max-w-md text-pretty text-[1.0625rem] leading-relaxed text-white/75">
-            Paste the link of an asset on medialane.io. The lookup reads its record from the network, with no account needed, and shows:
+            Paste the link of an asset on medialane.io. The lookup shows:
           </p>
           <ul className="mt-6 space-y-2.5">
             {READS.map((item) => (
